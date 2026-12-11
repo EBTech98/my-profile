@@ -20,10 +20,10 @@ window.PORTFOLIO_DATA_EN = {
       contacto: "Contact"
     },
     navCta: "Contact",
-    heroBtnProjects: "Explore Featured Projects",
+    heroBtnProjects: "Explore Top 5 Projects",
     heroBtnMilestones: "View Milestone Timeline",
     heroBtnExperience: "View Experience",
-    privacyNote: "🔒 Verified real metrics & anonymized architecture (no sensitive data exposed)",
+    privacyNote: "ITIL v4 · Engineering · Production Systems",
     pillarsEyebrow: "Value Proposition",
     pillarsTitle: "What I Bring to Your Organization",
     pillarsSubtitle:
@@ -65,12 +65,12 @@ window.PORTFOLIO_DATA_EN = {
       "Open to opportunities in IT Infrastructure, Cybersecurity, Process Automation, IT Service Management (ITIL v4), or NOC/SOC Technical Leadership.",
     copyEmailBtn: "✉️ Copy Email",
     toastCopied: (email) => `Email copied: ${email}`,
-    footerNote: "Modular GitHub Pages portfolio · Verifiable data & sanitized architecture.",
+    footerNote: "Modular GitHub Pages portfolio · Editable via portfolio/data/*.js.",
     modalStep1: "The Challenge (How It Was Approached)",
     modalStep2: "Architecture & Implementation (How It Was Built)",
     modalStep3: "Benefits & Proven Outcomes",
     modalStackHeading: "Technologies & Standards Applied",
-    modalPrivacy: "🔒 Architecture presented without exposing sensitive client data",
+    modalPrivacy: "Case Study · Architecture & Measurable Outcomes",
     modalPrev: "← Previous",
     modalNext: "Next →",
     pubLabel: "📄 Paper:",
@@ -96,7 +96,7 @@ window.PORTFOLIO_DATA_EN = {
   },
 
   config: {
-    featuredTabLabel: "★ Highest Impact",
+    featuredTabLabel: "★ Top 5 Impact",
     defaultHighlightBadge: "Featured Achievement",
     priorityBadgeSuffix: "Priority",
     statusLabels: {
@@ -187,7 +187,7 @@ window.PORTFOLIO_DATA_EN = {
 
   projects: {
     "telemetry-impresion-snmp-linux": {
-      highlightBadge: "Production · Autonomous Audit",
+      highlightBadge: "Top #1 · Production",
       period: "2026 · In Production",
       context: "Linux Infrastructure & Networking",
       title: "Autonomous Print Auditing & Telemetry System (SNMP + API + Linux)",
@@ -209,7 +209,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "ecosistema-rmm-edid-remediacion": {
-      highlightBadge: "Fleet Governance",
+      highlightBadge: "Top #2 · Governance",
       period: "2026 · In Production",
       context: "Centralized Endpoint Management",
       title: "Enterprise RMM, Binary EDID Auditing & Forensic Fleet Remediation",
@@ -231,7 +231,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "suite-colaborativa-onpremise": {
-      highlightBadge: "Private Cloud Sovereignty",
+      highlightBadge: "Top #3 · Private Cloud",
       period: "2026 · In Production",
       context: "Containers & Virtualization",
       title: "On-Premise Private Collaboration Suite on Docker + LDAPS",
@@ -253,7 +253,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "banco-hardening-staging-vbscript": {
-      highlightBadge: "Efficiency & Cybersecurity",
+      highlightBadge: "Top #4 · Cybersecurity",
       period: "Nov 2023 — May 2026",
       context: "Past Role · Banking (SoftwareOne)",
       title: "Native Hardening Suite, SHA-256 Integrity & HTML Audit Reports",
@@ -297,7 +297,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "optimizacion-qos-forense-firewall": {
-      highlightBadge: "Perimeter Security",
+      highlightBadge: "Top #5 · Perimeter",
       period: "2026 · In Production",
       context: "Networking & NGFW Firewall",
       title: "NGFW Traffic Shaping (QoS) & Forensic Traffic Mitigation",
@@ -405,67 +405,258 @@ window.PORTFOLIO_DATA_EN = {
         "Automated VIP SLA (< 1h) tracking and CO₂ environmental impact reporting."
       ]
     },
+    "gestion-logistica-conductores-cocina": {
+      highlightBadge: "Operations Digitization",
+      period: "2026 · In Production",
+      context: "Internal Process Automation",
+      title: "Logistics, Vehicle Fleet & Internal Service Request Platform",
+      impactMetric: "State Machine + Automated Email Alerts",
+      businessValue:
+        "Digitized fleet dispatch (drivers) and internal catering/service requests, eliminating paper memos, scheduling overlaps, and lack of historical traceability.",
+      shortSummary:
+        "Modular Google Apps Script web apps featuring role-based views, an auditable status workflow, and automated email notifications.",
+      challenge:
+        "Transport and internal service requests were coordinated via phone calls and paper forms, causing scheduling clashes and zero historical traceability.",
+      approach: [
+        "Built responsive web interfaces tailored to requesters, coordinators, and field staff (drivers/kitchen operations).",
+        "Implemented an auditable state workflow (Requested → Approved → Assigned → In Progress → Completed) replicated cleanly for internal request queues.",
+        "Automated email confirmations with route, schedule, and assignment details."
+      ],
+      outcomes: [
+        "Full historical traceability per dispatched request and elimination of paper workflows.",
+        "Transparent, timely allocation of vehicles and operational resources."
+      ]
+    },
+    "accesos-wifi-temporales-aislamiento": {
+      highlightBadge: "Wi-Fi & L2/L3 Security",
+      period: "2026 · In Production",
+      context: "Corporate Wireless Networks",
+      title: "Temporary Wi-Fi Access Portal & Guest Isolation (Cisco WLC)",
+      impactMetric: "VLAN/ACL Isolation · Self-Service",
+      businessValue:
+        "Eliminated corporate LAN exposure from the guest captive portal and automated time-bound visitor credential issuance.",
+      shortSummary:
+        "Apps Script web portal for expiring guest accounts backed by 802.1Q VLAN segmentation, ACLs, and RF tuning on Cisco WLC.",
+      challenge:
+        "Manual temporary Wi-Fi account creation delayed events and left stale accounts active, while visitor Wi-Fi required strict isolation from internal servers.",
+      approach: [
+        "Audited Cisco WLC wireless controller, tuned 2.4/5 GHz RF channels/power, and enforced strict VLAN/ACL guest isolation.",
+        "Built a responsive web portal generating temporary credentials with automatic expiration and audit logs."
+      ],
+      outcomes: [
+        "100% network isolation preventing guest traffic from reaching internal resources.",
+        "Fast self-service provisioning with automatic credential expiry."
+      ]
+    },
     "sensores-wifi-auditoria-isp": {
       highlightBadge: "Telemetry & SLA",
       period: "2026 · In Production",
-      context: "Networks & ISP Auditing",
-      title: "Distributed Wi-Fi Health Sensors, VLAN Isolation & ISP SLA Auditing",
+      context: "Active Monitoring & ISP Audit",
+      title: "Distributed Linux Wi-Fi Sensors & Forensic ISP SLA Auditing",
       impactMetric: "24/7 Chronological Evidence",
       businessValue:
-        "Detected per-floor wireless degradation proactively, isolated guest traffic completely from corporate servers, and provided indisputable evidence for ISP SLA enforcement.",
+        "Detected per-floor wireless degradation before user complaints and delivered objective timestamped outage logs to enforce ISP service-level penalties.",
       shortSummary:
-        "Linux client sensors measuring RF/iPerf3 performance, Cisco WLC VLAN/ACL guest isolation, temporary Wi-Fi portal, and continuous multi-target ISP outage monitoring.",
+        "Lightweight Linux client sensors running synthetic RF/iPerf3 checks per floor plus continuous multi-target ISP outage probing with HTML reports.",
       challenge:
-        "Hard-to-reproduce intermittent Wi-Fi drops, potential guest network exposure, and lack of timestamped outage logs when ISPs blamed internal LANs.",
+        "Hard-to-reproduce intermittent wireless drops and lack of objective outage evidence when ISPs blamed internal LANs.",
       approach: [
-        "Segmented guest Wi-Fi via 802.1Q VLANs, ACLs, and RF tuning on Cisco WLC + responsive Apps Script portal for expiring guest credentials.",
-        "Deployed lightweight Linux sensor nodes (RSSI/SNR, iPerf3) and automated multi-target ICMP/DNS outage probes generating HTML/CSV SLA reports."
+        "Deployed Linux sensor nodes measuring RSSI/SNR, latency, DNS, and iPerf3 throughput plus critical AP availability checks.",
+        "Built concurrent ICMP/DNS probing scripts generating timestamped HTML/CSV executive availability reports."
       ],
       outcomes: [
-        "Complete Layer 2/3 isolation between visitor Wi-Fi and internal infrastructure.",
-        "Verifiable technical evidence for ISP service-level accountability."
+        "Objective historical visibility of wireless performance and WAN failover.",
+        "Verifiable technical evidence for ISP SLA governance and penalties."
       ]
     },
-    "virtualizacion-observabilidad-gestion-tic": {
-      highlightBadge: "Continuity & IT Gov",
+    "virtualizacion-proxmox-uptime-gitea": {
+      highlightBadge: "Infra & DevOps",
       period: "2026 · In Production",
-      context: "Virtualization & IT Governance",
-      title: "Proxmox Virtualization, Uptime Kuma / Gitea & ICT Contract Management",
-      impactMetric: "Code Sovereignty & SLA Governance",
+      context: "Virtualization & Observability",
+      title: "Proxmox VE Virtualization, Uptime Kuma Monitoring & Internal Gitea",
+      impactMetric: "Live Alerts · Code Custody",
       businessValue:
-        "Protected critical virtualized workloads, brought internal source code custody in-house, and ensured technical rigor across Internet, BI, and Antivirus contracts.",
+        "Guaranteed service continuity through planned hypervisor upgrades, early outage/SSL alerts, and private in-house custody of institutional source code.",
       shortSummary:
-        "Controlled Proxmox VE major upgrades, Docker 24/7 monitoring (Uptime Kuma), AD-integrated Gitea server, FOSS feasibility studies, and ICT procurement management.",
+        "Controlled Proxmox VE major version upgrade, 24/7 Docker monitoring (Uptime Kuma), and AD-integrated self-hosted Gitea server.",
       challenge:
-        "Ensuring hypervisor continuity, centralizing scattered internal scripts/code, and technically structuring and supervising mission-critical IT service contracts.",
+        "Upgrading virtualization hosts without downtime, receiving instant alerts for internal outages or expiring SSL certs, and centralizing scattered source code.",
       approach: [
-        "Executed staged Proxmox VE major version upgrades, deployed Docker Uptime Kuma (HTTP/DNS/SSL alerts), and configured Gitea integrated with AD.",
-        "Authored technical RFPs, market studies, FOSS transition plans (ONLYOFFICE/RustDesk), and contract administration for Internet, Antivirus, Power BI, and Workspace."
+        "Planned and executed staged Proxmox VE major upgrades (KVM/LXC) with verified backups and rollback plans.",
+        "Deployed Dockerized Uptime Kuma monitoring HTTP/HTTPS, DNS, ports, and SSL expiration.",
+        "Configured self-hosted Gitea integrated with Active Directory authentication."
       ],
       outcomes: [
-        "Early outage/SSL alerts and full internal custody of institutional source code.",
-        "Structured execution and technical acceptance of strategic IT contracts."
+        "Immediate alerting for internal service interruptions and SSL renewals.",
+        "Version traceability and internal sovereignty over apps, scripts, and technical docs."
       ]
     },
-    "vpn-ipsec-linux-ad-gpo": {
-      highlightBadge: "Cross-Platform & GPO",
+    "matriz-eventos-presentacion-pdf": {
+      highlightBadge: "Automated Reporting",
       period: "2026 · In Production",
-      context: "Connectivity & Directory",
-      title: "IPsec/SSL VPNs, Linux-AD Integration, LDAPS Hygiene & Dynamic GPO",
-      impactMetric: "Unified Windows/Linux Identity",
+      context: "Apps Script & Presentations",
+      title: "Event Matrix System & Executive Paginated PDF Exporter",
+      impactMetric: "One-Click Executive Slides",
       businessValue:
-        "Extended legacy hardware lifespan by joining Linux workstations to Active Directory, secured remote/site-to-site links, and automated directory hygiene.",
+        "Automated planning matrix consolidation and instant conversion into paginated executive presentation slides ready for PDF export.",
       shortSummary:
-        "Inter-institutional IKEv2 IPsec tunnels, Pre-Logon SSL VPN, Linux Mint domain join (SSSD/Kerberos), automated LDAPS account quarantine, and SYSVOL local-cache GPOs.",
+        "Code audit, bug-fixing, and UI enhancement of a Google Apps Script platform adding paginated slide view and direct Ctrl+P / PDF export.",
       challenge:
-        "Securely connecting remote sites and teleworkers, integrating low-spec PCs via Linux into AD, and enforcing lock policies, account hygiene, and internal visuals without network saturation.",
+        "Operational event matrices required repetitive manual formatting every time leadership needed an executive slide deck.",
       approach: [
-        "Configured AES-256 IKEv2 IPsec tunnels and Pre-Logon FortiClient VPN authenticated over LDAPS.",
-        "Joined Linux Mint endpoints to AD via SSSD, Realmd & Kerberos; wrote safe LDAPS quarantine scripts and SYSVOL PowerShell scripts with local caching and resolution-aware centering."
+        "Audited .gs, .html, and .json modules to fix logic bugs and optimize data queries.",
+        "Built a paginated presentation layout with automatic page breaks, Export PDF button, and native Ctrl+P print support."
       ],
       outcomes: [
-        "Single corporate identity login across both Windows and Linux endpoints.",
-        "Enforced 2-minute lock & account hygiene controls with zero bandwidth saturation."
+        "Instant conversion of operational records into presentation-ready executive PDFs.",
+        "Eliminated manual formatting errors and improved app reliability."
+      ]
+    },
+    "vpn-ipsec-teletrabajo-prelogon": {
+      highlightBadge: "Encrypted Connectivity",
+      period: "2026 · In Production",
+      context: "Network Security & Remote Access",
+      title: "IPsec IKEv2 Site-to-Site VPNs & Pre-Logon Remote Access",
+      impactMetric: "AES-256 Encryption · Remote AD",
+      businessValue:
+        "Enabled encrypted inter-institutional data exchange and allowed remote laptops to validate Windows domain credentials and GPOs prior to OS login.",
+      shortSummary:
+        "Designed IKEv2 IPsec tunnels with 1:1 NAT mappings and packaged SSL VPN clients with Pre-Logon service authenticated via LDAPS.",
+      challenge:
+        "Connecting shared external services without public port exposure and solving domain credential sync for off-site teleworkers.",
+      approach: [
+        "Negotiated AES-256 IKEv2 IPsec tunnels (DH Group 14/19, SHA-256) with strict Phase-2 selectors and least-privilege policies.",
+        "Configured FortiClient Pre-Logon tunnels, secure Split-Tunneling, and LDAPS authentication against Active Directory."
+      ],
+      outcomes: [
+        "Secure inter-institutional interoperability with zero public exposure.",
+        "Seamless remote domain sign-on keeping GPOs and passwords synchronized."
+      ]
+    },
+    "linux-ad-higiene-ldaps": {
+      highlightBadge: "Cross-Platform & AD",
+      period: "2026 · In Production",
+      context: "Endpoint Standardization",
+      title: "Linux Domain Join to Active Directory & Automated LDAPS Hygiene",
+      impactMetric: "Hardware Reuse + AD Auditing",
+      businessValue:
+        "Extended legacy PC lifespan using corporate Linux joined to Active Directory and enforced automated quarantine of disabled user accounts.",
+      shortSummary:
+        "Light distro benchmarking, Linux Mint AD integration (SSSD/Kerberos/Realmd), and safe LDAPS read-check script moving disabled accounts.",
+      challenge:
+        "Low-spec PCs struggled under heavy OS loads, Linux machines ran isolated with local accounts, and disabled AD users lingered in active OUs.",
+      approach: [
+        "Joined Linux Mint workstations to AD via SSSD, Kerberos, Realmd, mkhomedir, and AD-group sudoers delegation.",
+        "Developed safe LDAPS audit scripts (read-only verification mode) transferring disabled accounts to quarantine OUs."
+      ],
+      outcomes: [
+        "Unified corporate login credentials across both Windows and Linux endpoints.",
+        "Clean, audit-ready Active Directory structure."
+      ]
+    },
+    "gpo-hardening-comunicacion-cache": {
+      highlightBadge: "Hardening & GPO",
+      period: "2026 · In Production",
+      context: "Group Policy & SYSVOL",
+      title: "GPO Inactivity Hardening & Local-Cache Dynamic Visual Deployment",
+      impactMetric: "Physical Control + Zero Network Load",
+      businessValue:
+        "Closed unattended-workstation exposure via 2-minute auto-lock GPOs and delivered corporate visual campaigns via local cache without saturating file shares.",
+      shortSummary:
+        "Auto-lock Group Policies plus a SYSVOL PowerShell engine using verified local caching and resolution-aware visual centering.",
+      challenge:
+        "Unattended unlocked PCs posed data exposure risks, and fleet-wide visual asset distribution risked saturating central file shares.",
+      approach: [
+        "Enforced GPO screen lock after 120 seconds of inactivity and USB storage restrictions.",
+        "Built a SYSVOL PowerShell script downloading assets to a verified local cache, adjusting layout per screen resolution, and tracking state."
+      ],
+      outcomes: [
+        "Physical workstation security compliance across the organization.",
+        "Consistent visual deployment across endpoints with zero redundant network traffic."
+      ]
+    },
+    "pki-interna-certificados-digitales": {
+      highlightBadge: "Cryptography & TLS",
+      period: "2026 · Implemented",
+      context: "Public Key Infrastructure",
+      title: "Internal Certificate Authority (PKI) & Local SSL/TLS Encryption",
+      impactMetric: "Warning-Free Internal HTTPS",
+      businessValue:
+        "Eliminated browser security warnings across internal web portals and standardized multi-domain SAN certificates and digital signature support.",
+      shortSummary:
+        "Internal Root CA setup with OpenSSL, X.509 SAN certificate issuance, and trusted root deployment across corporate browsers and endpoints.",
+      challenge:
+        "Internal intranet web apps triggered untrusted connection warnings and needed valid TLS certificates for HTTPS operation.",
+      approach: [
+        "Created an internal Root CA, private keys, and CSRs issuing Subject Alternative Name (SAN) certificates.",
+        "Distributed the root certificate to corporate trust stores and supported PKCS#12 (.p12) signing containers."
+      ],
+      outcomes: [
+        "Fully encrypted internal HTTPS traffic without browser trust errors.",
+        "Reliable technical support for electronic signature workflows."
+      ]
+    },
+    "reingenieria-sistemas-legados-foxpro": {
+      highlightBadge: "Reverse Engineering",
+      period: "2026 · Documented",
+      context: "Software Modernization",
+      title: "Legacy System Reverse Engineering & Modernization (Visual FoxPro)",
+      impactMetric: "Business Logic & SQL Schema Recovery",
+      businessValue:
+        "Rescued undocumented business rules and data schemas from obsolete Visual FoxPro modules, establishing a safe roadmap for web/SQL migration.",
+      shortSummary:
+        "Forensic analysis of legacy Visual FoxPro source code (.DBF/.PRG/.SCX), relation mapping, and modern SQL relational architecture specification.",
+      challenge:
+        "Critical legacy modules lacked technical documentation and faced rising risks of data corruption and platform obsolescence.",
+      approach: [
+        "Inspected legacy source code, forms, and relational table structures (.DBF/.CDX).",
+        "Documented implicit business rules and designed the target SQL entity-relationship model and web migration specs."
+      ],
+      outcomes: [
+        "Full preservation of institutional business logic without disrupting live operations.",
+        "Clear engineering blueprint for building the modernized replacement."
+      ]
+    },
+    "estrategia-foss-contratacion-tic": {
+      highlightBadge: "IT Governance & Contracts",
+      period: "2026 · Ongoing Management",
+      context: "Planning & Public Procurement",
+      title: "Open-Source Strategy (FOSS), Technical RFPs & ICT Contract Governance",
+      impactMetric: "SLA Control · 4 Critical Contracts",
+      businessValue:
+        "Structured the phased open-source transition (ONLYOFFICE/RustDesk) and technically administered procurement, SLAs, and delivery acceptance across critical IT contracts.",
+      shortSummary:
+        "FOSS technical/economic feasibility studies, technical RFPs, market research, budget amendments, and ICT purchase-order administration.",
+      challenge:
+        "Optimizing budgets against rising proprietary licensing costs while ensuring legally sound technical specs and vendor SLA compliance.",
+      approach: [
+        "Evaluated open-source suites (ONLYOFFICE, self-hosted RustDesk, FOSS tools), peripheral compatibility, and user adoption manuals.",
+        "Authored technical RFPs, market studies, BI cloud-risk assessments (On-Premises Gateway), and administered Internet, Antivirus, Power BI, and Workspace contracts."
+      ],
+      outcomes: [
+        "Actionable roadmap to reduce recurring commercial licensing expenses.",
+        "Rigorous SLA verification, training validation, and technical acceptance."
+      ]
+    },
+    "homelab-hibrido-multisede": {
+      highlightBadge: "R&D & Lab",
+      period: "2026 · Ongoing",
+      context: "Hybrid Architecture & InfoSec",
+      title: "Multi-Site Hybrid Lab (Homelab) with WireGuard, Proxmox & Docker",
+      impactMetric: "Zero-Risk Pre-Prod Validation",
+      businessValue:
+        "Enabled safe pre-production testing of hypervisor major upgrades, container stacks, and defensive cybersecurity scenarios prior to production rollout.",
+      shortSummary:
+        "Geographically distributed home lab interconnected via encrypted WireGuard tunnels combining virtualization, NAS storage, and Docker microservices.",
+      challenge:
+        "Maintaining a high-fidelity testbed to validate critical infrastructure changes and document procedures without endangering live systems.",
+      approach: [
+        "Established encrypted point-to-point WireGuard VPN tunnels between distributed physical nodes.",
+        "Deployed Proxmox VE nodes, NAS/NFS storage, Docker stacks, and version-controlled technical documentation."
+      ],
+      outcomes: [
+        "Near-zero deployment surprises thanks to prior rollback and contingency rehearsal.",
+        "Continuous hands-on research and benchmarking environment."
       ]
     },
     "wayru-inventario-openwrt": {

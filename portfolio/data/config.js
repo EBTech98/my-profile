@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 
 window.PORTFOLIO_DATA.config = {
   // Pestaña inicial y etiqueta global de realce para hitos principales
-  featuredTabLabel: "★ Mayor Impacto",
+  featuredTabLabel: "★ Top 5 Impacto",
   defaultHighlightBadge: "Logro Destacado",
 
   // Ordenamiento automático según el campo numérico `priority` (1 = más importante)

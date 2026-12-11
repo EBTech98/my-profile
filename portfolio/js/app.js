@@ -26,10 +26,10 @@
       contacto: "Contacto"
     },
     navCta: "Contactar",
-    heroBtnProjects: "Explorar Proyectos Destacados",
+    heroBtnProjects: "Explorar Top 5 Proyectos",
     heroBtnMilestones: "Ver Línea de Hitos",
     heroBtnExperience: "Ver Experiencia",
-    privacyNote: "🔒 Métricas 100% reales y arquitectura anónima sin exposición de datos sensibles",
+    privacyNote: "ITIL v4 · Ingeniería · Sistemas en Producción",
     pillarsEyebrow: "Propuesta de Valor",
     pillarsTitle: "Qué aporto a tu organización",
     pillarsSubtitle:
@@ -71,12 +71,12 @@
       "Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.",
     copyEmailBtn: "✉️ Copiar Correo",
     toastCopied: (email) => `Correo copiado: ${email}`,
-    footerNote: "Portafolio modular GitHub Pages · Datos verificables y arquitectura sanitizada.",
+    footerNote: "Portafolio modular GitHub Pages · Editable desde portfolio/data/*.js.",
     modalStep1: "El Desafío (Cómo se abordó)",
     modalStep2: "Arquitectura e Implementación (Cómo se realizó)",
     modalStep3: "Pros y Resultados Obtenidos",
     modalStackHeading: "Tecnologías y Estándares Aplicados",
-    modalPrivacy: "🔒 Arquitectura presentada sin exponer datos sensibles",
+    modalPrivacy: "Caso de Estudio · Arquitectura y Resultados",
     modalPrev: "← Anterior",
     modalNext: "Siguiente →",
     pubLabel: "📄 Paper:",
@@ -127,7 +127,7 @@
     const ui = isEn ? Object.assign({}, UI_ES, EN_DATA.ui) : UI_ES;
     const cfgBase = Object.assign(
       {
-        featuredTabLabel: "★ Mayor Impacto",
+        featuredTabLabel: "★ Top 5 Impacto",
         defaultHighlightBadge: "Logro Destacado",
         sortByPriority: true,
         showPriorityBadge: true,
