@@ -80,7 +80,7 @@ window.PORTFOLIO_DATA_EN = {
     cvToolbarHint: "Synced from ../portfolio/data/*.js",
     cvIncludePhoto: "Include Photo",
     cvIncludeRefs: "Include References",
-    cvModeAts: "Classic ATS Mode",
+    cvModeAts: "ATS Mode (100% Parser-Safe)",
     cvModeExec: "Executive Layout",
     cvPrintBtn: "🖨️ Print / Save PDF",
     cvSideSkills: "Core Competencies",
