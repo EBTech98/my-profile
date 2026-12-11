@@ -1,0 +1,22 @@
+# ============================================================================
+# ARCHIVOS PRIVADOS Y LOCALES (EXCLUIDOS DEL REPOSITORIO PÚBLICO)
+# ============================================================================
+
+# Hoja de Vida imprimible (incluye foto, teléfono personal y referencias)
+cv/
+
+# Documentos fuente, capturas de LinkedIn y respaldos anteriores
+Anteriores/
+
+# Resúmenes e inventarios internos de trabajo
+all_conv_summaries.txt
+meaningful_convs.json
+proyectos_portafolio_cv.md
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/

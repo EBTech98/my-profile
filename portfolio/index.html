@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elvis Bonilla | Portafolio TIC, Ciberseguridad &amp; Automatización</title>
+  <meta
+    name="description"
+    content="Portafolio profesional de Elvis Alexander Bonilla Cadena: Ingeniero en Telecomunicaciones, Maestrante en Ciberseguridad, Certificado ITIL v4. Proyectos verificables de Automatización, Infraestructura TI, Ciberseguridad y Gestión."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Barra de Navegación Fija -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="brand-badge" id="nav-initials">EB</span>
+        <span class="brand-text">
+          <strong id="nav-name">Elvis Bonilla</strong>
+          <small>Telecom · Ciberseguridad · ITIL v4</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#hitos" class="nav-link">Hitos</a>
+        <a href="#experiencia" class="nav-link">Experiencia</a>
+        <a href="#formacion" class="nav-link">Formación</a>
+        <a href="#habilidades" class="nav-link">Stack</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Cambiar tema claro/oscuro"
+          title="Alternar modo claro / oscuro"
+        >
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="#contacto" class="btn btn-primary btn-sm" id="nav-cta">
+          Contactar
+        </a>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-availability">ITIL v4 Certified · Maestrante en Ciberseguridad</span>
+          </div>
+
+          <p class="hero-role" id="hero-role"></p>
+          <h1 class="hero-title" id="hero-headline"></h1>
+          <p class="hero-summary" id="hero-summary"></p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">
+              Explorar Proyectos Destacados
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#hitos" class="btn btn-secondary">
+              Ver Línea de Hitos
+            </a>
+            <a href="#experiencia" class="btn btn-ghost">
+              Ver Experiencia
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="meta-item" id="hero-location"></span>
+            <span class="meta-divider">•</span>
+            <span class="meta-item" id="hero-languages"></span>
+            <span class="meta-divider">•</span>
+            <span class="meta-item privacy-note">
+              🔒 Métricas 100% reales y arquitectura anónima sin exposición de datos sensibles
+            </span>
+          </div>
+        </div>
+
+        <!-- KPIs Cuantificables y Verificables -->
+        <div class="kpi-grid reveal" id="kpi-grid" aria-label="Indicadores clave de impacto"></div>
+      </div>
+    </section>
+
+    <!-- PILARES DE VALOR -->
+    <section class="section section-alt" id="propuesta">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Propuesta de Valor</span>
+          <h2 class="section-title">Qué aporto a tu organización</h2>
+          <p class="section-subtitle">
+            Perfil híbrido que conecta la operación crítica y atención VIP con automatización de procesos, endurecimiento de seguridad e ingeniería de redes.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- PORTAFOLIO DE PROYECTOS -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Casos de Éxito Verificables</span>
+          <h2 class="section-title">Proyectos e Implementaciones Realizadas</h2>
+          <p class="section-subtitle">
+            Selecciona una categoría o busca por herramienta (Power Apps, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
+          </p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              placeholder="Buscar tecnología (ej. Power Apps, Python, VBScript, Docker, OpenWRT)..."
+              aria-label="Buscar proyectos por tecnología o palabra clave"
+            />
+            <button type="button" id="clear-search" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-status-bar">
+          <span id="projects-count">Mostrando proyectos</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="empty-state hidden" id="projects-empty">
+          <p>No se encontraron proyectos que coincidan con tu búsqueda.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">
+            Restablecer filtros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÍNEA DE TIEMPO DE HITOS (PROGRESIÓN DE CARRERA) -->
+    <section class="section section-alt" id="hitos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Evolución Profesional</span>
+          <h2 class="section-title">Línea de Tiempo de Hitos Clave</h2>
+          <p class="section-subtitle">
+            Recorrido cronológico verificable desde el liderazgo estudiantil IEEE y titulación académica hasta la gestión VIP en banca y dirección técnica de infraestructura TIC.
+          </p>
+        </div>
+
+        <div class="milestones-grid reveal" id="milestones-grid"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA LABORAL DETALLADA -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Historial Comprobado</span>
+          <h2 class="section-title">Experiencia Profesional</h2>
+          <p class="section-subtitle">
+            Roles desempeñados, responsabilidades operativas y logros cuantificables en cada organización.
+          </p>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN, CERTIFICACIONES Y VOLUNTARIADO IEEE -->
+    <section class="section section-alt" id="formacion">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Credenciales &amp; Liderazgo</span>
+          <h2 class="section-title">Formación Académica, Certificaciones y Voluntariado</h2>
+          <p class="section-subtitle">
+            Respaldo académico en Telecomunicaciones y Ciberseguridad, certificación oficial ITIL v4 y liderazgo comprobado en IEEE.
+          </p>
+        </div>
+
+        <div class="credentials-layout reveal">
+          <div class="credential-column">
+            <h3 class="column-heading">🎓 Educación &amp; Publicación</h3>
+            <div class="credential-stack" id="education-list"></div>
+          </div>
+
+          <div class="credential-column">
+            <h3 class="column-heading">🏅 Certificaciones &amp; Formación Cloud</h3>
+            <div class="credential-stack" id="certifications-list"></div>
+          </div>
+
+          <div class="credential-column">
+            <h3 class="column-heading">🤝 Liderazgo &amp; Voluntariado IEEE</h3>
+            <div class="credential-stack" id="volunteering-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIZ DE STACK TECNOLÓGICO -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Capacidades Técnicas</span>
+          <h2 class="section-title">Ecosistema Tecnológico y Competencias</h2>
+          <p class="section-subtitle">
+            Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section section-contact" id="contacto">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-content">
+            <span class="section-eyebrow">Contacto Directo</span>
+            <h2 class="contact-title">¿Conversamos sobre cómo aportar valor a tu equipo?</h2>
+            <p class="contact-text">
+              Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.
+            </p>
+          </div>
+
+          <div class="contact-actions" id="contact-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="footer-copy"></p>
+      <p class="footer-note">
+        Portafolio modular GitHub Pages · Datos verificables y arquitectura sanitizada.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CASO DE ESTUDIO -->
+  <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-badges">
+          <span class="badge badge-category" id="modal-category"></span>
+          <span class="badge badge-metric" id="modal-metric"></span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar detalle">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <h3 class="modal-title" id="modal-title"></h3>
+
+        <div class="case-block">
+          <div class="case-block-label">
+            <span class="step-num">01</span>
+            <h4>El Desafío (Cómo se abordó)</h4>
+          </div>
+          <p id="modal-challenge"></p>
+        </div>
+
+        <div class="case-block">
+          <div class="case-block-label">
+            <span class="step-num">02</span>
+            <h4>Arquitectura e Implementación (Cómo se realizó)</h4>
+          </div>
+          <ul class="case-list" id="modal-approach"></ul>
+        </div>
+
+        <div class="case-block case-block-highlight">
+          <div class="case-block-label">
+            <span class="step-num">03</span>
+            <h4>Pros y Resultados Obtenidos</h4>
+          </div>
+          <ul class="case-list case-list-check" id="modal-outcomes"></ul>
+        </div>
+
+        <div class="case-block">
+          <h4 class="stack-heading">Tecnologías y Estándares Aplicados</h4>
+          <div class="tag-list" id="modal-stack"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-privacy">🔒 Arquitectura presentada sin exponer datos sensibles</span>
+        <div class="modal-nav-btns">
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">← Anterior</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- MÓDULOS DE DATOS -->
+  <script src="./data/profile.js"></script>
+  <script src="./data/experience.js"></script>
+  <script src="./data/education.js"></script>
+  <script src="./data/projects.js"></script>
+  <script src="./data/skills.js"></script>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
