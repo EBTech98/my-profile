@@ -2,8 +2,8 @@
  * ============================================================================
  * MÓDULO DE PERFIL PROFESIONAL Y CONFIGURACIÓN GENERAL (PÚBLICO GITHUB PAGES)
  * ============================================================================
- * Información 100% verificable basada en CV oficial, LinkedIn y documentación
- * técnica real. No contiene teléfonos privados ni datos sensibles internos.
+ * Información 100% verificable. Diferencia claramente tu rol actual (2026)
+ * de tus experiencias anteriores (2022 - May 2026).
  */
 
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
@@ -15,15 +15,14 @@ window.PORTFOLIO_DATA.profile = {
   roleTitle:
     "Ing. en Telecomunicaciones · Maestrante en Ciberseguridad · Analista, Administrador TI & Builder / Vibe-Coder (ITIL v4)",
   availabilityBadge:
-    "ITIL v4 Certified · Maestría en Ciberseguridad · Abierto a Liderazgo TI, Infraestructura, Ciberseguridad & Automatización",
+    "ITIL v4 Certified · Maestría en Ciberseguridad · Infraestructura, Seguridad & Automatización",
   location: "Quito / Ibarra, Ecuador · Presencial, Híbrido y Remoto",
 
   heroHeadline:
-    "Analizo problemas complejos, administro infraestructuras críticas y construyo soluciones reales a velocidad moderna.",
+    "Analizo problemas complejos, administro infraestructuras críticas y construyo soluciones reales en producción.",
   heroSummary:
-    "Ingeniero en Telecomunicaciones (EPN) y Maestrante en Seguridad Informática (UTN) con certificación ITIL v4 y formación en AWS y Azure (+80 h). Combino disciplina operativa de misión crítica (soporte VIP en banca con SLA < 1 hora, redes, servidores y ciberseguridad) con mentalidad ejecutora y programación asistida por IA (Vibe-Coding) para transformar procesos manuales en plataformas seguras, medibles y de bajo costo.",
+    "Ingeniero en Telecomunicaciones (EPN) y Maestrante en Seguridad Informática (UTN) con certificación ITIL v4 y formación en AWS y Azure (+80 h). Actualmente administro infraestructura crítica, seguridad de redes, observabilidad RMM y desarrollo de sistemas internos en el sector público; previamente lideré soporte VIP bancario (SLA < 1 h) y automatización de procesos. Combino criterio de ingeniería con programación asistida por IA (Vibe-Coding) para entregar soluciones auditables, seguras y sostenibles.",
 
-  // Etiquetas de identidad profesional rápida (escaneo inmediato para reclutadores)
   roleTags: [
     "Analista TIC & Procesos",
     "Administrador de Infraestructura & Redes",
@@ -43,55 +42,55 @@ window.PORTFOLIO_DATA.profile = {
     { name: "Inglés", level: "B2 (Profesional)" }
   ],
 
-  // Métricas 100% reales y comprobables de implementaciones documentadas
+  // KPIs balanceados a lo largo de toda la trayectoria profesional
   kpis: [
     {
-      value: "4.5h → 1h50m",
-      label: "Reducción en Staging de Equipos",
-      detail: "Hardening y validación automatizados (fase de hardening reducida a 5 min)"
+      value: "4+ Años",
+      label: "Trayectoria TIC & Seguridad",
+      detail: "Infraestructura pública actual, banca VIP, telecomunicaciones y ciberseguridad"
     },
     {
-      value: "3,841",
-      label: "Páginas Digitales \"Cero Papel\"",
-      detail: "7,682 impresiones evitadas con Power Platform + extensión Edge client-side"
+      value: "4.5h → 1h50m",
+      label: "Eficiencia en Staging & Hardening",
+      detail: "Automatización nativa auditada con hash SHA-256 (hardening reducido a 5 min)"
     },
     {
       value: "< 1 hora",
       label: "SLA Soporte Crítico VIP",
-      detail: "Atención directa a ejecutivos nivel C y Altas Gerencias bajo marco ITIL v4"
+      detail: "Gestión de incidentes de nivel ejecutivo bajo estándares ITIL v4"
     },
     {
-      value: "ITIL v4",
-      label: "Gestión & Posgrado Ciberseguridad",
-      detail: "Certificación PeopleCert vigente + Maestría en Seguridad Informática (UTN)"
+      value: "SNMP · RMM · SSO",
+      label: "Sistemas en Producción",
+      detail: "Fiscalización SNMP, Tactical RMM, Docker+LDAPS, C#/.NET y Keycloak"
     }
   ],
 
-  // Pilares de valor (Perfil 360°: Analista · Administrador · Ejecutor · Builder/Vibe-Coder)
+  // Pilares de valor (Perfil 360°)
   pillars: [
     {
       icon: "briefcase",
       title: "Analista & Estratega TIC",
       description:
-        "Traduzco cuellos de botella operativos en soluciones viables: estudios de mercado, Términos de Referencia (TDR), control de SLAs, analítica Power BI (DAX) y liderazgo de equipos (IEEE)."
+        "Traduzco cuellos de botella en arquitectura viable: Términos de Referencia (TDR), fiscalización de contratos y SLAs, analítica Power BI (DAX) y liderazgo de equipos (IEEE)."
     },
     {
       icon: "server",
       title: "Administrador de Infraestructura & Redes",
       description:
-        "Operación integral bajo ITIL v4: virtualización Proxmox/Docker, Active Directory/LDAPS, Linux corporativo, RMM centralizado, Cisco WLC/VLANs, OpenWRT y monitoreo 24/7."
+        "Operación integral bajo ITIL v4: virtualización Proxmox/Docker, Active Directory/LDAPS, Linux corporativo, RMM centralizado, Cisco WLC/VLANs, OpenWRT y telemetría SNMP."
     },
     {
       icon: "shield",
       title: "Ejecutor de Ciberseguridad & Hardening",
       description:
-        "Endurecimiento de puestos (VBScript/Batch/GPO, validación SHA-256), firewalls FortiGate (QoS/IPS), VPNs IPsec/SSL, SSO Keycloak (OIDC/PKCE) y fundamentos ISO 27005 / NIST."
+        "Endurecimiento de estaciones (VBScript/Batch/GPO, SHA-256), firewalls FortiGate (QoS/IPS), VPNs IPsec/SSL, SSO Keycloak (OIDC/PKCE) y marcos ISO 27005 / NIST."
     },
     {
       icon: "code",
       title: "Programador & Vibe-Coder (Agilidad con IA)",
       description:
-        "Prototipado y entrega rápida asistida por IA con criterio arquitectónico: Power Apps/Automate, Office Scripts, Python, C#/.NET, JavaScript (Vue.js, PDF.js/pdf-lib) y portales web internos."
+        "Diseño y despliegue ágil asistido por IA con rigor técnico: Python, C#/.NET, PowerShell, JavaScript (Vue.js, PDF.js/pdf-lib), portales LDAPS y soluciones Microsoft 365."
     }
   ]
 };

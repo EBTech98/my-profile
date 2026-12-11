@@ -1,476 +1,505 @@
 /**
  * ============================================================================
- * MÓDULO DE PROYECTOS E HITOS DESTACADOS (ORDENADOS POR IMPORTANCIA E IMPACTO)
+ * MÓDULO DE PROYECTOS E HITOS (MODULAR Y ORDENADO POR IMPORTANCIA REAL)
  * ============================================================================
- * Ordenados estratégicamente de mayor a menor impacto operativo, económico,
- * de seguridad y de transformación digital (100% verificables, sin datos sensibles).
+ * GUÍA RÁPIDA PARA TI O QUIEN CLONE ESTE REPOSITORIO:
+ * - `priority`: Número entero (1 = máxima importancia). La página ordena todo
+ *   automáticamente usando este número si `config.sortByPriority = true`.
+ * - `featured`: true = aparece en la pestaña destacada inicial.
+ * - `highlightBadge`: Etiqueta personalizada de realce (ej. "Proyecto Estrella",
+ *   "En Producción", "Ahorro Documentado"). Si se omite, usa la etiqueta global.
+ * - `status`: "active" (vigente/producción) | "completed" (pasado/finalizado).
+ * - `period`: Fecha o rango exacto para evitar confusión entre pasado y presente.
  */
 
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 
 window.PORTFOLIO_DATA.projects = [
-  // ==========================================================================
-  // TOP 10 HITOS ESTRELLA — ORDENADOS POR IMPACTO ESTRATÉGICO Y VALOR REAL
-  // ==========================================================================
   {
-    id: "banco-ecosistema-cero-papel",
+    id: "telemetry-impresion-snmp-linux",
+    priority: 1,
     featured: true,
-    rank: 1,
-    category: "Desarrollo & Integraciones",
-    categoryKey: "dev",
-    context: "Entorno Bancario · SoftwareOne",
-    title: "Ecosistema \"Cero Papel\": Digitalización Documental con Costo Cero",
-    impactMetric: "3,841 Páginas Digitales · 7,682 Impresiones Evitadas",
+    highlightBadge: "Producción · Auditoría Autónoma",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Observabilidad & RMM",
+    categoryKey: "rmm",
+    context: "Infraestructura Linux & Redes",
+    title: "Sistema Autónomo de Fiscalización e Impresión (SNMP + API + Linux)",
+    impactMetric: "Lectura Física SNMP · Conciliación 1:1",
     businessValue:
-      "Eliminó cuellos de botella en actas físicas de activos, aceleró el cierre de tickets y generó trazabilidad 100% digital sin gastar un dólar adicional en licenciamiento.",
+      "Eliminó la dependencia de reportes de terceros para auditar facturación de impresión, capturando contadores físicos reales directamente por red y congelando cierres mensuales verificables.",
     shortSummary:
-      "Arquitectura Low-Code en Microsoft 365 (Power Apps, SharePoint Online sin Dataverse y Power Automate) que digitalizó entregas, recepciones e informes técnicos con firma manuscrita.",
+      "Plataforma web desplegada en producción sobre Rocky Linux que combina API de servidor de impresión (PaperCut MF) y lectura directa de odómetros físicos por SNMP (UDP/161).",
     challenge:
-      "Los procesos de entrega-recepción de activos tecnológicos, informes técnicos de mantenimiento, préstamos y movimientos de inventario dependían de formularios impresos, generando demoras en el cierre de tickets y falta de trazabilidad en tiempo real.",
+      "Validar mensualmente la facturación del parque de impresión sin depender de archivos tardíos del proveedor ni perder el historial exacto de impresiones, copias y clics físicos por equipo.",
     approach: [
-      "Diseño de aplicación multiplataforma en Power Apps (Canvas) alineada a la identidad corporativa, con formularios dinámicos por tipo de acta, validaciones obligatorias y captura de firmas manuscritas digitales mediante Pen Input.",
-      "Modelado relacional en listas de SharePoint Online indexadas para superar el límite de delegación (>2,000 registros) sin requerir Dataverse ni conectores Premium.",
-      "Orquestación en Power Automate convirtiendo plantillas con firmas Base64 a PDF bloqueado contra edición mediante OneDrive for Business, con notificación automática por Outlook 365 y manejo de errores en bloques Scope (Try-Catch)."
+      "Integración directa contra interfaces API del servidor de impresión corporativo para extraer estadísticas en tiempo real.",
+      "Implementación de módulo autónomo de sondeo SNMP (UDP/161) leyendo odómetros físicos de equipos multifuncionales y congelando cortes mensuales automáticos.",
+      "Despliegue en servidor de producción Rocky Linux con políticas Find-Me Printing, impresión móvil (IPP) y respaldos preventivos."
     ],
     outcomes: [
-      "3,841 páginas generadas digitalmente y 7,682 impresiones evitadas (corte abril 2026).",
-      "Costo cero en licenciamiento adicional aprovechando Microsoft 365 estándar.",
-      "Trazabilidad documental centralizada y reducción directa en tiempos de cierre operativo de tickets."
+      "Autonomía total para auditar planillas de proveedor con conciliación 1:1 verificado.",
+      "Visibilidad en vivo por usuario y departamento más control de privacidad en documentos impresos."
     ],
-    stack: ["Power Apps (Canvas)", "Power Automate", "SharePoint Online", "OneDrive PDF", "Outlook 365", "Pen Input"]
+    stack: ["SNMP (UDP/161)", "PaperCut API", "Rocky Linux", "Python / Web", "Find-Me Printing", "IPP"]
   },
   {
-    id: "banco-hardening-staging-vbscript",
+    id: "ecosistema-rmm-edid-remediacion",
+    priority: 2,
     featured: true,
-    rank: 2,
-    category: "Ciberseguridad & IAM",
-    categoryKey: "sec",
-    context: "Entorno Bancario · SoftwareOne",
-    title: "Suite Nativa de Hardening, Integridad SHA-256 y Auditoría HTML",
-    impactMetric: "4.5h → 1h 50m por Equipo · Hardening en 5 min",
-    businessValue:
-      "Redujo en más de la mitad el tiempo de entrega de cada equipo corporativo, cumpliendo estrictas políticas bancarias sin depender de software externo ni PowerShell.",
-    shortSummary:
-      "Automatización de alistamiento (staging) y endurecimiento bancario en VBScript/Batch respetando GPOs restrictivas, con validación SHA-256 (certutil) y reporte HTML auditable.",
-    challenge:
-      "Las Políticas de Grupo (GPO) restringían PowerShell (.ps1) y ejecutables externos en estaciones de usuarios finales, mientras la preparación y endurecimiento manual de cada equipo tomaba 4.5 horas.",
-    approach: [
-      "Desarrollo de scripts modulares sobre motores nativos de Windows (VBScript / WSH y Batch / CMD) sin dependencias externas.",
-      "Automatización de claves de registro de seguridad, bloqueo por inactividad, restricción de puertos USB, auditoría del grupo local Administradores y verificación de agentes (antivirus/EDR, VPN, BitLocker y gestión remota).",
-      "Validación criptográfica de hashes SHA-256 mediante certutil para verificar integridad de instaladores y paquetes.",
-      "Compilación automática de un reporte autocontenido en HTML/CSS con indicadores CUMPLE / NO CUMPLE adjunto como evidencia al acta digital."
-    ],
-    outcomes: [
-      "Reducción comprobada del tiempo total de alistamiento de 4.5 horas a 1 hora y 50 minutos por equipo.",
-      "Fase de hardening y verificación reducida a 5 minutos con evidencia técnica auditable."
-    ],
-    stack: ["VBScript (WSH)", "Batch / CMD", "certutil (SHA-256)", "Windows Registry", "BitLocker CLI", "HTML5 / CSS3"]
-  },
-  {
-    id: "banco-mapeador-firmas-edge",
-    featured: true,
-    rank: 3,
-    category: "Desarrollo & Integraciones",
-    categoryKey: "dev",
-    context: "Entorno Bancario · SoftwareOne",
-    title: "Extensión Nativa Microsoft Edge: Mapeador Visual de Firmas PDF",
-    impactMetric: "100% Client-Side · Cero Fuga de Documentos",
-    businessValue:
-      "Evitó que formatos oficiales bancarios se subieran a herramientas web externas, resolviendo en segundos el mapeo exacto de firmas digitales dentro del navegador.",
-    shortSummary:
-      "Extensión desarrollada en JavaScript (ES6+) con PDF.js y pdf-lib para mapear coordenadas exactas (X, Y) sobre formatos PDF oficiales directamente en la memoria del navegador.",
-    challenge:
-      "Configurar coordenadas exactas para insertar firmas digitales automatizadas en formatos PDF oficiales del banco sin utilizar herramientas web de terceros que expusieran documentos internos.",
-    approach: [
-      "Desarrollo de extensión nativa para Microsoft Edge (Chromium / Manifest V3) en JavaScript (ES6+), HTML5 y CSS3.",
-      "Integración local de PDF.js (renderizado visual en canvas interactivo) y pdf-lib (manipulación e inserción precisa de capas de firma).",
-      "Procesamiento 100% client-side en memoria local, sin telemetría ni envío de archivos hacia servidores externos."
-    ],
-    outcomes: [
-      "Eliminación total de riesgos de fuga de documentos bancarios hacia servicios web externos.",
-      "Precisión milimétrica en el mapeo de coordenadas (X, Y) para las plantillas automatizadas de Power Automate."
-    ],
-    stack: ["JavaScript (ES6+)", "Edge Extension (MV3)", "PDF.js", "pdf-lib", "HTML5 / CSS3", "Client-Side Security"]
-  },
-  {
-    id: "ecosistema-rmm-edid",
-    featured: true,
-    rank: 4,
+    highlightBadge: "Gobernanza de Flota",
+    status: "active",
+    period: "2026 · En Producción",
     category: "Observabilidad & RMM",
     categoryKey: "rmm",
     context: "Gestión Centralizada de Endpoints",
-    title: "Plataforma RMM Corporativa e Inventario Automatizado de Hardware (EDID)",
-    impactMetric: "Control Centralizado + Auditoría EDID",
+    title: "Plataforma RMM, Auditoría Binaria EDID y Remediación Forense de Flota",
+    impactMetric: "Control Centralizado · Auditoría EDID & RAM",
     businessValue:
-      "Sustituyó levantamientos manuales propensos a error por un inventario técnico exacto de hardware, monitores y software desplegado automáticamente vía GPO.",
+      "Centralizó el soporte desatendido de estaciones, sustituyó inventarios manuales por extracción exacta de hardware/monitores y resolvió fugas críticas de memoria en equipos corporativos.",
     shortSummary:
-      "Despliegue desatendido de agentes RMM mediante GPO de Active Directory y motor PowerShell para decodificación binaria EDID de monitores y saneamiento de software.",
+      "Despliegue masivo de Tactical RMM vía GPO, parser binario EDID en PowerShell y diagnóstico forense remoto de memoria virtual, Kernel Pool y procesos OEM en producción.",
     challenge:
-      "Ausencia de visibilidad centralizada sobre el parque de estaciones de trabajo y procesos manuales lentos para verificar inventario de hardware, monitores duales y software instalado.",
+      "Falta de control centralizado sobre el parque informático, levantamientos manuales lentos de monitores/activos y episodios de lentitud severa por agotamiento de memoria y procesos OEM en segundo plano.",
     approach: [
-      "Despliegue de servidor Tactical RMM con autenticación de doble factor (2FA/TOTP) y control basado en roles (RBAC).",
-      "Implementación desatendida de agentes vía Directivas de Grupo (GPO) y scripts en PowerShell.",
-      "Desarrollo de script PowerShell que consulta WMI/CIM y decodifica bloques binarios EDID para extraer fabricante, modelo y número de serie exacto de pantallas y hardware.",
-      "Automatización de desinstalación silenciosa de agentes de inventario obsoletos y software no autorizado."
+      "Implementación de Tactical RMM protegido con 2FA/TOTP y RBAC, desplegado de forma desatendida mediante GPO de Active Directory.",
+      "Desarrollo de scripts en PowerShell consultando WMI/CIM y decodificando bloques binarios EDID para obtener marca, modelo y serial exacto de cada monitor y componente.",
+      "Auditoría forense remota de memoria virtual (pagefile), Kernel Non-Paged Pool y depuración de telemetría OEM preservando íntegros los agentes de gestión remota."
     ],
     outcomes: [
-      "Consola centralizada de monitoreo, inventario técnico y soporte remoto sin interrumpir al usuario.",
-      "Trazabilidad exacta de monitores y componentes frente a controles de activos fijos."
+      "Inventario técnico exacto y trazable de estaciones y monitores duales sin trabajo manual.",
+      "Recuperación comprobada de estabilidad y memoria libre en equipos críticos verificada por auditoría CSV automatizada."
     ],
-    stack: ["Tactical RMM", "PowerShell", "WMI/CIM", "EDID Parser", "Active Directory GPO", "2FA/TOTP"]
-  },
-  {
-    id: "banco-analitica-powerbi-office-scripts",
-    featured: true,
-    rank: 5,
-    category: "Observabilidad & RMM",
-    categoryKey: "rmm",
-    context: "Entorno Bancario · SoftwareOne",
-    title: "Analítica Operacional VIP, Sostenibilidad y Office Scripts (TypeScript)",
-    impactMetric: "BI Gerencial · Control SLA & Huella CO₂",
-    businessValue:
-      "Convirtió registros operativos dispersos en tableros ejecutivos en tiempo real para medir SLA (< 1h), carga por sede y ahorro ambiental del programa Cero Papel.",
-    shortSummary:
-      "Dashboards ejecutivos en Power BI (DAX) conectados a SharePoint y libros maestros en Excel Online automatizados con Office Scripts (TypeScript).",
-    challenge:
-      "La gerencia requería visibilidad sobre atenciones en sitio y soporte VIP, cumplimiento de SLA e impacto ambiental del programa \"Cero Papel\", superando cuellos de botella al cruzar grandes volúmenes históricos de tickets.",
-    approach: [
-      "Construcción de modelo semántico en Power BI con medidas DAX (YTD, DATEADD, SAMEPERIODLASTYEAR, RANKX) evaluando productividad técnica, incidencias por torre/piso/agencia y SLAs.",
-      "Implementación de panel de sostenibilidad midiendo hojas ahorradas, kilogramos de papel evitados, litros de agua conservados y reducción estimada de CO₂.",
-      "Desarrollo de scripts programados en Office Scripts (TypeScript) sobre Excel Online orquestados con Power Automate para limpiar formatos, deduplicar y normalizar fechas automáticamente."
-    ],
-    outcomes: [
-      "Visibilidad gerencial continua de indicadores operativos VIP y cumplimiento de SLA (< 1 hora).",
-      "Eliminación de tareas manuales de limpieza y consolidación de reportes históricos."
-    ],
-    stack: ["Power BI", "DAX", "Office Scripts (TypeScript)", "Excel Online", "Power Automate", "SharePoint Online"]
-  },
-  {
-    id: "portal-autogestion-ad",
-    featured: true,
-    rank: 6,
-    category: "Desarrollo & Integraciones",
-    categoryKey: "dev",
-    context: "Identidad Corporativa",
-    title: "Portal Web de Autogestión de Identidad Corporativa (AD/LDAP)",
-    impactMetric: "Autoservicio Seguro vía LDAPS",
-    businessValue:
-      "Descongestionó la mesa de ayuda de solicitudes rutinarias al permitir que cada usuario actualice su contraseña, extensión y foto directamente contra el directorio.",
-    shortSummary:
-      "Aplicación web interna conectada de forma cifrada al Directorio Activo para autogestión segura de credenciales y datos de contacto.",
-    challenge:
-      "La mesa de soporte recibía requerimientos recurrentes para cambios de contraseña, actualización de extensiones telefónicas y fotografías de perfil en el directorio corporativo.",
-    approach: [
-      "Desarrollo de aplicativo web ligero desplegado en intranet para consulta y edición autorizada.",
-      "Integración directa mediante protocolo cifrado LDAPS contra el controlador de dominio corporativo.",
-      "Validación de identidad del usuario autenticado y cumplimiento de políticas de complejidad de contraseñas."
-    ],
-    outcomes: [
-      "Autogestión segura disponible para los usuarios sin intervención manual del equipo de TI.",
-      "Datos de contacto y perfiles del directorio institucional actualizados de forma continua."
-    ],
-    stack: ["LDAPS (636)", "Active Directory", "Web Backend", "HTML5 / CSS3", "JavaScript"]
+    stack: ["Tactical RMM", "PowerShell", "WMI/CIM", "EDID Binary Parser", "Active Directory GPO", "2FA/TOTP"]
   },
   {
     id: "suite-colaborativa-onpremise",
+    priority: 3,
     featured: true,
-    rank: 7,
+    highlightBadge: "Soberanía Cloud Privada",
+    status: "active",
+    period: "2026 · En Producción",
     category: "Infraestructura & Cloud",
     categoryKey: "infra",
-    context: "Infraestructura On-Premise",
-    title: "Suite Colaborativa Privada On-Premise en Contenedores + LDAPS",
-    impactMetric: "100% Soberanía de Datos · Auth Unificada",
+    context: "Contenedores & Virtualización",
+    title: "Suite Colaborativa Privada On-Premise en Docker + LDAPS",
+    impactMetric: "100% Soberanía de Datos · Stack Multicapa",
     businessValue:
-      "Brindó herramientas modernas de colaboración (calendarios, Kanban y tareas) sin exponer datos fuera de la red interna ni depender de suscripciones cloud.",
+      "Habilitó herramientas modernas de colaboración (calendarios, tableros Kanban y tareas) dentro de la infraestructura propia, sin suscripciones externas ni duplicación de credenciales.",
     shortSummary:
-      "Despliegue modular en Docker Compose (Nextcloud Hub, PostgreSQL 16, Redis y Nginx) sobre virtualización Proxmox VE, integrado vía LDAPS al Directorio Activo.",
+      "Arquitectura modular contenedorizada con Docker Compose (Nextcloud Hub, PostgreSQL 16, Redis y Nginx) sobre hipervisor Proxmox VE, integrada vía LDAPS con Active Directory.",
     challenge:
-      "Habilitar herramientas modernas de colaboración (calendarios, tableros Kanban y gestión de tareas) bajo control interno absoluto sin depender de servicios en la nube pública.",
+      "Proveer un entorno colaborativo moderno bajo control interno absoluto de la organización, garantizando autenticación única y alto rendimiento.",
     approach: [
-      "Aprovisionamiento de máquina virtual optimizada sobre hipervisor KVM/Proxmox con red segmentada.",
-      "Orquestación en capas mediante Docker Compose: aplicación colaborativa, PostgreSQL 16, caché Redis y proxy inverso Nginx.",
-      "Integración de autenticación mediante LDAP sobre SSL (LDAPS) contra el Directorio Activo y notificaciones vía SMTP."
+      "Aprovisionamiento de máquina virtual optimizada sobre hipervisor KVM/Proxmox con agente QEMU y red segmentada.",
+      "Orquestación por capas mediante Docker Compose: aplicación colaborativa, PostgreSQL 16, caché en memoria Redis y proxy inverso Nginx.",
+      "Integración de identidad mediante LDAP sobre SSL (LDAPS) contra Active Directory y pasarela SMTP para notificaciones."
     ],
     outcomes: [
-      "Soberanía y resguardo interno de la información colaborativa con acceso mediante credenciales corporativas únicas.",
-      "Arquitectura modular documentada por fases con respaldos automatizados."
+      "Control y soberanía total de los datos colaborativos con acceso mediante credenciales corporativas.",
+      "Arquitectura replicable documentada por fases con esquema de respaldos."
     ],
     stack: ["Docker Compose", "Nextcloud Hub", "PostgreSQL 16", "Redis", "Nginx", "Proxmox VE", "LDAPS"]
   },
   {
-    id: "telemetry-impresion-linux",
+    id: "banco-hardening-staging-vbscript",
+    priority: 4,
     featured: true,
-    rank: 8,
-    category: "Observabilidad & RMM",
-    categoryKey: "rmm",
-    context: "Servicios Linux & Ahorro",
-    title: "Dashboard de Telemetría de Impresión en Tiempo Real (API + Rocky Linux)",
-    impactMetric: "Producción On-Premise · Consulta en Vivo",
+    highlightBadge: "Eficiencia & Ciberseguridad",
+    status: "completed",
+    period: "Nov 2023 — May 2026",
+    category: "Ciberseguridad & IAM",
+    categoryKey: "sec",
+    context: "Experiencia Previa · Banca (SoftwareOne)",
+    title: "Suite Nativa de Hardening, Integridad SHA-256 y Auditoría HTML",
+    impactMetric: "4.5h → 1h 50m por Equipo · Hardening en 5 min",
     businessValue:
-      "Eliminó la dependencia de proveedores externos para auditar impresiones y reforzó la confidencialidad mediante liberación segura Find-Me Printing e impresión móvil.",
+      "Redujo en más de la mitad el tiempo de alistamiento de cada estación corporativa bajo GPOs bancarias restrictivas, generando evidencia técnica auditable sin software de terceros.",
     shortSummary:
-      "Integración directa vía API con servidor de impresión corporativo (PaperCut MF), desplegada en producción sobre Rocky Linux.",
+      "Se desarrolló una suite nativa en VBScript/Batch sin dependencias externas para automatizar el endurecimiento bancario, validar hashes SHA-256 (certutil) y emitir reportes HTML.",
     challenge:
-      "Dependencia externa para obtener métricas de impresión actualizadas, falta de impresión desde dispositivos móviles y exposición de documentos impresos en bandejas compartidas.",
+      "Las Políticas de Grupo (GPO) del entorno bancario bloqueaban PowerShell (.ps1) y binarios no firmados, mientras la preparación manual de cada equipo consumía 4.5 horas.",
     approach: [
-      "Consumo directo de interfaces API del servidor de impresión corporativo para extraer eventos y estadísticas en tiempo real.",
-      "Despliegue en servidor de producción Rocky Linux con esquema de respaldo preventivo.",
-      "Soporte a colas seguras (Find-Me Printing) e impresión inalámbrica desde dispositivos Android/iOS."
+      "Se programaron módulos nativos sobre Windows Script Host (VBScript) y Batch/CMD respetando las restricciones de ejecución.",
+      "Se automatizó el control de claves de registro, bloqueo de sesión, restricción USB, auditoría de administradores locales y validación de agentes (EDR, VPN, BitLocker).",
+      "Se integró validación criptográfica SHA-256 con certutil y compilación automática de reporte HTML (CUMPLE / NO CUMPLE)."
     ],
     outcomes: [
-      "Visibilidad instantánea de consumos de impresión por usuario y departamento.",
-      "Control de privacidad en entrega de documentos impresos y autonomía operativa."
+      "Redujo el tiempo total de staging de 4.5 horas a 1 hora y 50 minutos por estación (fase de hardening en 5 minutos).",
+      "Entregó evidencia técnica estandarizada y auditable para cada equipo preparado."
     ],
-    stack: ["PaperCut API", "Rocky Linux", "Python / Web", "Find-Me Printing", "Active Directory", "IPP"]
+    stack: ["VBScript (WSH)", "Batch / CMD", "certutil (SHA-256)", "Windows Registry", "BitLocker CLI", "HTML5 / CSS3"]
+  },
+  {
+    id: "portal-autogestion-ad",
+    priority: 5,
+    featured: true,
+    highlightBadge: "Autoservicio Seguro",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Desarrollo & Integraciones",
+    categoryKey: "dev",
+    context: "Identidad Corporativa",
+    title: "Portal Web de Autogestión de Identidad Corporativa (AD / LDAPS)",
+    impactMetric: "Integración Directa LDAPS (636)",
+    businessValue:
+      "Descongestionó la mesa de ayuda de solicitudes rutinarias al facultar al personal para gestionar de forma segura su contraseña, extensión telefónica y foto directamente contra el directorio.",
+    shortSummary:
+      "Aplicación web interna conectada de forma cifrada al Directorio Activo para autogestión segura de credenciales y actualización de perfil corporativo.",
+    challenge:
+      "La mesa de soporte recibía requerimientos repetitivos de cambio de contraseña, actualización de extensiones telefónicas y fotografías de perfil en el directorio institucional.",
+    approach: [
+      "Desarrollo de aplicativo web ligero en intranet orientado a autoservicio rápido.",
+      "Conexión directa por protocolo cifrado LDAPS (puerto 636) contra el controlador de dominio.",
+      "Validación de identidad del usuario autenticado y cumplimiento de políticas de complejidad de contraseñas."
+    ],
+    outcomes: [
+      "Reducción de carga operativa en soporte nivel 1 sin exponer herramientas administrativas.",
+      "Directorio corporativo permanentemente actualizado por los propios funcionarios."
+    ],
+    stack: ["LDAPS (636)", "Active Directory", "Web Backend", "HTML5 / CSS3", "JavaScript"]
+  },
+  {
+    id: "optimizacion-qos-forense-firewall",
+    priority: 6,
+    featured: true,
+    highlightBadge: "Seguridad Perimetral",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Ciberseguridad & IAM",
+    categoryKey: "sec",
+    context: "Redes & Firewall NGFW",
+    title: "Optimización QoS (Traffic Shaping) y Análisis Forense en Firewall NGFW",
+    impactMetric: "Control WAN & Blindaje de VIPs",
+    businessValue:
+      "Eliminó la saturación del enlace de Internet en horas pico al depurar tráfico anómalo en políticas públicas y aplicar límites efectivos de ancho de banda por sesión e IP.",
+    shortSummary:
+      "Diagnóstico profundo en CLI (packet sniffing, FortiView, NAT/VIPs), endurecimiento IPS y reingeniería de políticas Traffic Shaping en firewall perimetral.",
+    challenge:
+      "Saturación recurrente del enlace WAN por picos anómalos en políticas publicadas (VIPs) y estaciones que evadían los límites de ancho de banda mediante múltiples sesiones simultáneas.",
+    approach: [
+      "Análisis forense en CLI de tablas de sesiones activas, flujos NAT y captura selectiva de paquetes (packet sniffing).",
+      "Depuración de Virtual IPs, cierre de puertos innecesarios y fortalecimiento de perfiles IPS y Control de Aplicaciones.",
+      "Reajuste de perfiles Traffic Shaping por IP y política para garantizar distribución equitativa."
+    ],
+    outcomes: [
+      "Estabilización de servicios críticos y videoconferencias durante horas de máxima demanda.",
+      "Sustento técnico documentado de los controles perimetrales implementados."
+    ],
+    stack: ["Fortinet FortiOS", "Traffic Shaping / QoS", "FortiView", "IPS", "Packet Sniffing", "VIPs / NAT"]
   },
   {
     id: "herramienta-nativa-netdisco-csharp",
+    priority: 7,
     featured: true,
-    rank: 9,
+    highlightBadge: "Tooling Nativo C#",
+    status: "active",
+    period: "2026 · En Producción",
     category: "Desarrollo & Integraciones",
     categoryKey: "dev",
     context: "Diagnóstico de Red",
     title: "Herramienta Nativa Portable de Rastreo de Red en C# / .NET",
     impactMetric: "Ejecutable Único · Cero Dependencias",
     businessValue:
-      "Aceleró la respuesta de soporte en sitio al convertir múltiples scripts dispersos en un solo ejecutable portable que ubica puerto físico de switch y usuario activo.",
+      "Aceleró el diagnóstico de incidentes de red en sitio al unificar scripts dispersos en un binario portable que identifica IP, puerto físico de switch y usuario autenticado.",
     shortSummary:
-      "Consolidación de scripts heterogéneos (.bat, .ps1, .py) en un ejecutable nativo compilado conectado a Netdisco.",
+      "Reingeniería de scripts heterogéneos (.bat, .ps1, .py) en una aplicación nativa compilada en C# / .NET integrada con la topología de Netdisco.",
     challenge:
-      "El equipo de soporte utilizaba múltiples scripts separados difíciles de distribuir en distintos equipos para ubicar puertos de red y usuarios conectados durante incidentes.",
+      "El equipo de soporte dependía de múltiples scripts separados difíciles de ejecutar en cualquier PC para localizar rápidamente a qué puerto de switch estaba conectado un equipo y qué usuario lo operaba.",
     approach: [
-      "Reingeniería de los flujos previos en una aplicación nativa compilada en C# / .NET.",
-      "Integración con Netdisco para resolver direcciones IP y MAC hacia el switch y puerto exacto.",
-      "Incorporación de descubrimiento remoto del usuario con sesión activa en el equipo consultado."
+      "Consolidación completa de la lógica previa en una aplicación nativa compilada en C# / .NET.",
+      "Integración con la API de Netdisco para resolver IP → MAC → Switch → Puerto físico.",
+      "Módulo integrado de descubrimiento remoto del usuario logueado en la estación consultada."
     ],
     outcomes: [
-      "Carpeta portable autocontenida ejecutable de forma nativa en estaciones Windows sin instalar Python ni librerías adicionales.",
-      "Reducción del tiempo de diagnóstico físico y lógico de puertos de red en sitio."
+      "Distribución en carpeta autocontenida sin requerir Python ni dependencias previas.",
+      "Diagnóstico inmediato de conectividad L2/L3 para todo el equipo técnico."
     ],
     stack: ["C# / .NET", "Netdisco API", "Active Directory", "Networking L2/L3", "Portable CLI"]
   },
   {
-    id: "banco-diagnostico-salas-vip-poly",
+    id: "banco-mapeador-firmas-edge",
+    priority: 8,
     featured: true,
-    rank: 10,
-    category: "Redes & QoS",
-    categoryKey: "net",
-    context: "Entorno Bancario · SoftwareOne",
-    title: "Diagnóstico Automatizado de Salas Ejecutivas VIP (Poly Studio)",
-    impactMetric: "Continuidad Directivos · SLA < 1h",
-    businessValue:
-      "Aseguró la continuidad sin interrupciones de sesiones directivas de nivel C mediante validación preventiva automatizada de red, puertos y codecs.",
-    shortSummary:
-      "Estandarización de scripts ligeros de verificación de red, puertos de Teams Rooms / Zoom y emparejamiento para codecs Poly Studio X50/X52 y TC8/TC10.",
-    challenge:
-      "Garantizar operatividad inmediata en salas de directorio y espacios ejecutivos VIP antes de sesiones críticas, donde incidencias de red o emparejamiento afectaban directamente a ejecutivos nivel C.",
-    approach: [
-      "Scripts rápidos de validación ICMP/TCP desde la red corporativa hacia codecs Poly Studio X50/X52 y paneles táctiles Poly TC8/TC10.",
-      "Verificación automatizada de puertos para Microsoft Teams Rooms / Zoom, resolución DNS interna, periféricos USB/HDMI y versiones de firmware aprobadas."
-    ],
-    outcomes: [
-      "Diagnóstico preventivo ágil manteniendo tiempos de resolución (SLA) inferiores a 1 hora en soporte VIP.",
-      "Estandarización operativa para el equipo de atención en salas ejecutivas."
-    ],
-    stack: ["Poly Studio X50/X52", "Poly TC8/TC10", "Microsoft Teams Rooms", "ICMP/TCP Diagnostics", "ITIL v4"]
-  },
-
-  // ==========================================================================
-  // PROYECTOS COMPLEMENTARIOS (Redes, Telecom, Ciberseguridad y Gestión)
-  // ==========================================================================
-  {
-    id: "optimizacion-qos-forense-firewall",
-    featured: false,
-    category: "Ciberseguridad & IAM",
-    categoryKey: "sec",
-    context: "Seguridad Perimetral",
-    title: "Optimización QoS (Traffic Shaping) y Análisis Forense en Firewall NGFW",
-    impactMetric: "Control de Saturación WAN & VIPs",
-    businessValue:
-      "Estabilizó el enlace de Internet en horas pico al detectar tráfico anómalo en políticas públicas y limitar acaparamiento de ancho de banda por sesión.",
-    shortSummary:
-      "Diagnóstico en CLI de sesiones activas y Virtual IPs, depuración de tráfico anómalo y ajuste de políticas Traffic Shaping por sesión/usuario.",
-    challenge:
-      "Saturación recurrente del enlace WAN provocada por tráfico anómalo en políticas públicas (VIPs) y estaciones individuales que superaban el límite asignado mediante múltiples sesiones simultáneas.",
-    approach: [
-      "Análisis forense en FortiOS (CLI packet sniffing, tablas de sesiones, FortiView y flujos NAT).",
-      "Depuración de objetos publicados, cierre de puertos innecesarios y fortalecimiento de perfiles IPS y control de aplicaciones.",
-      "Ajuste técnico de perfiles de Traffic Shaping por IP y sesión para distribución equitativa de ancho de banda."
-    ],
-    outcomes: [
-      "Eliminación de cuellos de botella en horas pico y control efectivo de consumo por estación.",
-      "Documentación técnica ejecutiva respaldando las políticas de optimización implementadas."
-    ],
-    stack: ["Fortinet FortiOS", "Traffic Shaping / QoS", "FortiView", "IPS", "Packet Sniffing", "VIPs / NAT"]
-  },
-  {
-    id: "accesos-wifi-temporales-aislamiento",
-    featured: false,
-    category: "Redes & QoS",
-    categoryKey: "net",
-    context: "Redes Inalámbricas",
-    title: "Sistema de Accesos Wi-Fi Temporales y Aislamiento de Red de Invitados",
-    impactMetric: "Aislamiento VLAN/ACL · Autoservicio",
-    businessValue:
-      "Eliminó la exposición de la red interna hacia visitantes y automatizó la entrega de credenciales temporales con caducidad programada.",
-    shortSummary:
-      "Aplicativo web en Apps Script para generación automatizada de credenciales temporales, respaldado por segmentación VLAN/ACL en controladora inalámbrica.",
-    challenge:
-      "La emisión manual de cuentas Wi-Fi temporales generaba demoras y dejaba credenciales activas sin expiración, mientras se requería aislar estrictamente la red de invitados de la red corporativa.",
-    approach: [
-      "Segmentación por VLANs 802.1Q, listas de control de acceso (ACLs) y ajuste de canales RF (2.4/5 GHz) en controladora Cisco WLC.",
-      "Desarrollo de aplicativo web responsivo para generar credenciales temporales con vigencia limitada, registro de auditoría y notificación automática por correo."
-    ],
-    outcomes: [
-      "Aislamiento completo de la red de invitados impidiendo visibilidad hacia segmentos internos.",
-      "Autoservicio ágil y ordenado para eventos y visitas oficiales."
-    ],
-    stack: ["Cisco WLC", "VLANs 802.1Q", "ACLs", "Google Apps Script", "JavaScript", "Captive Portal"]
-  },
-  {
-    id: "sensores-wifi-auditoria-isp",
-    featured: false,
-    category: "Redes & QoS",
-    categoryKey: "net",
-    context: "Telemetría & SLA",
-    title: "Sensores Distribuidos de Salud Wi-Fi y Auditoría de SLA ISP",
-    impactMetric: "Telemetría Continua · Evidencia SLA",
-    businessValue:
-      "Aportó evidencia cronológica irrefutable ante caídas del proveedor de Internet y permitió detectar zonas de degradación Wi-Fi antes de recibir reclamos.",
-    shortSummary:
-      "Nodos sensores ligeros en Linux por piso para pruebas sintéticas Wi-Fi y motor automatizado de auditoría continua de caídas de Internet.",
-    challenge:
-      "Dificultad para replicar microcortes inalámbricos intermitentes y falta de registro cronológico objetivo ante interrupciones atribuidas por el proveedor a la red interna.",
-    approach: [
-      "Implementación de clientes sensores Linux ejecutando pruebas periódicas de señal (RSSI/SNR), latencia y rendimiento (iPerf3).",
-      "Desarrollo de script de sondeo multi-destino (ICMP + DNS) con marcas de tiempo precisas y reportes automáticos en HTML/CSV."
-    ],
-    outcomes: [
-      "Detección temprana de anomalías de cobertura inalámbrica por sector.",
-      "Evidencia técnica cronológica verificable para gestión y fiscalización de SLAs con proveedores ISP."
-    ],
-    stack: ["Linux Sensors", "Python", "PowerShell", "iPerf3", "ICMP/DNS Telemetry", "Reportes HTML"]
-  },
-  {
-    id: "wayru-inventario-openwrt",
-    featured: false,
-    category: "Redes & QoS",
-    categoryKey: "net",
-    context: "Telecomunicaciones · Wayru",
-    title: "Control de Activos en Despliegue de Fibra e Investigación OpenWRT",
-    impactMetric: "Trazabilidad Campo + Firmware Abierto",
-    businessValue:
-      "Aseguró el control de activos durante despliegues de fibra óptica y exploró capacidades de minería de datos directamente sobre firmware abierto OpenWRT.",
-    shortSummary:
-      "Sistema de inventario personalizado para despliegues de fibra óptica e investigación en firmware OpenWRT para Access Points.",
-    challenge:
-      "Necesidad de llevar trazabilidad precisa de activos durante despliegues de red de fibra y explorar capacidades avanzadas de recolección de datos directamente sobre firmware abierto en APs.",
-    approach: [
-      "Diseño e implementación de sistema de inventario adaptado al flujo operativo de despliegue de fibra óptica.",
-      "Investigación y pruebas sobre firmware OpenWRT en puntos de acceso para habilitar funcionalidades de extracción y minería de datos."
-    ],
-    outcomes: [
-      "Control estructurado de activos de telecomunicaciones en campo.",
-      "Base técnica validada para telemetría en dispositivos inalámbricos basados en OpenWRT."
-    ],
-    stack: ["OpenWRT", "Fibra Óptica", "Gestión de Activos", "Telecomunicaciones", "Minería de Datos"]
-  },
-  {
-    id: "kriptos-assessments-python-mongodb",
-    featured: false,
+    highlightBadge: "Seguridad Client-Side",
+    status: "completed",
+    period: "2024 — May 2026",
     category: "Desarrollo & Integraciones",
     categoryKey: "dev",
-    context: "Ciberseguridad · Kriptos",
-    title: "Automatización de Assessments de Ciberseguridad con Python y MongoDB",
-    impactMetric: "Automatización Analítica NoSQL",
+    context: "Experiencia Previa · Banca (SoftwareOne)",
+    title: "Extensión Nativa Edge: Mapeador Visual de Firmas PDF (Client-Side)",
+    impactMetric: "100% Memoria Local · Cero Exposición",
     businessValue:
-      "Agilizó la entrega de reportes operativos de clasificación de información para clientes al automatizar análisis manuales repetitivos.",
+      "Evitó subir documentos internos bancarios a plataformas web de terceros, resolviendo en el navegador el cálculo exacto de coordenadas (X, Y) para inserción de firmas.",
     shortSummary:
-      "Scripts en Python (Google Colab) para automatizar Assessments de clasificación de información y reportes operativos sobre MongoDB.",
+      "Se construyó una extensión Manifest V3 para Microsoft Edge en JavaScript (ES6+) integrando PDF.js y pdf-lib con procesamiento 100% local.",
     challenge:
-      "El procesamiento manual de resultados de Assessments de clasificación de información requería consolidación repetitiva de datos desde estructuras NoSQL.",
+      "Determinar coordenadas exactas para estampar firmas digitales automatizadas en formatos PDF bancarios sin comprometer la confidencialidad documental en servicios web externos.",
     approach: [
-      "Desarrollo de scripts en Python (Google Colab) para automatizar el análisis y procesamiento de Assessments de clasificación.",
-      "Consulta y manejo de bases de datos MongoDB para construir reportes operativos orientados a Customer Operations."
+      "Se desarrolló una extensión nativa para Microsoft Edge (Chromium / Manifest V3) en JavaScript ES6+, HTML5 y CSS3.",
+      "Se integraron localmente las librerías PDF.js (renderizado en canvas) y pdf-lib (manipulación de capas PDF).",
+      "Se garantizó ejecución 100% client-side en memoria del navegador, sin telemetría ni tráfico hacia servidores externos."
     ],
     outcomes: [
-      "Agilización del procesamiento analítico de evaluaciones para clientes.",
-      "Estandarización en la generación de reportes operativos desde MongoDB."
+      "Eliminó cualquier riesgo de fuga documental hacia herramientas web externas.",
+      "Aportó precisión milimétrica para la generación automatizada de documentos."
     ],
-    stack: ["Python", "Google Colab", "MongoDB (NoSQL)", "Clasificación de Datos", "Reportes Operativos"]
+    stack: ["JavaScript (ES6+)", "Edge Extension (MV3)", "PDF.js", "pdf-lib", "HTML5 / CSS3"]
   },
   {
     id: "sso-keycloak-vuejs",
-    featured: false,
+    priority: 9,
+    featured: true,
+    highlightBadge: "Arquitectura IAM / SSO",
+    status: "active",
+    period: "2026 · Implementado",
     category: "Ciberseguridad & IAM",
     categoryKey: "sec",
     context: "Identidad Digital",
     title: "Arquitectura de Identidad Centralizada (SSO) con Keycloak y Vue.js",
     impactMetric: "OIDC / OAuth 2.0 + PKCE",
     businessValue:
-      "Unificó el acceso seguro a múltiples aplicaciones bajo Single Sign-On, desacoplando la gestión de identidades de la lógica de negocio.",
+      "Estandarizó el acceso único (Single Sign-On) bajo protocolos modernos, desacoplando la autenticación y los roles de la lógica de negocio de las aplicaciones web.",
     shortSummary:
-      "Despliegue de Keycloak como proveedor de identidades centralizado (IdP) integrado con clientes frontend en Vue.js bajo flujo Authorization Code + PKCE.",
+      "Despliegue de Keycloak como proveedor de identidades centralizado (IdP) integrado con frontends reactivos en Vue.js mediante Authorization Code Flow + PKCE.",
     challenge:
-      "Unificar la autenticación de aplicaciones web internas evitando credenciales aisladas y elevando la seguridad mediante estándares modernos de federación.",
+      "Sustituir esquemas de inicio de sesión dispersos en aplicativos internos por una capa de identidad federada y segura.",
     approach: [
-      "Parametrización de Keycloak en contenedores gestionando realms, clientes, roles y tokens JWT.",
-      "Integración en frontend Vue.js implementando flujo OpenID Connect con PKCE y refresco seguro de sesión."
+      "Despliegue y configuración de Keycloak en contenedores gestionando realms, clientes, roles y tokens JWT.",
+      "Integración en frontend Vue.js implementando OpenID Connect con PKCE y refresco seguro de sesiones."
     ],
     outcomes: [
-      "Inicio de sesión único (SSO) desacoplado de la lógica de negocio de cada aplicación.",
-      "Control centralizado de roles y políticas de acceso."
+      "Autenticación única (SSO) y control granular de permisos por roles.",
+      "Separación limpia entre seguridad de identidad y lógica funcional."
     ],
     stack: ["Keycloak", "OIDC / OAuth 2.0", "PKCE", "JWT", "Vue.js", "Docker"]
   },
+
+  // ==========================================================================
+  // PROYECTOS COMPLEMENTARIOS Y HISTÓRICOS (Visible en "Todos" y por Categoría)
+  // ==========================================================================
   {
-    id: "vpn-ipsec-linux-ad-gpo",
+    id: "banco-cero-papel-bi",
+    priority: 10,
     featured: false,
-    category: "Infraestructura & Cloud",
-    categoryKey: "infra",
-    context: "Conectividad & Directorio",
-    title: "Conectividad Segura (VPN IPsec/SSL), Integración Linux-AD y Gobierno GPO",
-    impactMetric: "Infraestructura Multiplataforma Segura",
+    highlightBadge: "Transformación Digital",
+    status: "completed",
+    period: "Nov 2023 — May 2026",
+    category: "Desarrollo & Integraciones",
+    categoryKey: "dev",
+    context: "Experiencia Previa · Banca (SoftwareOne)",
+    title: "Digitalización \"Cero Papel\" y Analítica Power BI / Office Scripts",
+    impactMetric: "3,841 Páginas Digitales · Costo Cero",
     businessValue:
-      "Extendió la vida útil de equipos antiguos mediante Linux unido al dominio corporativo y aseguró conectividad remota cifrada sincronizada con Active Directory.",
+      "Sustituyó actas físicas por flujos digitales auditables aprovechando el licenciamiento Microsoft 365 existente y brindó visibilidad gerencial sobre SLAs VIP y ahorro ambiental.",
     shortSummary:
-      "Túneles VPN IPsec IKEv2 interinstitucionales, acceso remoto Pre-Logon, unión de estaciones Linux al dominio Windows (SSSD/Kerberos) e higiene automatizada en AD.",
+      "Se diseñó un ecosistema con Power Apps Canvas, listas SharePoint indexadas, Power Automate, dashboards Power BI (DAX) y limpieza automatizada vía Office Scripts (TypeScript).",
     challenge:
-      "Integrar de forma segura sedes externas, teletrabajo, equipos de bajos recursos migrados a Linux y garantizar la higiene y cumplimiento de políticas GPO en estaciones de trabajo.",
+      "Las actas de entrega-recepción dependían de formularios impresos sin trazabilidad ágil, y cruzar históricos de tickets generaba cuellos de botella en reportes.",
     approach: [
-      "Configuración de túneles IPsec IKEv2 (AES-256) y clientes VPN SSL Pre-Logon integrados con LDAPS.",
-      "Unión de estaciones Linux Mint al dominio corporativo mediante SSSD, Realmd y Kerberos, más auditoría segura LDAPS de cuentas deshabilitadas.",
-      "Despliegue de GPOs de bloqueo por inactividad (2 min) y distribución multimedia mediante caché local en PowerShell."
+      "Se construyó una app Canvas en Power Apps con Pen Input conectada a listas SharePoint indexadas (>2,000 registros sin Dataverse ni conectores Premium).",
+      "Se orquestó en Power Automate la conversión a PDF bloqueado y notificación automática con manejo de errores Scope (Try-Catch).",
+      "Se implementaron tableros Power BI (DAX: YTD, DATEADD, RANKX) y Office Scripts en TypeScript para automatizar limpieza de tablas en Excel Online."
     ],
     outcomes: [
-      "Autenticación unificada multiplataforma (Windows/Linux) bajo Active Directory.",
-      "Alineación operativa con controles de seguridad de la información y reutilización de hardware legado."
+      "Alcanzó 3,841 páginas digitales y 7,682 impresiones evitadas (corte abril 2026) a costo cero adicional.",
+      "Automatizó el seguimiento de SLA (< 1 h) e indicadores de sostenibilidad."
     ],
-    stack: ["FortiGate IPsec/SSL", "Linux Mint", "SSSD / Kerberos", "Active Directory GPO", "PowerShell", "LDAPS"]
+    stack: ["Power Apps", "Power Automate", "SharePoint Online", "Power BI (DAX)", "Office Scripts (TypeScript)"]
+  },
+  {
+    id: "sensores-wifi-auditoria-isp",
+    priority: 11,
+    featured: false,
+    highlightBadge: "Telemetría & SLA",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Redes & QoS",
+    categoryKey: "net",
+    context: "Redes & Fiscalización ISP",
+    title: "Sensores Wi-Fi Distribuidos, Aislamiento VLAN y Auditoría de SLA ISP",
+    impactMetric: "Evidencia Cronológica 24/7",
+    businessValue:
+      "Permitió detectar degradación inalámbrica por piso antes del reclamo del usuario, aislar la red de invitados y sustentar penalidades al ISP con registros objetivos.",
+    shortSummary:
+      "Nodos sensores Linux midiendo RF/throughput (iPerf3), segmentación VLAN/ACL en Cisco WLC, portal de accesos temporales y sondeo multi-destino de caídas de Internet.",
+    challenge:
+      "Microcortes difíciles de reproducir, riesgo de visibilidad desde la red de invitados y falta de evidencia cronológica ante interrupciones atribuidas al proveedor ISP.",
+    approach: [
+      "Segmentación por VLANs 802.1Q, ACLs y calibración RF (2.4/5 GHz) en Cisco WLC + aplicativo web para credenciales Wi-Fi temporales con caducidad.",
+      "Despliegue de clientes sensores Linux (RSSI/SNR, iPerf3) y monitor continuo multi-destino (ICMP/DNS) generando reportes HTML/CSV."
+    ],
+    outcomes: [
+      "Aislamiento completo entre red de invitados e infraestructura interna.",
+      "Evidencia técnica objetiva y auditable para fiscalización de acuerdos de nivel de servicio (SLA)."
+    ],
+    stack: ["Cisco WLC", "VLANs / ACLs", "Linux Sensors", "iPerf3", "Python / PowerShell", "Google Apps Script"]
   },
   {
     id: "virtualizacion-observabilidad-gestion-tic",
+    priority: 12,
     featured: false,
-    category: "Estrategia & Gestión TIC",
-    categoryKey: "gov",
-    context: "Gobierno & Continuidad TI",
-    title: "Virtualización Proxmox, Observabilidad (Uptime Kuma/Gitea) y Contratación TIC",
-    impactMetric: "Gobernanza + Continuidad Operativa",
+    highlightBadge: "Continuidad & Gobierno TI",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Infraestructura & Cloud",
+    categoryKey: "infra",
+    context: "Virtualización & Gestión TIC",
+    title: "Virtualización Proxmox VE, Observabilidad (Uptime Kuma / Gitea) y Contratos TIC",
+    impactMetric: "Soberanía Código & Control Contractual",
     businessValue:
-      "Aseguró la continuidad de servicios críticos, resguardó la propiedad intelectual del código interno y blindó técnicamente procesos de adquisición y contratos.",
+      "Aseguró la continuidad operativa de servidores virtualizados, resguardó internamente el código institucional y garantizó blindaje técnico en contratos de Internet, BI y Antivirus.",
     shortSummary:
-      "Actualización controlada de hipervisores Proxmox VE, monitoreo 24/7 con Uptime Kuma, repositorio Git Gitea, estudios de Software Libre y administración de contratos TIC.",
+      "Actualización mayor de Proxmox VE, monitoreo 24/7 en Docker (Uptime Kuma), servidor Git Gitea integrado a AD, estudios de Software Libre y administración de órdenes de compra TIC.",
     challenge:
-      "Consolidar la continuidad operativa de servicios virtualizados, resguardar código fuente interno y estructurar procesos de contratación tecnológica técnicamente sólidos.",
+      "Mantener alta disponibilidad en hipervisores, centralizar repositorios de código propios y administrar técnicamente adquisiciones y pagos de servicios críticos.",
     approach: [
-      "Actualización mayor planificada de Proxmox VE, despliegue de Uptime Kuma en Docker (HTTP/DNS/SSL) y servidor Gitea integrado a AD.",
-      "Elaboración de estudios de viabilidad de Software Libre (ONLYOFFICE/RustDesk), Términos de Referencia (TDR), estudios de mercado y reformas POA.",
-      "Administración técnica de contratos de Internet, Business Intelligence (con evaluación de riesgos en nube), Firewall y Antivirus."
+      "Actualización controlada de Proxmox VE con plan de respaldo, despliegue de Uptime Kuma (HTTP/DNS/SSL) y servidor Git Gitea conectado a Active Directory.",
+      "Elaboración de TDRs, estudios de mercado, reformas POA, estudios de viabilidad FOSS (ONLYOFFICE/RustDesk) y administración contractual de Internet, Antivirus, Power BI y Google Workspace."
     ],
     outcomes: [
-      "Custodia interna de repositorios técnicos y visibilidad en tiempo real del estado de servicios críticos.",
-      "Sustento técnico y normativo completo para adquisiciones y fiscalización de proveedores TIC."
+      "Alertas tempranas ante caída de servicios o caducidad SSL y custodia interna del código.",
+      "Ejecución y recepción técnica ordenada de contratos TIC estratégicos."
     ],
     stack: ["Proxmox VE", "Uptime Kuma", "Gitea", "TDR & Contratos TIC", "ONLYOFFICE / RustDesk", "ITSM"]
+  },
+  {
+    id: "vpn-ipsec-linux-ad-gpo",
+    priority: 13,
+    featured: false,
+    highlightBadge: "Multiplataforma & GPO",
+    status: "active",
+    period: "2026 · En Producción",
+    category: "Ciberseguridad & IAM",
+    categoryKey: "sec",
+    context: "Conectividad & Directorio",
+    title: "VPN IPsec/SSL, Integración Linux-AD, Higiene LDAPS y GPO Dinámica",
+    impactMetric: "Identidad Unificada Windows/Linux",
+    businessValue:
+      "Extendió la vida útil de hardware legado mediante Linux unido al dominio corporativo, garantizó enlaces cifrados y automatizó políticas de seguridad e higiene en AD.",
+    shortSummary:
+      "Túneles IPsec IKEv2 interinstitucionales, VPN Pre-Logon, unión de Linux Mint al dominio (SSSD/Kerberos), traslado automático LDAPS de cuentas inactivas y GPO con caché local.",
+    challenge:
+      "Conectar sedes y teletrabajo de forma segura, incorporar equipos de bajos recursos al dominio corporativo y mantener políticas de bloqueo, higiene de cuentas y comunicación interna sin saturar la red.",
+    approach: [
+      "Configuración de VPN IPsec IKEv2 (AES-256) y FortiClient Pre-Logon integrado vía LDAPS.",
+      "Unión de Linux Mint al dominio mediante SSSD, Realmd y Kerberos; script seguro LDAPS para cuentas deshabilitadas; y script PowerShell vía SYSVOL con caché local y centrado dinámico por resolución."
+    ],
+    outcomes: [
+      "Acceso unificado con credenciales corporativas tanto en Windows como en Linux.",
+      "Cumplimiento de controles de seguridad (bloqueo 2 min, cuentas depuradas) con impacto de red nulo."
+    ],
+    stack: ["FortiGate IPsec/SSL", "Linux Mint", "SSSD / Kerberos", "Active Directory GPO", "PowerShell / SYSVOL", "LDAPS"]
+  },
+  {
+    id: "wayru-inventario-openwrt",
+    priority: 14,
+    featured: false,
+    highlightBadge: "Telecom & OpenWRT",
+    status: "completed",
+    period: "Feb 2023 — Jul 2023",
+    category: "Redes & QoS",
+    categoryKey: "net",
+    context: "Experiencia Previa · Wayru",
+    title: "Inventario de Despliegue de Fibra e Investigación OpenWRT",
+    impactMetric: "Trazabilidad de Campo & Firmware",
+    businessValue:
+      "Permitió controlar con precisión los activos desplegados en proyectos de fibra óptica y exploró extracción de datos directamente en Access Points con firmware abierto.",
+    shortSummary:
+      "Se desarrolló un sistema de inventario personalizado para despliegues de fibra óptica y se investigó la implementación de minería de datos sobre firmware OpenWRT en APs.",
+    challenge:
+      "Llevar trazabilidad precisa de activos en campo durante despliegues de red y validar capacidades analíticas directamente sobre firmware inalámbrico OpenWRT.",
+    approach: [
+      "Se diseñó e implementó un sistema de inventario adaptado al flujo operativo de despliegue de fibra óptica.",
+      "Se investigó y probó firmware OpenWRT en Access Points incorporando funcionalidades orientadas a minería de datos."
+    ],
+    outcomes: [
+      "Control estructurado de activos de telecomunicaciones durante operaciones en campo.",
+      "Base técnica validada para telemetría sobre dispositivos basados en OpenWRT."
+    ],
+    stack: ["OpenWRT", "Fibra Óptica", "Gestión de Activos", "Telecomunicaciones", "Minería de Datos"]
+  },
+  {
+    id: "kriptos-assessments-python-mongodb",
+    priority: 15,
+    featured: false,
+    highlightBadge: "Python & NoSQL",
+    status: "completed",
+    period: "Ago 2022 — Ene 2023",
+    category: "Desarrollo & Integraciones",
+    categoryKey: "dev",
+    context: "Experiencia Previa · Kriptos",
+    title: "Automatización de Assessments de Ciberseguridad con Python y MongoDB",
+    impactMetric: "Customer Operations · NoSQL",
+    businessValue:
+      "Agilizó la generación de reportes operativos y el análisis de clasificación de información para clientes al reemplazar tareas manuales por scripts en Python.",
+    shortSummary:
+      "Se automatizaron Assessments de clasificación de información mediante scripts en Python (Google Colab) y se gestionaron consultas en bases NoSQL MongoDB.",
+    challenge:
+      "Consolidar manualmente resultados de Assessments de clasificación de información almacenados en estructuras NoSQL consumía tiempo operativo repetitivo.",
+    approach: [
+      "Se desarrollaron scripts en Python (Google Colab) para automatizar el procesamiento de Assessments de clasificación.",
+      "Se consultaron y estructuraron datos desde MongoDB para generar reportes operativos de Customer Operations."
+    ],
+    outcomes: [
+      "Procesamiento analítico más ágil y uniforme en reportes para clientes.",
+      "Experiencia práctica en ciberseguridad de datos y bases NoSQL."
+    ],
+    stack: ["Python", "Google Colab", "MongoDB (NoSQL)", "Clasificación de Datos", "Reportes Operativos"]
+  },
+  {
+    id: "banco-diagnostico-salas-vip-poly",
+    priority: 16,
+    featured: false,
+    highlightBadge: "Continuidad VIP",
+    status: "completed",
+    period: "Mar 2025 — May 2026",
+    category: "Redes & QoS",
+    categoryKey: "net",
+    context: "Experiencia Previa · Banca (SoftwareOne)",
+    title: "Diagnóstico Automatizado para Salas Ejecutivas VIP (Poly Studio)",
+    impactMetric: "Soporte Directivo · SLA < 1h",
+    businessValue:
+      "Redujo el tiempo de diagnóstico previo a sesiones de directorio al estandarizar pruebas de conectividad, puertos y emparejamiento de codecs ejecutivos.",
+    shortSummary:
+      "Se estandarizaron scripts ligeros de verificación de red, puertos de Microsoft Teams Rooms / Zoom y emparejamiento para sistemas Poly Studio X50/X52 y Poly TC8/TC10.",
+    challenge:
+      "Asegurar disponibilidad inmediata en salas ejecutivas de directorio antes de reuniones críticas de nivel C.",
+    approach: [
+      "Se implementaron scripts rápidos de alcance ICMP/TCP hacia codecs Poly Studio X50/X52 y controladores táctiles Poly TC8/TC10.",
+      "Se validaron puertos de videoconferencia, DNS interno, periféricos USB/HDMI y versiones de firmware aprobadas."
+    ],
+    outcomes: [
+      "Verificación preventiva ágil manteniendo SLA de soporte VIP inferior a 1 hora.",
+      "Guías estandarizadas para continuidad operativa en salas de directorio."
+    ],
+    stack: ["Poly Studio X50/X52", "Poly TC8/TC10", "Microsoft Teams Rooms", "ICMP/TCP Diagnostics", "ITIL v4"]
   }
+
+  /*
+  // ==========================================================================
+  // PLANTILLA PARA QUIEN CLONE ESTE REPO O PARA AGREGAR FUTUROS PROYECTOS:
+  // ==========================================================================
+  ,
+  {
+    id: "mi-nuevo-proyecto",
+    priority: 1, // Cambia este número para controlar en qué posición aparece (1 = primero)
+    featured: true, // true = aparece en la pestaña destacada inicial
+    highlightBadge: "Logro Destacado", // Tu etiqueta personalizada de realce
+    status: "active", // "active" (Vigente/Producción) o "completed" (Completado/Histórico)
+    period: "2026 · En Producción",
+    category: "Desarrollo & Integraciones",
+    categoryKey: "dev",
+    context: "Área o Sector",
+    title: "Título del Proyecto",
+    impactMetric: "Métrica o Resultado Clave",
+    businessValue: "Explica en 1-2 líneas POR QUÉ este proyecto generó valor real.",
+    shortSummary: "Descripción técnica breve de cómo se construyó.",
+    challenge: "Problema inicial.",
+    approach: ["Paso técnico 1", "Paso técnico 2"],
+    outcomes: ["Impacto medible 1", "Impacto medible 2"],
+    stack: ["Tecnología 1", "Tecnología 2"]
+  }
+  */
 ];

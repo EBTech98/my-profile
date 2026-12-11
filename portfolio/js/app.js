@@ -10,8 +10,28 @@
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA || {};
+  const config = Object.assign(
+    {
+      featuredTabLabel: "★ Mayor Impacto",
+      defaultHighlightBadge: "Logro Destacado",
+      sortByPriority: true,
+      showPriorityBadge: true,
+      priorityBadgePrefix: "#",
+      priorityBadgeSuffix: "Prioridad",
+      defaultFilter: "featured",
+      statusLabels: {
+        active: "Vigente · En Producción",
+        completed: "Completado · Histórico"
+      },
+      sections: {}
+    },
+    DATA.config || {}
+  );
   const profile = DATA.profile || {};
-  const projects = DATA.projects || [];
+  const rawProjects = DATA.projects || [];
+  const projects = config.sortByPriority
+    ? [...rawProjects].sort((a, b) => (a.priority || 999) - (b.priority || 999))
+    : rawProjects;
   const experience = DATA.experience || [];
   const milestones = DATA.milestones || [];
   const education = DATA.education || [];
@@ -21,7 +41,7 @@
 
   // Estado de la interfaz
   const state = {
-    activeFilter: "featured", // Por defecto resalta los Hitos Estrella para reclutadores
+    activeFilter: config.defaultFilter || "featured",
     searchQuery: "",
     filteredProjects: [],
     currentModalIndex: -1
@@ -175,7 +195,7 @@
     });
 
     const filters = [
-      { key: "featured", label: "★ Hitos Estrella", count: featuredCount },
+      { key: "featured", label: config.featuredTabLabel || "★ Mayor Impacto", count: featuredCount },
       { key: "all", label: "Todos", count: projects.length }
     ];
 
@@ -223,6 +243,9 @@
         const haystack = [
           proj.title,
           proj.context,
+          proj.period,
+          proj.highlightBadge,
+          proj.businessValue,
           proj.category,
           proj.shortSummary,
           proj.challenge,
@@ -284,12 +307,19 @@
             ? `<span class="tech-tag">+${proj.stack.length - 5}</span>`
             : "";
 
+        const statusKey = proj.status === "completed" ? "completed" : "active";
+        const statusText = (config.statusLabels && config.statusLabels[statusKey]) || (statusKey === "active" ? "Vigente" : "Completado");
+        const statusClass = statusKey === "active" ? "badge-status-active" : "badge-status-completed";
+        const highlightText = proj.highlightBadge || config.defaultHighlightBadge;
+
         return `
           <article class="project-card" data-project-index="${idx}" tabindex="0" role="button" aria-label="Ver detalle de ${escapeHTML(proj.title)}">
             <div class="project-card-top">
               <div class="project-badges">
-                ${proj.rank ? `<span class="badge badge-rank">#${escapeHTML(proj.rank)} Impacto</span>` : ""}
-                ${proj.featured ? `<span class="badge badge-star">★ Hito Estrella</span>` : ""}
+                ${config.showPriorityBadge && proj.priority ? `<span class="badge badge-rank">${escapeHTML(config.priorityBadgePrefix)}${escapeHTML(proj.priority)} ${escapeHTML(config.priorityBadgeSuffix)}</span>` : ""}
+                ${proj.featured && highlightText ? `<span class="badge badge-star">★ ${escapeHTML(highlightText)}</span>` : ""}
+                <span class="badge ${statusClass}">${escapeHTML(statusText)}</span>
+                ${proj.period ? `<span class="badge badge-period">${escapeHTML(proj.period)}</span>` : ""}
                 <span class="badge badge-category">${escapeHTML(proj.category)}</span>
                 ${proj.impactMetric ? `<span class="badge badge-metric">${escapeHTML(proj.impactMetric)}</span>` : ""}
               </div>
@@ -337,6 +367,24 @@
     const proj = state.filteredProjects[index];
 
     document.getElementById("modal-category").textContent = proj.category;
+
+    const statusEl = document.getElementById("modal-status");
+    if (statusEl) {
+      const sKey = proj.status === "completed" ? "completed" : "active";
+      statusEl.textContent = (config.statusLabels && config.statusLabels[sKey]) || sKey;
+      statusEl.className = `badge ${sKey === "active" ? "badge-status-active" : "badge-status-completed"}`;
+    }
+
+    const periodEl = document.getElementById("modal-period");
+    if (periodEl) {
+      if (proj.period) {
+        periodEl.textContent = proj.period;
+        periodEl.classList.remove("hidden");
+      } else {
+        periodEl.classList.add("hidden");
+      }
+    }
+
     const metricEl = document.getElementById("modal-metric");
     if (proj.impactMetric) {
       metricEl.textContent = proj.impactMetric;
@@ -754,8 +802,28 @@
     }, 3200);
   }
 
+  function applySectionVisibility() {
+    const secMap = {
+      kpis: "kpi-grid",
+      pillars: "propuesta",
+      projects: "proyectos",
+      milestones: "hitos",
+      experience: "experiencia",
+      credentials: "formacion",
+      skills: "habilidades"
+    };
+    const cfg = config.sections || {};
+    Object.keys(secMap).forEach((key) => {
+      if (cfg[key] === false) {
+        const el = document.getElementById(secMap[key]);
+        if (el) el.classList.add("hidden");
+      }
+    });
+  }
+
   // Inicialización
   document.addEventListener("DOMContentLoaded", () => {
+    applySectionVisibility();
     setupTheme();
     renderProfile();
     renderFilters();

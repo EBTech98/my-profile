@@ -766,6 +766,29 @@ button {
   font-weight: 700;
 }
 
+.badge-status-active {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+[data-theme="dark"] .badge-status-active {
+  color: #34d399;
+}
+
+.badge-status-completed {
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+.badge-period {
+  background: var(--bg-alt);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  border: 1px solid var(--border-subtle);
+}
+
 .project-impact-box {
   background: var(--accent-teal-soft);
   border-left: 3px solid var(--accent-teal);

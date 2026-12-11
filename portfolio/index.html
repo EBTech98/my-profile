@@ -290,6 +290,8 @@
       <div class="modal-header">
         <div class="modal-badges">
           <span class="badge badge-category" id="modal-category"></span>
+          <span class="badge" id="modal-status"></span>
+          <span class="badge badge-period" id="modal-period"></span>
           <span class="badge badge-metric" id="modal-metric"></span>
         </div>
         <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar detalle">✕</button>
@@ -340,7 +342,8 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- MÓDULOS DE DATOS -->
+  <!-- MÓDULOS DE DATOS (Edita config.js y los módulos data/*.js para personalizar todo) -->
+  <script src="./data/config.js"></script>
   <script src="./data/profile.js"></script>
   <script src="./data/experience.js"></script>
   <script src="./data/education.js"></script>
