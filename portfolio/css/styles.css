@@ -1639,6 +1639,21 @@ button {
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
+@media (max-width: 1160px) {
+  .brand-text small {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .navbar-inner {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 1024px) {
   .kpi-grid,
   .pillars-grid {
