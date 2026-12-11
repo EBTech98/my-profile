@@ -6,14 +6,14 @@
   <title>Elvis Bonilla | Portafolio TIC, Ciberseguridad &amp; Automatización</title>
   <meta
     name="description"
-    content="Portafolio profesional de Elvis Alexander Bonilla Cadena: Ingeniero en Telecomunicaciones, Maestrante en Ciberseguridad, Certificado ITIL v4. Analista, Administrador TI, Ciberseguridad y Vibe-Coder."
+    content="Portafolio profesional de Elvis Alexander Bonilla Cadena: Ingeniería en Telecomunicaciones, Maestría en Computación mención en Seguridad Informática, Certificado ITIL v4."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ebtech98.github.io/my-profile/" />
   <meta property="og:title" content="Elvis Bonilla | Infraestructura TIC, Ciberseguridad &amp; Automatización" />
   <meta
     property="og:description"
-    content="Proyectos comprobables, línea de tiempo de carrera e impacto real: 4.5h → 1h50m en staging/hardening, 3,841 páginas digitales Cero Papel, SLA VIP < 1h y desarrollo asistido por IA."
+    content="Proyectos comprobables, línea de tiempo de carrera e impacto real: fiscalización SNMP, RMM/EDID, hardening SHA-256, Docker+LDAPS, C#/.NET y desarrollo asistido por IA."
   />
   <meta name="twitter:card" content="summary" />
 
@@ -34,21 +34,25 @@
         <span class="brand-badge" id="nav-initials">EB</span>
         <span class="brand-text">
           <strong id="nav-name">Elvis Bonilla</strong>
-          <small>Telecom · Ciberseguridad · ITIL v4</small>
+          <small id="nav-subtitle">Telecom · Ciberseguridad · ITIL v4</small>
         </span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
-        <a href="#inicio" class="nav-link active">Inicio</a>
-        <a href="#proyectos" class="nav-link">Proyectos</a>
-        <a href="#hitos" class="nav-link">Hitos</a>
-        <a href="#experiencia" class="nav-link">Experiencia</a>
-        <a href="#formacion" class="nav-link">Formación</a>
-        <a href="#habilidades" class="nav-link">Stack</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Inicio</a>
+        <a href="#proyectos" class="nav-link" data-nav="proyectos">Proyectos</a>
+        <a href="#hitos" class="nav-link" data-nav="hitos">Hitos</a>
+        <a href="#experiencia" class="nav-link" data-nav="experiencia">Experiencia</a>
+        <a href="#formacion" class="nav-link" data-nav="formacion">Formación</a>
+        <a href="#habilidades" class="nav-link" data-nav="habilidades">Stack</a>
+        <a href="#contacto" class="nav-link" data-nav="contacto">Contacto</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Seleccionar idioma / Select language">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
         <button
           type="button"
           class="icon-btn"
@@ -83,7 +87,7 @@
         <div class="hero-content reveal">
           <div class="availability-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hero-availability">ITIL v4 Certified · Maestrante en Ciberseguridad</span>
+            <span id="hero-availability"></span>
           </div>
 
           <p class="hero-role" id="hero-role"></p>
@@ -93,14 +97,14 @@
           <div class="role-tags" id="hero-role-tags" aria-label="Perfiles y roles profesionales"></div>
 
           <div class="hero-actions">
-            <a href="#proyectos" class="btn btn-primary">
+            <a href="#proyectos" class="btn btn-primary" id="hero-btn-projects">
               Explorar Proyectos Destacados
               <span aria-hidden="true">→</span>
             </a>
-            <a href="#hitos" class="btn btn-secondary">
+            <a href="#hitos" class="btn btn-secondary" id="hero-btn-milestones">
               Ver Línea de Hitos
             </a>
-            <a href="#experiencia" class="btn btn-ghost">
+            <a href="#experiencia" class="btn btn-ghost" id="hero-btn-exp">
               Ver Experiencia
             </a>
           </div>
@@ -110,7 +114,7 @@
             <span class="meta-divider">•</span>
             <span class="meta-item" id="hero-languages"></span>
             <span class="meta-divider">•</span>
-            <span class="meta-item privacy-note">
+            <span class="meta-item privacy-note" id="hero-privacy-note">
               🔒 Métricas 100% reales y arquitectura anónima sin exposición de datos sensibles
             </span>
           </div>
@@ -125,9 +129,9 @@
     <section class="section section-alt" id="propuesta">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Propuesta de Valor</span>
-          <h2 class="section-title">Qué aporto a tu organización</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" id="sec-pillars-eyebrow">Propuesta de Valor</span>
+          <h2 class="section-title" id="sec-pillars-title">Qué aporto a tu organización</h2>
+          <p class="section-subtitle" id="sec-pillars-sub">
             Perfil híbrido que conecta la operación crítica y atención VIP con automatización de procesos, endurecimiento de seguridad e ingeniería de redes.
           </p>
         </div>
@@ -140,10 +144,10 @@
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Casos de Éxito Verificables</span>
-          <h2 class="section-title">Proyectos e Implementaciones Realizadas</h2>
-          <p class="section-subtitle">
-            Selecciona una categoría o busca por herramienta (Power Apps, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
+          <span class="section-eyebrow" id="sec-proj-eyebrow">Casos de Éxito Verificables</span>
+          <h2 class="section-title" id="sec-proj-title">Proyectos e Implementaciones Realizadas</h2>
+          <p class="section-subtitle" id="sec-proj-sub">
+            Selecciona una categoría o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
           </p>
         </div>
 
@@ -158,7 +162,7 @@
             <input
               type="search"
               id="project-search"
-              placeholder="Buscar tecnología (ej. Power Apps, Python, VBScript, Docker, OpenWRT)..."
+              placeholder="Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)..."
               aria-label="Buscar proyectos por tecnología o palabra clave"
             />
             <button type="button" id="clear-search" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
@@ -174,7 +178,7 @@
         <div class="projects-grid" id="projects-grid"></div>
 
         <div class="empty-state hidden" id="projects-empty">
-          <p>No se encontraron proyectos que coincidan con tu búsqueda.</p>
+          <p id="empty-projects-msg">No se encontraron proyectos que coincidan con tu búsqueda.</p>
           <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">
             Restablecer filtros
           </button>
@@ -186,9 +190,9 @@
     <section class="section section-alt" id="hitos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Evolución Profesional &amp; Proyectos</span>
-          <h2 class="section-title">Línea de Tiempo de Carrera e Hitos Clave</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" id="sec-hitos-eyebrow">Evolución Profesional &amp; Proyectos</span>
+          <h2 class="section-title" id="sec-hitos-title">Línea de Tiempo de Carrera e Hitos Clave</h2>
+          <p class="section-subtitle" id="sec-hitos-sub">
             Recorrido cronológico verificable conectando cada etapa laboral, liderazgo IEEE y formación de posgrado con sus proyectos reales. Haz clic en cualquier proyecto enlazado para ver su arquitectura y resultados.
           </p>
         </div>
@@ -201,9 +205,9 @@
     <section class="section" id="experiencia">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Historial Comprobado</span>
-          <h2 class="section-title">Experiencia Profesional</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" id="sec-exp-eyebrow">Historial Comprobado</span>
+          <h2 class="section-title" id="sec-exp-title">Experiencia Profesional</h2>
+          <p class="section-subtitle" id="sec-exp-sub">
             Roles desempeñados, responsabilidades operativas y logros cuantificables en cada organización.
           </p>
         </div>
@@ -216,26 +220,26 @@
     <section class="section section-alt" id="formacion">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Credenciales &amp; Liderazgo</span>
-          <h2 class="section-title">Formación Académica, Certificaciones y Voluntariado</h2>
-          <p class="section-subtitle">
-            Respaldo académico en Telecomunicaciones y Ciberseguridad, certificación oficial ITIL v4 y liderazgo comprobado en IEEE.
+          <span class="section-eyebrow" id="sec-form-eyebrow">Credenciales &amp; Liderazgo</span>
+          <h2 class="section-title" id="sec-form-title">Formación Académica, Certificaciones y Voluntariado</h2>
+          <p class="section-subtitle" id="sec-form-sub">
+            Respaldo académico en Ingeniería en Telecomunicaciones y Seguridad Informática, certificación oficial ITIL v4 y liderazgo comprobado en IEEE.
           </p>
         </div>
 
         <div class="credentials-layout reveal">
           <div class="credential-column">
-            <h3 class="column-heading">🎓 Educación &amp; Publicación</h3>
+            <h3 class="column-heading" id="edu-heading">🎓 Educación &amp; Publicación</h3>
             <div class="credential-stack" id="education-list"></div>
           </div>
 
           <div class="credential-column">
-            <h3 class="column-heading">🏅 Certificaciones &amp; Formación Cloud</h3>
+            <h3 class="column-heading" id="cert-heading">🏅 Certificaciones &amp; Formación Cloud</h3>
             <div class="credential-stack" id="certifications-list"></div>
           </div>
 
           <div class="credential-column">
-            <h3 class="column-heading">🤝 Liderazgo &amp; Voluntariado IEEE</h3>
+            <h3 class="column-heading" id="vol-heading">🤝 Liderazgo &amp; Voluntariado IEEE</h3>
             <div class="credential-stack" id="volunteering-list"></div>
           </div>
         </div>
@@ -246,9 +250,9 @@
     <section class="section" id="habilidades">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Capacidades Técnicas</span>
-          <h2 class="section-title">Ecosistema Tecnológico y Competencias</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" id="sec-skills-eyebrow">Capacidades Técnicas</span>
+          <h2 class="section-title" id="sec-skills-title">Ecosistema Tecnológico y Competencias</h2>
+          <p class="section-subtitle" id="sec-skills-sub">
             Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada.
           </p>
         </div>
@@ -262,9 +266,9 @@
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-content">
-            <span class="section-eyebrow">Contacto Directo</span>
-            <h2 class="contact-title">¿Conversamos sobre cómo aportar valor a tu equipo?</h2>
-            <p class="contact-text">
+            <span class="section-eyebrow" id="contact-eyebrow">Contacto Directo</span>
+            <h2 class="contact-title" id="contact-title">¿Conversamos sobre cómo aportar valor a tu equipo?</h2>
+            <p class="contact-text" id="contact-text">
               Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.
             </p>
           </div>
@@ -278,7 +282,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p id="footer-copy"></p>
-      <p class="footer-note">
+      <p class="footer-note" id="footer-note">
         Portafolio modular GitHub Pages · Datos verificables y arquitectura sanitizada.
       </p>
     </div>
@@ -303,7 +307,7 @@
         <div class="case-block">
           <div class="case-block-label">
             <span class="step-num">01</span>
-            <h4>El Desafío (Cómo se abordó)</h4>
+            <h4 id="modal-step1">El Desafío (Cómo se abordó)</h4>
           </div>
           <p id="modal-challenge"></p>
         </div>
@@ -311,7 +315,7 @@
         <div class="case-block">
           <div class="case-block-label">
             <span class="step-num">02</span>
-            <h4>Arquitectura e Implementación (Cómo se realizó)</h4>
+            <h4 id="modal-step2">Arquitectura e Implementación (Cómo se realizó)</h4>
           </div>
           <ul class="case-list" id="modal-approach"></ul>
         </div>
@@ -319,19 +323,19 @@
         <div class="case-block case-block-highlight">
           <div class="case-block-label">
             <span class="step-num">03</span>
-            <h4>Pros y Resultados Obtenidos</h4>
+            <h4 id="modal-step3">Pros y Resultados Obtenidos</h4>
           </div>
           <ul class="case-list case-list-check" id="modal-outcomes"></ul>
         </div>
 
         <div class="case-block">
-          <h4 class="stack-heading">Tecnologías y Estándares Aplicados</h4>
+          <h4 class="stack-heading" id="modal-stack-heading">Tecnologías y Estándares Aplicados</h4>
           <div class="tag-list" id="modal-stack"></div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <span class="modal-privacy">🔒 Arquitectura presentada sin exponer datos sensibles</span>
+        <span class="modal-privacy" id="modal-privacy">🔒 Arquitectura presentada sin exponer datos sensibles</span>
         <div class="modal-nav-btns">
           <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">← Anterior</button>
           <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Siguiente →</button>
@@ -342,13 +346,14 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- MÓDULOS DE DATOS (Edita config.js y los módulos data/*.js para personalizar todo) -->
+  <!-- MÓDULOS DE DATOS (Edita config.js, data/*.js y i18n_en.js para personalizar ambos idiomas) -->
   <script src="./data/config.js"></script>
   <script src="./data/profile.js"></script>
   <script src="./data/experience.js"></script>
   <script src="./data/education.js"></script>
   <script src="./data/projects.js"></script>
   <script src="./data/skills.js"></script>
+  <script src="./data/i18n_en.js"></script>
 
   <script src="./js/app.js"></script>
 </body>

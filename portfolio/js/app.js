@@ -1,53 +1,109 @@
 /**
  * ============================================================================
- * MOTOR DE RENDERIZADO MODULAR E INTERACTIVIDAD — PORTAFOLIO TIC
+ * MOTOR DE RENDERIZADO MODULAR E INTERACTIVIDAD — PORTAFOLIO TIC (ES / EN)
  * ============================================================================
- * Consume los módulos de ./data/*.js sin requerir servidor ni compilación,
- * funcionando de forma nativa tanto en local (file://) como en GitHub Pages.
+ * Soporta detección automática según el idioma del navegador y cambio manual
+ * en tiempo real (ES / EN) sin requerir servidor ni compilación.
  */
 
 (function () {
   "use strict";
 
-  const DATA = window.PORTFOLIO_DATA || {};
-  const config = Object.assign(
-    {
-      featuredTabLabel: "★ Mayor Impacto",
-      defaultHighlightBadge: "Logro Destacado",
-      sortByPriority: true,
-      showPriorityBadge: true,
-      priorityBadgePrefix: "#",
-      priorityBadgeSuffix: "Prioridad",
-      defaultFilter: "featured",
-      statusLabels: {
-        active: "Vigente · En Producción",
-        completed: "Completado · Histórico"
-      },
-      sections: {}
-    },
-    DATA.config || {}
-  );
-  const profile = DATA.profile || {};
-  const rawProjects = DATA.projects || [];
-  const projects = config.sortByPriority
-    ? [...rawProjects].sort((a, b) => (a.priority || 999) - (b.priority || 999))
-    : rawProjects;
-  const experience = DATA.experience || [];
-  const milestones = DATA.milestones || [];
-  const education = DATA.education || [];
-  const certifications = DATA.certifications || [];
-  const volunteering = DATA.volunteering || [];
-  const skills = DATA.skills || [];
+  const BASE_DATA = window.PORTFOLIO_DATA || {};
+  const EN_DATA = window.PORTFOLIO_DATA_EN || {};
 
-  // Estado de la interfaz
+  // Textos estáticos base en español
+  const UI_ES = {
+    pageTitleSuffix: "Portafolio TIC, Ciberseguridad & Automatización",
+    navSubtitle: "Telecom · Ciberseguridad · ITIL v4",
+    nav: {
+      inicio: "Inicio",
+      proyectos: "Proyectos",
+      hitos: "Hitos",
+      experiencia: "Experiencia",
+      formacion: "Formación",
+      habilidades: "Stack",
+      contacto: "Contacto"
+    },
+    navCta: "Contactar",
+    heroBtnProjects: "Explorar Proyectos Destacados",
+    heroBtnMilestones: "Ver Línea de Hitos",
+    heroBtnExperience: "Ver Experiencia",
+    privacyNote: "🔒 Métricas 100% reales y arquitectura anónima sin exposición de datos sensibles",
+    pillarsEyebrow: "Propuesta de Valor",
+    pillarsTitle: "Qué aporto a tu organización",
+    pillarsSubtitle:
+      "Perfil híbrido que conecta la operación crítica y atención VIP con automatización de procesos, endurecimiento de seguridad e ingeniería de redes.",
+    projectsEyebrow: "Casos de Éxito Verificables",
+    projectsTitle: "Proyectos e Implementaciones Realizadas",
+    projectsSubtitle:
+      "Selecciona una categoría o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.",
+    searchPlaceholder: "Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)...",
+    resetFilters: "Restablecer filtros",
+    emptyProjects: "No se encontraron proyectos que coincidan con tu búsqueda.",
+    countSearch: (n, q) => `Mostrando ${n} proyecto(s) coincidente(s) con "${q}"`,
+    countFeatured: (n, total) => `Mostrando los ${n} hitos principales de mayor impacto (de ${total} proyectos totales)`,
+    countAll: (n) => `Mostrando el catálogo completo (${n} proyectos)`,
+    countCategory: (n, cat) => `Mostrando ${n} proyecto(s) en ${cat}`,
+    cardValueLabel: "Valor e Impacto:",
+    cardCta: "Ver arquitectura y resultados →",
+    milestonesEyebrow: "Evolución Profesional & Proyectos",
+    milestonesTitle: "Línea de Tiempo de Carrera e Hitos Clave",
+    milestonesSubtitle:
+      "Recorrido cronológico verificable conectando cada etapa laboral, liderazgo IEEE y formación de posgrado con sus proyectos reales. Haz clic en cualquier proyecto enlazado para ver su arquitectura y resultados.",
+    milestoneProjectsLabel: "Proyectos clave:",
+    expEyebrow: "Historial Comprobado",
+    expTitle: "Experiencia Profesional",
+    expSubtitle: "Roles desempeñados, responsabilidades operativas y logros cuantificables en cada organización.",
+    credEyebrow: "Credenciales & Liderazgo",
+    credTitle: "Formación Académica, Certificaciones y Voluntariado",
+    credSubtitle:
+      "Respaldo académico en Ingeniería en Telecomunicaciones y Seguridad Informática, certificación oficial ITIL v4 y liderazgo comprobado en IEEE.",
+    credEduHeading: "🎓 Educación & Publicación",
+    credCertHeading: "🏅 Certificaciones & Formación Cloud",
+    credVolHeading: "🤝 Liderazgo & Voluntariado IEEE",
+    skillsEyebrow: "Capacidades Técnicas",
+    skillsTitle: "Ecosistema Tecnológico y Competencias",
+    skillsSubtitle: "Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada.",
+    contactEyebrow: "Contacto Directo",
+    contactTitle: "¿Conversamos sobre cómo aportar valor a tu equipo?",
+    contactText:
+      "Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.",
+    copyEmailBtn: "✉️ Copiar Correo",
+    toastCopied: (email) => `Correo copiado: ${email}`,
+    footerNote: "Portafolio modular GitHub Pages · Datos verificables y arquitectura sanitizada.",
+    modalStep1: "El Desafío (Cómo se abordó)",
+    modalStep2: "Arquitectura e Implementación (Cómo se realizó)",
+    modalStep3: "Pros y Resultados Obtenidos",
+    modalStackHeading: "Tecnologías y Estándares Aplicados",
+    modalPrivacy: "🔒 Arquitectura presentada sin exponer datos sensibles",
+    modalPrev: "← Anterior",
+    modalNext: "Siguiente →",
+    pubLabel: "📄 Paper:",
+    thesisPrefix: "🔬 "
+  };
+
+  function detectInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get("lang");
+    if (urlLang === "en" || urlLang === "es") return urlLang;
+
+    const saved = localStorage.getItem("portfolio-lang");
+    if (saved === "en" || saved === "es") return saved;
+
+    const browserLang = (navigator.language || navigator.userLanguage || "es").toLowerCase();
+    return browserLang.startsWith("en") ? "en" : "es";
+  }
+
+  const baseConfig = BASE_DATA.config || {};
   const state = {
-    activeFilter: config.defaultFilter || "featured",
+    lang: detectInitialLang(),
+    activeFilter: baseConfig.defaultFilter || "featured",
     searchQuery: "",
     filteredProjects: [],
     currentModalIndex: -1
   };
 
-  // Iconos SVG limpios (sin dependencias externas)
   const ICONS = {
     shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
     server: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
@@ -56,7 +112,6 @@
     network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-4h14v4"/><path d="M12 8v4"/></svg>`
   };
 
-  // Utilidad segura contra inyección HTML
   function escapeHTML(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -66,46 +121,161 @@
       .replace(/'/g, "&#39;");
   }
 
-  // ==========================================================================
-  // 1. RENDERIZADO DE PERFIL, KPIs Y PILARES
-  // ==========================================================================
-  function renderProfile() {
+  // Resuelve los datos activos según idioma (ES base o mezcla con EN_DATA)
+  function getActiveBundle() {
+    const isEn = state.lang === "en" && Boolean(EN_DATA.ui);
+    const ui = isEn ? Object.assign({}, UI_ES, EN_DATA.ui) : UI_ES;
+    const cfgBase = Object.assign(
+      {
+        featuredTabLabel: "★ Mayor Impacto",
+        defaultHighlightBadge: "Logro Destacado",
+        sortByPriority: true,
+        showPriorityBadge: true,
+        priorityBadgePrefix: "#",
+        priorityBadgeSuffix: "Prioridad",
+        defaultFilter: "featured",
+        statusLabels: { active: "Vigente · En Producción", completed: "Completado · Histórico" },
+        sections: {}
+      },
+      BASE_DATA.config || {}
+    );
+    const config = isEn && EN_DATA.config ? Object.assign({}, cfgBase, EN_DATA.config) : cfgBase;
+    const profile = isEn && EN_DATA.profile ? Object.assign({}, BASE_DATA.profile, EN_DATA.profile) : (BASE_DATA.profile || {});
+
+    const rawProjects = (BASE_DATA.projects || []).map((p) => {
+      const catMap = (isEn && EN_DATA.categories) || {};
+      const translatedCat = catMap[p.category] || p.category;
+      const tr = isEn && EN_DATA.projects ? EN_DATA.projects[p.id] : null;
+      return Object.assign({}, p, tr || {}, {
+        rawCategory: p.category,
+        category: translatedCat
+      });
+    });
+
+    const projects = config.sortByPriority
+      ? [...rawProjects].sort((a, b) => (a.priority || 999) - (b.priority || 999))
+      : rawProjects;
+
+    const experience = (BASE_DATA.experience || []).map((job) => {
+      const tr = isEn && EN_DATA.experience ? EN_DATA.experience[job.id] : null;
+      return Object.assign({}, job, tr || {});
+    });
+
+    const milestones = (BASE_DATA.milestones || []).map((m, idx) => {
+      const tr = isEn && EN_DATA.milestones && EN_DATA.milestones[idx] ? EN_DATA.milestones[idx] : null;
+      if (!tr) return m;
+      const linkedProjects = (m.linkedProjects || []).map((lp) => ({
+        id: lp.id,
+        label: (tr.linkedProjectLabels && tr.linkedProjectLabels[lp.id]) || lp.label
+      }));
+      return Object.assign({}, m, tr, { linkedProjects });
+    });
+
+    const education = isEn && EN_DATA.education ? EN_DATA.education : (BASE_DATA.education || []);
+    const certifications = isEn && EN_DATA.certifications ? EN_DATA.certifications : (BASE_DATA.certifications || []);
+    const volunteering = isEn && EN_DATA.volunteering ? EN_DATA.volunteering : (BASE_DATA.volunteering || []);
+    const skills = isEn && EN_DATA.skills ? EN_DATA.skills : (BASE_DATA.skills || []);
+
+    return { ui, config, profile, projects, experience, milestones, education, certifications, volunteering, skills };
+  }
+
+  function applyStaticUI(bundle) {
+    const { ui, profile } = bundle;
+    document.documentElement.setAttribute("lang", state.lang);
+    document.title = `${profile.displayName || profile.fullName} | ${ui.pageTitleSuffix}`;
+
+    const setText = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el && txt !== undefined) el.textContent = txt;
+    };
+
+    setText("nav-subtitle", ui.navSubtitle);
+    setText("nav-cta", ui.navCta);
+    document.querySelectorAll(".nav-link[data-nav]").forEach((lnk) => {
+      const key = lnk.dataset.nav;
+      if (ui.nav && ui.nav[key]) lnk.textContent = ui.nav[key];
+    });
+
+    const btnProj = document.getElementById("hero-btn-projects");
+    if (btnProj) btnProj.innerHTML = `${escapeHTML(ui.heroBtnProjects)} <span aria-hidden="true">→</span>`;
+    setText("hero-btn-milestones", ui.heroBtnMilestones);
+    setText("hero-btn-exp", ui.heroBtnExperience);
+    setText("hero-privacy-note", ui.privacyNote);
+
+    setText("sec-pillars-eyebrow", ui.pillarsEyebrow);
+    setText("sec-pillars-title", ui.pillarsTitle);
+    setText("sec-pillars-sub", ui.pillarsSubtitle);
+
+    setText("sec-proj-eyebrow", ui.projectsEyebrow);
+    setText("sec-proj-title", ui.projectsTitle);
+    setText("sec-proj-sub", ui.projectsSubtitle);
+
+    const searchInput = document.getElementById("project-search");
+    if (searchInput) searchInput.placeholder = ui.searchPlaceholder;
+    setText("empty-projects-msg", ui.emptyProjects);
+    setText("reset-filters-btn", ui.resetFilters);
+
+    setText("sec-hitos-eyebrow", ui.milestonesEyebrow);
+    setText("sec-hitos-title", ui.milestonesTitle);
+    setText("sec-hitos-sub", ui.milestonesSubtitle);
+
+    setText("sec-exp-eyebrow", ui.expEyebrow);
+    setText("sec-exp-title", ui.expTitle);
+    setText("sec-exp-sub", ui.expSubtitle);
+
+    setText("sec-form-eyebrow", ui.credEyebrow);
+    setText("sec-form-title", ui.credTitle);
+    setText("sec-form-sub", ui.credSubtitle);
+    setText("edu-heading", ui.credEduHeading);
+    setText("cert-heading", ui.credCertHeading);
+    setText("vol-heading", ui.credVolHeading);
+
+    setText("sec-skills-eyebrow", ui.skillsEyebrow);
+    setText("sec-skills-title", ui.skillsTitle);
+    setText("sec-skills-sub", ui.skillsSubtitle);
+
+    setText("contact-eyebrow", ui.contactEyebrow);
+    setText("contact-title", ui.contactTitle);
+    setText("contact-text", ui.contactText);
+    setText("footer-note", ui.footerNote);
+
+    setText("modal-step1", ui.modalStep1);
+    setText("modal-step2", ui.modalStep2);
+    setText("modal-step3", ui.modalStep3);
+    setText("modal-stack-heading", ui.modalStackHeading);
+    setText("modal-privacy", ui.modalPrivacy);
+    setText("modal-prev", ui.modalPrev);
+    setText("modal-next", ui.modalNext);
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === state.lang);
+    });
+  }
+
+  function renderProfile(bundle) {
+    const { profile, ui } = bundle;
     if (profile.fullName) {
-      document.title = `${profile.displayName || profile.fullName} | Portafolio TIC & Ciberseguridad`;
       document.getElementById("nav-name").textContent = profile.displayName || profile.fullName;
       document.getElementById("footer-copy").textContent =
-        `© ${new Date().getFullYear()} ${profile.fullName} — Portafolio Profesional TIC.`;
+        `© ${new Date().getFullYear()} ${profile.fullName}`;
     }
-    if (profile.initials) {
-      document.getElementById("nav-initials").textContent = profile.initials;
-    }
-    if (profile.availabilityBadge) {
-      document.getElementById("hero-availability").textContent = profile.availabilityBadge;
-    }
-    if (profile.roleTitle) {
-      document.getElementById("hero-role").textContent = profile.roleTitle;
-    }
-    if (profile.heroHeadline) {
-      document.getElementById("hero-headline").textContent = profile.heroHeadline;
-    }
-    if (profile.heroSummary) {
-      document.getElementById("hero-summary").textContent = profile.heroSummary;
-    }
+    if (profile.initials) document.getElementById("nav-initials").textContent = profile.initials;
+    if (profile.availabilityBadge) document.getElementById("hero-availability").textContent = profile.availabilityBadge;
+    if (profile.roleTitle) document.getElementById("hero-role").textContent = profile.roleTitle;
+    if (profile.heroHeadline) document.getElementById("hero-headline").textContent = profile.heroHeadline;
+    if (profile.heroSummary) document.getElementById("hero-summary").textContent = profile.heroSummary;
+
     const roleTagsEl = document.getElementById("hero-role-tags");
     if (roleTagsEl && Array.isArray(profile.roleTags)) {
-      roleTagsEl.innerHTML = profile.roleTags
-        .map((t) => `<span class="role-tag">${escapeHTML(t)}</span>`)
-        .join("");
+      roleTagsEl.innerHTML = profile.roleTags.map((t) => `<span class="role-tag">${escapeHTML(t)}</span>`).join("");
     }
-    if (profile.location) {
-      document.getElementById("hero-location").textContent = `📍 ${profile.location}`;
-    }
+    if (profile.location) document.getElementById("hero-location").textContent = `📍 ${profile.location}`;
+
     const langEl = document.getElementById("hero-languages");
     if (langEl && Array.isArray(profile.languages)) {
       langEl.textContent = `🌐 ${profile.languages.map((l) => `${l.name}: ${l.level}`).join(" · ")}`;
     }
 
-    // KPIs
     const kpiGrid = document.getElementById("kpi-grid");
     if (kpiGrid && Array.isArray(profile.kpis)) {
       kpiGrid.innerHTML = profile.kpis
@@ -121,7 +291,6 @@
         .join("");
     }
 
-    // Pilares de Valor
     const pillarsGrid = document.getElementById("pillars-grid");
     if (pillarsGrid && Array.isArray(profile.pillars)) {
       pillarsGrid.innerHTML = profile.pillars
@@ -137,32 +306,18 @@
         .join("");
     }
 
-    // Botones de Contacto
     const contactActions = document.getElementById("contact-actions");
     if (contactActions && profile.contact) {
       const c = profile.contact;
       const buttons = [];
-
       if (c.email) {
-        buttons.push(`
-          <button type="button" class="btn btn-contact-light" id="copy-email-btn">
-            ✉️ Copiar Correo
-          </button>
-        `);
+        buttons.push(`<button type="button" class="btn btn-contact-light" id="copy-email-btn">${escapeHTML(ui.copyEmailBtn)}</button>`);
       }
       if (c.linkedin) {
-        buttons.push(`
-          <a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">
-            LinkedIn ↗
-          </a>
-        `);
+        buttons.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">LinkedIn ↗</a>`);
       }
       if (c.github) {
-        buttons.push(`
-          <a href="${escapeHTML(c.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">
-            GitHub ↗
-          </a>
-        `);
+        buttons.push(`<a href="${escapeHTML(c.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">GitHub ↗</a>`);
       }
       contactActions.innerHTML = buttons.join("");
 
@@ -170,37 +325,38 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(c.email).then(() => {
-              showToast(`Correo copiado: ${c.email}`);
-            });
+            navigator.clipboard.writeText(c.email).then(() => showToast(ui.toastCopied(c.email)));
           } else {
-            showToast(`Correo de contacto: ${c.email}`);
+            showToast(ui.toastCopied(c.email));
           }
         });
       }
     }
   }
 
-  // ==========================================================================
-  // 2. PROYECTOS, FILTROS DINÁMICOS Y BÚSQUEDA
-  // ==========================================================================
-  function renderFilters() {
+  function renderFilters(bundle) {
+    const { projects, config } = bundle;
     const container = document.getElementById("project-filters");
     if (!container) return;
 
     const featuredCount = projects.filter((p) => p.featured).length;
     const categoryCounts = {};
     projects.forEach((p) => {
-      categoryCounts[p.category] = (categoryCounts[p.category] || 0) + 1;
+      categoryCounts[p.rawCategory] = (categoryCounts[p.rawCategory] || 0) + 1;
+    });
+
+    const catLabels = {};
+    projects.forEach((p) => {
+      catLabels[p.rawCategory] = p.category;
     });
 
     const filters = [
       { key: "featured", label: config.featuredTabLabel || "★ Mayor Impacto", count: featuredCount },
-      { key: "all", label: "Todos", count: projects.length }
+      { key: "all", label: state.lang === "en" ? "All" : "Todos", count: projects.length }
     ];
 
-    Object.keys(categoryCounts).forEach((cat) => {
-      filters.push({ key: cat, label: cat, count: categoryCounts[cat] });
+    Object.keys(categoryCounts).forEach((rawCat) => {
+      filters.push({ key: rawCat, label: catLabels[rawCat], count: categoryCounts[rawCat] });
     });
 
     container.innerHTML = filters
@@ -223,20 +379,21 @@
     container.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeFilter = btn.dataset.filter;
-        renderFilters();
-        renderProjects();
+        const b = getActiveBundle();
+        renderFilters(b);
+        renderProjects(b);
       });
     });
   }
 
-  function computeFilteredProjects() {
+  function computeFilteredProjects(bundle) {
+    const { projects } = bundle;
     const query = state.searchQuery.trim().toLowerCase();
 
     return projects.filter((proj) => {
-      // Si hay búsqueda activa, buscar en TODO el catálogo para no ocultar coincidencias al reclutador
       if (!query) {
         if (state.activeFilter === "featured" && !proj.featured) return false;
-        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.category !== state.activeFilter) {
+        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.rawCategory !== state.activeFilter) {
           return false;
         }
       } else {
@@ -258,9 +415,7 @@
           .toLowerCase();
 
         if (!haystack.includes(query)) return false;
-
-        // Si además eligió una categoría específica distinta de 'featured'/'all', respetarla
-        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.category !== state.activeFilter) {
+        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.rawCategory !== state.activeFilter) {
           return false;
         }
       }
@@ -268,23 +423,25 @@
     });
   }
 
-  function renderProjects() {
+  function renderProjects(bundle) {
+    const { projects, config, ui } = bundle;
     const grid = document.getElementById("projects-grid");
     const emptyState = document.getElementById("projects-empty");
     const countLabel = document.getElementById("projects-count");
     if (!grid) return;
 
-    state.filteredProjects = computeFilteredProjects();
+    state.filteredProjects = computeFilteredProjects(bundle);
     const list = state.filteredProjects;
 
     if (state.searchQuery.trim()) {
-      countLabel.textContent = `Mostrando ${list.length} proyecto(s) coincidente(s) con "${state.searchQuery.trim()}"`;
+      countLabel.textContent = ui.countSearch(list.length, state.searchQuery.trim());
     } else if (state.activeFilter === "featured") {
-      countLabel.textContent = `Mostrando los ${list.length} hitos principales de mayor impacto (de ${projects.length} proyectos totales)`;
+      countLabel.textContent = ui.countFeatured(list.length, projects.length);
     } else if (state.activeFilter === "all") {
-      countLabel.textContent = `Mostrando el catálogo completo (${list.length} proyectos)`;
+      countLabel.textContent = ui.countAll(list.length);
     } else {
-      countLabel.textContent = `Mostrando ${list.length} proyecto(s) en ${state.activeFilter}`;
+      const catLabel = (list[0] && list[0].category) || state.activeFilter;
+      countLabel.textContent = ui.countCategory(list.length, catLabel);
     }
 
     if (list.length === 0) {
@@ -297,23 +454,16 @@
 
     grid.innerHTML = list
       .map((proj, idx) => {
-        const stackHtml = (proj.stack || [])
-          .slice(0, 5)
-          .map((tech) => `<span class="tech-tag">${escapeHTML(tech)}</span>`)
-          .join("");
-
-        const extraTags =
-          proj.stack && proj.stack.length > 5
-            ? `<span class="tech-tag">+${proj.stack.length - 5}</span>`
-            : "";
+        const stackHtml = (proj.stack || []).slice(0, 5).map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("");
+        const extraTags = proj.stack && proj.stack.length > 5 ? `<span class="tech-tag">+${proj.stack.length - 5}</span>` : "";
 
         const statusKey = proj.status === "completed" ? "completed" : "active";
-        const statusText = (config.statusLabels && config.statusLabels[statusKey]) || (statusKey === "active" ? "Vigente" : "Completado");
+        const statusText = (config.statusLabels && config.statusLabels[statusKey]) || statusKey;
         const statusClass = statusKey === "active" ? "badge-status-active" : "badge-status-completed";
         const highlightText = proj.highlightBadge || config.defaultHighlightBadge;
 
         return `
-          <article class="project-card" data-project-index="${idx}" tabindex="0" role="button" aria-label="Ver detalle de ${escapeHTML(proj.title)}">
+          <article class="project-card" data-project-index="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(proj.title)}">
             <div class="project-card-top">
               <div class="project-badges">
                 ${config.showPriorityBadge && proj.priority ? `<span class="badge badge-rank">${escapeHTML(config.priorityBadgePrefix)}${escapeHTML(proj.priority)} ${escapeHTML(config.priorityBadgeSuffix)}</span>` : ""}
@@ -328,7 +478,7 @@
               ${proj.context ? `<div class="project-context">${escapeHTML(proj.context)}</div>` : ""}
               ${
                 proj.businessValue
-                  ? `<div class="project-impact-box"><strong>Valor e Impacto:</strong> ${escapeHTML(proj.businessValue)}</div>`
+                  ? `<div class="project-impact-box"><strong>${escapeHTML(ui.cardValueLabel)}</strong> ${escapeHTML(proj.businessValue)}</div>`
                   : ""
               }
               <p class="project-summary">${escapeHTML(proj.shortSummary)}</p>
@@ -336,7 +486,7 @@
 
             <div class="project-card-bottom">
               <div class="tag-list">${stackHtml}${extraTags}</div>
-              <span class="project-cta">Ver arquitectura y resultados →</span>
+              <span class="project-cta">${escapeHTML(ui.cardCta)}</span>
             </div>
           </article>
         `;
@@ -344,10 +494,7 @@
       .join("");
 
     grid.querySelectorAll(".project-card").forEach((card) => {
-      const openHandler = () => {
-        const idx = Number(card.dataset.projectIndex);
-        openModal(idx);
-      };
+      const openHandler = () => openModal(Number(card.dataset.projectIndex));
       card.addEventListener("click", openHandler);
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -358,12 +505,11 @@
     });
   }
 
-  // ==========================================================================
-  // 3. MODAL DE CASO DE ESTUDIO
-  // ==========================================================================
   function openModal(index) {
     if (index < 0 || index >= state.filteredProjects.length) return;
     state.currentModalIndex = index;
+    const bundle = getActiveBundle();
+    const { config } = bundle;
     const proj = state.filteredProjects[index];
 
     document.getElementById("modal-category").textContent = proj.category;
@@ -395,67 +541,17 @@
 
     document.getElementById("modal-title").textContent = proj.title;
     document.getElementById("modal-challenge").textContent = proj.challenge;
-
-    document.getElementById("modal-approach").innerHTML = (proj.approach || [])
-      .map((step) => `<li>${escapeHTML(step)}</li>`)
-      .join("");
-
-    document.getElementById("modal-outcomes").innerHTML = (proj.outcomes || [])
-      .map((out) => `<li>${escapeHTML(out)}</li>`)
-      .join("");
-
-    document.getElementById("modal-stack").innerHTML = (proj.stack || [])
-      .map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`)
-      .join("");
+    document.getElementById("modal-approach").innerHTML = (proj.approach || []).map((s) => `<li>${escapeHTML(s)}</li>`).join("");
+    document.getElementById("modal-outcomes").innerHTML = (proj.outcomes || []).map((o) => `<li>${escapeHTML(o)}</li>`).join("");
+    document.getElementById("modal-stack").innerHTML = (proj.stack || []).map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("");
 
     document.getElementById("modal-prev").disabled = index === 0;
     document.getElementById("modal-next").disabled = index === state.filteredProjects.length - 1;
 
-    const modal = document.getElementById("project-modal");
-    modal.classList.remove("hidden");
+    document.getElementById("project-modal").classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
-  function closeModal() {
-    const modal = document.getElementById("project-modal");
-    modal.classList.add("hidden");
-    document.body.style.overflow = "";
-    state.currentModalIndex = -1;
-  }
-
-  function setupModalEvents() {
-    const modal = document.getElementById("project-modal");
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.getElementById("modal-prev").addEventListener("click", () => {
-      if (state.currentModalIndex > 0) openModal(state.currentModalIndex - 1);
-    });
-
-    document.getElementById("modal-next").addEventListener("click", () => {
-      if (state.currentModalIndex < state.filteredProjects.length - 1) {
-        openModal(state.currentModalIndex + 1);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (modal.classList.contains("hidden")) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft" && state.currentModalIndex > 0) {
-        openModal(state.currentModalIndex - 1);
-      }
-      if (e.key === "ArrowRight" && state.currentModalIndex < state.filteredProjects.length - 1) {
-        openModal(state.currentModalIndex + 1);
-      }
-    });
-  }
-
-  // ==========================================================================
-  // 4. LÍNEA DE TIEMPO DE HITOS, TRAYECTORIA Y CREDENCIALES
-  // ==========================================================================
   function openModalById(projectId) {
     let idx = state.filteredProjects.findIndex((p) => p.id === projectId);
     if (idx === -1) {
@@ -465,14 +561,42 @@
       if (searchInput) searchInput.value = "";
       const clearBtn = document.getElementById("clear-search");
       if (clearBtn) clearBtn.classList.add("hidden");
-      renderFilters();
-      renderProjects();
+      const b = getActiveBundle();
+      renderFilters(b);
+      renderProjects(b);
       idx = state.filteredProjects.findIndex((p) => p.id === projectId);
     }
     if (idx !== -1) openModal(idx);
   }
 
-  function renderMilestones() {
+  function closeModal() {
+    document.getElementById("project-modal").classList.add("hidden");
+    document.body.style.overflow = "";
+    state.currentModalIndex = -1;
+  }
+
+  function setupModalEvents() {
+    const modal = document.getElementById("project-modal");
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.getElementById("modal-prev").addEventListener("click", () => {
+      if (state.currentModalIndex > 0) openModal(state.currentModalIndex - 1);
+    });
+    document.getElementById("modal-next").addEventListener("click", () => {
+      if (state.currentModalIndex < state.filteredProjects.length - 1) openModal(state.currentModalIndex + 1);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft" && state.currentModalIndex > 0) openModal(state.currentModalIndex - 1);
+      if (e.key === "ArrowRight" && state.currentModalIndex < state.filteredProjects.length - 1) openModal(state.currentModalIndex + 1);
+    });
+  }
+
+  function renderMilestones(bundle) {
+    const { milestones, ui } = bundle;
     const container = document.getElementById("milestones-grid");
     if (!container) return;
 
@@ -481,7 +605,7 @@
         const linkedHtml =
           Array.isArray(m.linkedProjects) && m.linkedProjects.length > 0
             ? `<div class="milestone-projects">
-                 <span class="milestone-projects-label">Proyectos clave:</span>
+                 <span class="milestone-projects-label">${escapeHTML(ui.milestoneProjectsLabel)}</span>
                  ${m.linkedProjects
                    .map(
                      (lp) =>
@@ -494,29 +618,57 @@
             : "";
 
         return `
-        <article class="milestone-card">
-          <div class="milestone-top">
-            <span class="milestone-year">${escapeHTML(m.year)}</span>
-            <span class="milestone-type">${escapeHTML(m.type)}</span>
-          </div>
-          <h3 class="milestone-title">${escapeHTML(m.title)}</h3>
-          <div class="milestone-subtitle">${escapeHTML(m.subtitle)} · ${escapeHTML(m.period)}</div>
-          ${m.impact ? `<div class="milestone-impact">✦ ${escapeHTML(m.impact)}</div>` : ""}
-          <p class="milestone-desc">${escapeHTML(m.description)}</p>
-          ${linkedHtml}
-        </article>
-      `;
+          <article class="milestone-card">
+            <div class="milestone-top">
+              <span class="milestone-year">${escapeHTML(m.year)}</span>
+              <span class="milestone-type">${escapeHTML(m.type)}</span>
+            </div>
+            <h3 class="milestone-title">${escapeHTML(m.title)}</h3>
+            <div class="milestone-subtitle">${escapeHTML(m.subtitle)} · ${escapeHTML(m.period)}</div>
+            ${m.impact ? `<div class="milestone-impact">✦ ${escapeHTML(m.impact)}</div>` : ""}
+            <p class="milestone-desc">${escapeHTML(m.description)}</p>
+            ${linkedHtml}
+          </article>
+        `;
       })
       .join("");
 
     container.querySelectorAll(".milestone-project-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openModalById(btn.dataset.openProject);
-      });
+      btn.addEventListener("click", () => openModalById(btn.dataset.openProject));
     });
   }
 
-  function renderCredentials() {
+  function renderExperience(bundle) {
+    const { experience } = bundle;
+    const container = document.getElementById("experience-timeline");
+    if (!container) return;
+
+    container.innerHTML = experience
+      .map((job) => {
+        const bullets = (job.highlights || []).map((h) => `<li>${escapeHTML(h)}</li>`).join("");
+        const tags = (job.tags || []).map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("");
+
+        return `
+          <article class="timeline-item ${job.current ? "is-current" : ""} reveal is-visible">
+            <div class="timeline-head">
+              <div>
+                <h3 class="timeline-role">${escapeHTML(job.role)}</h3>
+                <div class="timeline-org">${escapeHTML(job.organization)}${job.location ? ` · ${escapeHTML(job.location)}` : ""}</div>
+              </div>
+              <span class="timeline-period">${escapeHTML(job.period)}</span>
+            </div>
+            <p class="timeline-summary">${escapeHTML(job.summary)}</p>
+            <ul class="timeline-highlights">${bullets}</ul>
+            <div class="tag-list">${tags}</div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCredentials(bundle) {
+    const { education, certifications, volunteering, ui } = bundle;
+
     const eduContainer = document.getElementById("education-list");
     if (eduContainer) {
       eduContainer.innerHTML = education
@@ -527,15 +679,11 @@
             <div class="credential-org">${escapeHTML(ed.institution)}</div>
             <div class="credential-meta">${escapeHTML(ed.period)}</div>
             <p class="credential-desc">${escapeHTML(ed.details)}</p>
-            ${
-              ed.thesisNotice
-                ? `<div class="thesis-badge">🔬 ${escapeHTML(ed.thesisNotice)}</div>`
-                : ""
-            }
+            ${ed.thesisNotice ? `<div class="thesis-badge">${escapeHTML(ui.thesisPrefix)}${escapeHTML(ed.thesisNotice)}</div>` : ""}
             ${
               ed.publication
                 ? `<a class="pub-link" href="${escapeHTML(ed.publication.url)}" target="_blank" rel="noopener noreferrer">
-                     📄 Paper: ${escapeHTML(ed.publication.title)} (DOI) ↗
+                     ${escapeHTML(ui.pubLabel)} ${escapeHTML(ed.publication.title)} (DOI) ↗
                    </a>`
                 : ""
             }
@@ -578,41 +726,8 @@
     }
   }
 
-  function renderExperience() {
-    const container = document.getElementById("experience-timeline");
-    if (!container) return;
-
-    container.innerHTML = experience
-      .map((job) => {
-        const bullets = (job.highlights || [])
-          .map((h) => `<li>${escapeHTML(h)}</li>`)
-          .join("");
-        const tags = (job.tags || [])
-          .map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`)
-          .join("");
-
-        return `
-          <article class="timeline-item ${job.current ? "is-current" : ""} reveal">
-            <div class="timeline-head">
-              <div>
-                <h3 class="timeline-role">${escapeHTML(job.role)}</h3>
-                <div class="timeline-org">${escapeHTML(job.organization)}${job.location ? ` · ${escapeHTML(job.location)}` : ""}</div>
-              </div>
-              <span class="timeline-period">${escapeHTML(job.period)}</span>
-            </div>
-            <p class="timeline-summary">${escapeHTML(job.summary)}</p>
-            <ul class="timeline-highlights">${bullets}</ul>
-            <div class="tag-list">${tags}</div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  // ==========================================================================
-  // 5. HABILIDADES INTERACTIVAS (CON FILTRO CRUZADO A PROYECTOS)
-  // ==========================================================================
-  function renderSkills() {
+  function renderSkills(bundle) {
+    const { skills } = bundle;
     const container = document.getElementById("skills-grid");
     if (!container) return;
 
@@ -620,15 +735,9 @@
       .map((group) => {
         const pills = (group.items || [])
           .map((item) => {
-            // Extraer primera palabra clave limpia para búsqueda intuitiva al hacer clic
             const searchTerm = item.split("(")[0].split("/")[0].trim();
             return `
-              <button
-                type="button"
-                class="skill-pill"
-                data-skill-search="${escapeHTML(searchTerm)}"
-                title="Filtrar proyectos relacionados con ${escapeHTML(item)}"
-              >
+              <button type="button" class="skill-pill" data-skill-search="${escapeHTML(searchTerm)}" title="${escapeHTML(item)}">
                 ${escapeHTML(item)}
               </button>
             `;
@@ -638,9 +747,7 @@
         return `
           <article class="skill-card">
             <div class="skill-card-head">
-              <div class="skill-card-title">
-                <span>${escapeHTML(group.category)}</span>
-              </div>
+              <div class="skill-card-title"><span>${escapeHTML(group.category)}</span></div>
               <span class="skill-level">${escapeHTML(group.level)}</span>
             </div>
             <div class="skill-pills">${pills}</div>
@@ -657,16 +764,38 @@
         state.searchQuery = term;
         searchInput.value = term;
         document.getElementById("clear-search").classList.remove("hidden");
-        renderFilters();
-        renderProjects();
+        const b = getActiveBundle();
+        renderFilters(b);
+        renderProjects(b);
         document.getElementById("proyectos").scrollIntoView({ behavior: "smooth" });
       });
     });
   }
 
-  // ==========================================================================
-  // 6. BÚSQUEDA, TEMA CLARO/OSCURO, MENÚ MÓVIL Y ANIMACIONES
-  // ==========================================================================
+  function renderAll() {
+    const bundle = getActiveBundle();
+    applyStaticUI(bundle);
+    renderProfile(bundle);
+    renderFilters(bundle);
+    renderProjects(bundle);
+    renderMilestones(bundle);
+    renderExperience(bundle);
+    renderCredentials(bundle);
+    renderSkills(bundle);
+  }
+
+  function setupLanguageSwitch() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang !== "es" && nextLang !== "en") return;
+        state.lang = nextLang;
+        localStorage.setItem("portfolio-lang", nextLang);
+        renderAll();
+      });
+    });
+  }
+
   function setupSearch() {
     const searchInput = document.getElementById("project-search");
     const clearBtn = document.getElementById("clear-search");
@@ -675,36 +804,33 @@
     searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       clearBtn.classList.toggle("hidden", !state.searchQuery);
-      renderProjects();
+      renderProjects(getActiveBundle());
     });
-
-    const resetAll = () => {
-      state.searchQuery = "";
-      state.activeFilter = "featured";
-      searchInput.value = "";
-      clearBtn.classList.add("hidden");
-      renderFilters();
-      renderProjects();
-    };
 
     clearBtn.addEventListener("click", () => {
       state.searchQuery = "";
       searchInput.value = "";
       clearBtn.classList.add("hidden");
-      renderProjects();
+      renderProjects(getActiveBundle());
     });
 
     if (resetBtn) {
-      resetBtn.addEventListener("click", resetAll);
+      resetBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        state.activeFilter = baseConfig.defaultFilter || "featured";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        const b = getActiveBundle();
+        renderFilters(b);
+        renderProjects(b);
+      });
     }
   }
 
   function setupTheme() {
     const html = document.documentElement;
     const saved = localStorage.getItem("portfolio-theme");
-    if (saved === "dark" || saved === "light") {
-      html.setAttribute("data-theme", saved);
-    }
+    if (saved === "dark" || saved === "light") html.setAttribute("data-theme", saved);
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -729,12 +855,6 @@
       });
     });
 
-    const printBtn = document.getElementById("btn-print-cv");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
-    }
-
-    // Scrollspy simple para destacar la sección activa
     const sections = document.querySelectorAll("main section[id]");
     const links = document.querySelectorAll(".nav-link");
 
@@ -743,14 +863,9 @@
       () => {
         let current = "";
         sections.forEach((sec) => {
-          const top = sec.offsetTop - 120;
-          if (window.scrollY >= top) {
-            current = sec.getAttribute("id");
-          }
+          if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute("id");
         });
-        links.forEach((lnk) => {
-          lnk.classList.toggle("active", lnk.getAttribute("href") === `#${current}`);
-        });
+        links.forEach((lnk) => lnk.classList.toggle("active", lnk.getAttribute("href") === `#${current}`));
       },
       { passive: true }
     );
@@ -761,10 +876,7 @@
     const revealVisible = () => {
       const vh = window.innerHeight || document.documentElement.clientHeight;
       elements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh + 80) {
-          el.classList.add("is-visible");
-        }
+        if (el.getBoundingClientRect().top <= vh + 80) el.classList.add("is-visible");
       });
     };
 
@@ -791,17 +903,6 @@
     window.addEventListener("hashchange", () => setTimeout(revealVisible, 60));
   }
 
-  let toastTimer = null;
-  function showToast(msg) {
-    const toast = document.getElementById("toast");
-    toast.textContent = msg;
-    toast.classList.remove("hidden");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.add("hidden");
-    }, 3200);
-  }
-
   function applySectionVisibility() {
     const secMap = {
       kpis: "kpi-grid",
@@ -812,7 +913,7 @@
       credentials: "formacion",
       skills: "habilidades"
     };
-    const cfg = config.sections || {};
+    const cfg = baseConfig.sections || {};
     Object.keys(secMap).forEach((key) => {
       if (cfg[key] === false) {
         const el = document.getElementById(secMap[key]);
@@ -821,17 +922,20 @@
     });
   }
 
-  // Inicialización
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     applySectionVisibility();
     setupTheme();
-    renderProfile();
-    renderFilters();
-    renderProjects();
-    renderMilestones();
-    renderExperience();
-    renderCredentials();
-    renderSkills();
+    renderAll();
+    setupLanguageSwitch();
     setupSearch();
     setupModalEvents();
     setupNavigation();

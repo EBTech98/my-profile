@@ -117,7 +117,7 @@ window.PORTFOLIO_DATA.milestones = [
     year: "2025 — 2026",
     period: "Fase de Titulación",
     type: "Posgrado & Investigación",
-    title: "Maestría en Computación (Mención Seguridad Informática)",
+    title: "Maestría en Computación mención en Seguridad Informática",
     subtitle: "Universidad Técnica del Norte (UTN)",
     impact: "Trabajo de titulación en ciberseguridad en cierre y proceso de publicación",
     description:
@@ -158,11 +158,11 @@ window.PORTFOLIO_DATA.milestones = [
     year: "2016 — 2023",
     period: "Completado",
     type: "Grado & Ciencia",
-    title: "Ingeniero en Telecomunicaciones + Publicación Científica LoRa",
+    title: "Ingeniería en Telecomunicaciones + Publicación Científica LoRa",
     subtitle: "Escuela Politécnica Nacional (EPN) · AWCA 2022",
     impact: "Publicación indexada DOI: 10.36825/RITI.10.21.003",
     description:
-      "Titulación politécnica en Telecomunicaciones y publicación del artículo científico sobre comunicaciones punto a punto con simulaciones open-source de LoRa.",
+      "Titulación politécnica en Ingeniería en Telecomunicaciones y publicación del artículo científico sobre comunicaciones punto a punto con simulaciones open-source de LoRa.",
     linkedProjects: []
   },
   {

@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 
 window.PORTFOLIO_DATA.education = [
   {
-    degree: "Maestría en Computación con Mención en Seguridad Informática (Ciberseguridad)",
+    degree: "Maestría en Computación mención en Seguridad Informática",
     institution: "Universidad Técnica del Norte (UTN)",
     period: "2025 — 2026 (Fase de Titulación)",
     details:
@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA.education = [
       "Trabajo de Titulación de Posgrado: Proyecto de investigación aplicada en ciberseguridad en etapa de cierre y proceso de publicación (detalles técnicos bajo reserva editorial hasta su publicación oficial)."
   },
   {
-    degree: "Ingeniero en Telecomunicaciones",
+    degree: "Ingeniería en Telecomunicaciones",
     institution: "Escuela Politécnica Nacional (EPN)",
     period: "2016 — 2023 (Completado)",
     details:

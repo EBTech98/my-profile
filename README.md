@@ -8,6 +8,7 @@ Portafolio web estático modular (HTML5 + CSS3 + JavaScript puro, sin dependenci
 
 ## Características Principales
 
+- **Bilingüe automático (`ES / EN`):** Detecta el idioma del navegador del visitante (`navigator.language`) e incluye selector directo `ES / EN` en la barra superior (`portfolio/data/i18n_en.js`).
 - **Ordenamiento automático por importancia (`priority`):** Los proyectos se ordenan automáticamente de `#1` en adelante según el impacto que definas.
 - **Diferenciación temporal explícita (`status` y `period`):** Distingue visualmente sistemas actualmente en producción (`Vigente · En Producción`) de logros completados en empleos anteriores (`Completado · Histórico`).
 - **Etiquetas personalizables de realce (`highlightBadge`):** Permite destacar cada logro con tu propia etiqueta estratégica.
@@ -39,5 +40,6 @@ Solo edita los módulos dentro de `portfolio/data/`:
 4. **`portfolio/data/experience.js`** — Tu trayectoria laboral y línea de tiempo interactiva de hitos.
 5. **`portfolio/data/education.js`** — Educación, publicaciones, certificaciones y liderazgo.
 6. **`portfolio/data/skills.js`** — Tu stack tecnológico.
+7. **`portfolio/data/i18n_en.js`** — Traducciones al inglés (opcional; si se omite, se muestra solo en español).
 
 Luego activa **Settings → Pages → Build and deployment → Source: `GitHub Actions`** en tu propio repositorio.
