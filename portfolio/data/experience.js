@@ -99,71 +99,92 @@ window.PORTFOLIO_DATA.milestones = [
   {
     year: "2026",
     period: "Jun 2026 — Actualidad",
-    type: "Impacto Estratégico Actual",
-    title: "Transformación Operativa y Soberanía TIC (Sector Público)",
-    subtitle: "Analista de TIC · Infraestructura, Ciberseguridad & Automatización",
-    impact: "Autonomía técnica, observabilidad de flota y blindaje perimetral",
+    type: "Rol Actual · Ejecución Integral",
+    title: "Analista de TIC — Infraestructura, Seguridad & Automatización",
+    subtitle: "Vicepresidencia de la República del Ecuador · Sector Público",
+    impact: "Observabilidad centralizada, soberanía on-premise y desarrollo de herramientas propias",
     description:
-      "Centralización de endpoints vía RMM + inventario EDID, despliegue de suite colaborativa privada Docker+LDAPS, portal de autogestión AD, herramienta portable C#/.NET y optimización QoS."
-  },
-  {
-    year: "2025–2026",
-    period: "Mar 2025 — May 2026",
-    type: "Mayor Impacto Bancario",
-    title: "Gestión Crítica VIP & Programa \"Cero Papel\" (Banco Pichincha)",
-    subtitle: "Analista de Soporte TI VIP · SoftwareOne",
-    impact: "SLA < 1h · 3,841 págs digitales · Staging 4.5h → 1h50m",
-    description:
-      "Soporte a ejecutivos nivel C con SLA < 1h; liderazgo técnico de Power Platform + extensión Edge (7,682 impresiones evitadas a costo cero) y hardening nativo SHA-256 (5 min)."
+      "Despliegue de RMM corporativo con auditoría binaria EDID, suite colaborativa privada Docker+LDAPS, portal web de autogestión AD, dashboard PaperCut en Rocky Linux, ejecutable nativo C#/.NET y optimización QoS perimetral.",
+    linkedProjects: [
+      { id: "ecosistema-rmm-edid", label: "RMM + Auditoría EDID" },
+      { id: "portal-autogestion-ad", label: "Portal Autogestión AD" },
+      { id: "suite-colaborativa-onpremise", label: "Suite Docker + LDAPS" },
+      { id: "herramienta-nativa-netdisco-csharp", label: "Rastreador Red C#/.NET" }
+    ]
   },
   {
     year: "2025–2026",
     period: "Oct 2025 — Sep 2026",
-    type: "Especialización Posgrado",
+    type: "Posgrado & Investigación",
     title: "Maestría en Computación (Mención Seguridad Informática)",
     subtitle: "Universidad Técnica del Norte (UTN)",
-    impact: "Especialización formal en Riesgos, Redes y Legislación",
+    impact: "Trabajo de titulación de alto alcance en proceso de publicación (reserva editorial)",
     description:
-      "Profundización en gestión y evaluación de riesgos cibernéticos, seguridad en redes empresariales y normativa de seguridad de la información."
+      "Formación de posgrado en evaluación y gestión de riesgos, seguridad en redes y legislación informática, desarrollando actualmente el proyecto de titulación con miras a publicación científica.",
+    linkedProjects: []
   },
   {
-    year: "2023",
-    period: "Dic 2023",
-    type: "Certificación ITSM",
-    title: "Certificación Internacional ITIL 4 Foundation + Entorno Bancario",
-    subtitle: "PeopleCert (ID: GR671598369EB) · SoftwareOne",
-    impact: "Estandarización de procesos bajo marco global ITSM",
+    year: "2023–2026",
+    period: "Nov 2023 — May 2026",
+    type: "Mayor Impacto · Entorno Bancario",
+    title: "Soporte Crítico VIP (Altas Gerencias) & Transformación Digital",
+    subtitle: "SoftwareOne — Cuenta Banco Pichincha · Certificación ITIL v4 (Dic 2023)",
+    impact: "SLA < 1h · 3,841 págs digitales (7,682 imp. evitadas) · Staging 4.5h → 1h50m",
     description:
-      "Acreditación oficial ITIL v4 aplicada directamente a la operación crítica de soporte en sitio en el sector financiero."
+      "Promovido a atención VIP de ejecutivos nivel C (Mar 2025 – May 2026). Lideré a costo cero el ecosistema Cero Papel (Power Platform + extensión Edge PDF.js/pdf-lib), suite nativa de hardening SHA-256 (5 min), analítica Power BI + Office Scripts y diagnóstico de salas Poly.",
+    linkedProjects: [
+      { id: "banco-ecosistema-cero-papel", label: "Ecosistema Cero Papel" },
+      { id: "banco-hardening-staging-vbscript", label: "Hardening SHA-256 (5 min)" },
+      { id: "banco-mapeador-firmas-edge", label: "Extensión Edge PDF" },
+      { id: "banco-analitica-powerbi-office-scripts", label: "Power BI & Office Scripts" },
+      { id: "banco-diagnostico-salas-vip-poly", label: "Salas VIP Poly" }
+    ]
   },
   {
     year: "2022–2023",
-    period: "2022 — Jul 2023",
-    type: "Liderazgo Regional & Telecom",
-    title: "IEEE Consejo Andino · Rama EPN · Wayru / Kriptos / EMELNORTE",
-    subtitle: "Co-WebMaster Regional, Presidente Rama IEEE EPN & Primeros Roles TI",
-    impact: "Liderazgo nacional/regional + Automatización Python/NoSQL & OpenWRT",
+    period: "Mar 2022 — Jul 2023",
+    type: "Ingeniería Telecom & Ciberseguridad",
+    title: "Wayru (Dev/Telecom Jr.) · Kriptos (Python/MongoDB) · EMELNORTE (SCADA)",
+    subtitle: "Primeros despliegues en fibra óptica, OpenWRT, automatización NoSQL y SCADA",
+    impact: "Base técnica práctica en redes, automatización en Python y operaciones críticas",
     description:
-      "Presidente de la Rama Estudiantil IEEE EPN (2022), Campamentos STEM Cotacachi, Co-WebMaster IEEE Consejo Andino & SIGHT (2023), SCADA (EMELNORTE), Python/MongoDB (Kriptos) y OpenWRT (Wayru)."
+      "Desarrollo de inventario para despliegue de fibra e investigación OpenWRT en APs (Wayru), automatización de Assessments de clasificación con Python/Colab y MongoDB (Kriptos) y prácticas SCADA (EMELNORTE).",
+    linkedProjects: [
+      { id: "wayru-inventario-openwrt", label: "Fibra & OpenWRT (Wayru)" },
+      { id: "kriptos-assessments-python-mongodb", label: "Python + MongoDB (Kriptos)" }
+    ]
+  },
+  {
+    year: "2022–2023",
+    period: "2022 — 2023",
+    type: "Liderazgo Regional IEEE",
+    title: "Presidente Rama Estudiantil IEEE EPN & Co-WebMaster Consejo Andino",
+    subtitle: "IEEE Consejo Andino · IEEE Student Branch EPN · IEEE SIGHT",
+    impact: "Dirección estudiantil, proyección regional andina y Campamentos STEM Cotacachi",
+    description:
+      "Presidente de la Rama Estudiantil IEEE EPN (2022), creador y jefe de diseño de Campamentos STEM Cotacachi (2022), Coordinador IEEE SIGHT EPN, WebMaster SB IEEE EPN y Co-WebMaster de IEEE Consejo Andino (2023).",
+    linkedProjects: []
   },
   {
     year: "2022",
     period: "2016 — 2023",
-    type: "Grado & Investigación",
-    title: "Ingeniero en Telecomunicaciones + Publicación Científica LoRa",
-    subtitle: "Escuela Politécnica Nacional (EPN) · AWCA 2022",
-    impact: "Publicación indexada DOI: 10.36825/RITI.10.21.003",
+    type: "Titulación & Ciencia",
+    title: "Ingeniero en Telecomunicaciones + Paper Científico LoRa",
+    subtitle: "Escuela Politécnica Nacional (EPN) · Publicación AWCA 2022",
+    impact: "Publicación científica indexada (DOI: 10.36825/RITI.10.21.003)",
     description:
-      "Titulación en Ingeniería en Telecomunicaciones y publicación de investigación en comunicaciones punto a punto con simulaciones open-source de LoRa."
+      "Formación politécnica en telecomunicaciones y publicación del artículo \"Análisis de comunicaciones punto a punto con simulaciones open-source de LoRa\".",
+    linkedProjects: []
   },
   {
     year: "2019–2021",
     period: "2019 — 2021",
-    type: "Liderazgo & Vinculación",
+    type: "Liderazgo Técnico & Mentoría",
     title: "Presidente Club de Robótica EPN · Presidente IEEE RAS & ComSoc",
-    subtitle: "Escuela Politécnica Nacional (EPN)",
-    impact: "Formación de equipos, ponencias y vinculación social (Urcuquí)",
+    subtitle: "Escuela Politécnica Nacional (EPN) · Vinculación Social",
+    impact: "Formación de equipos técnicos, ponencias y Robótica Fundamental Urcuquí",
     description:
-      "Presidente y mentor del Club de Robótica EPN (2019), Presidente IEEE RAS (2020), Presidente IEEE ComSoc y WebMaster IEEE WiE (2021), y creador de Robótica Fundamental Urcuquí."
+      "Presidente y mentor del Club de Robótica EPN (2019), Presidente IEEE RAS (2020), Presidente IEEE ComSoc y WebMaster IEEE WiE (2021), creador y profesor de Robótica Fundamental Urcuquí (2021).",
+    linkedProjects: []
   }
 ];

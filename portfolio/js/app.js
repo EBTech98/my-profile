@@ -71,6 +71,12 @@
     if (profile.heroSummary) {
       document.getElementById("hero-summary").textContent = profile.heroSummary;
     }
+    const roleTagsEl = document.getElementById("hero-role-tags");
+    if (roleTagsEl && Array.isArray(profile.roleTags)) {
+      roleTagsEl.innerHTML = profile.roleTags
+        .map((t) => `<span class="role-tag">${escapeHTML(t)}</span>`)
+        .join("");
+    }
     if (profile.location) {
       document.getElementById("hero-location").textContent = `📍 ${profile.location}`;
     }
@@ -402,13 +408,44 @@
   // ==========================================================================
   // 4. LÍNEA DE TIEMPO DE HITOS, TRAYECTORIA Y CREDENCIALES
   // ==========================================================================
+  function openModalById(projectId) {
+    let idx = state.filteredProjects.findIndex((p) => p.id === projectId);
+    if (idx === -1) {
+      state.activeFilter = "all";
+      state.searchQuery = "";
+      const searchInput = document.getElementById("project-search");
+      if (searchInput) searchInput.value = "";
+      const clearBtn = document.getElementById("clear-search");
+      if (clearBtn) clearBtn.classList.add("hidden");
+      renderFilters();
+      renderProjects();
+      idx = state.filteredProjects.findIndex((p) => p.id === projectId);
+    }
+    if (idx !== -1) openModal(idx);
+  }
+
   function renderMilestones() {
     const container = document.getElementById("milestones-grid");
     if (!container) return;
 
     container.innerHTML = milestones
-      .map(
-        (m) => `
+      .map((m) => {
+        const linkedHtml =
+          Array.isArray(m.linkedProjects) && m.linkedProjects.length > 0
+            ? `<div class="milestone-projects">
+                 <span class="milestone-projects-label">Proyectos clave:</span>
+                 ${m.linkedProjects
+                   .map(
+                     (lp) =>
+                       `<button type="button" class="milestone-project-chip" data-open-project="${escapeHTML(lp.id)}">
+                          ${escapeHTML(lp.label)} ↗
+                        </button>`
+                   )
+                   .join("")}
+               </div>`
+            : "";
+
+        return `
         <article class="milestone-card">
           <div class="milestone-top">
             <span class="milestone-year">${escapeHTML(m.year)}</span>
@@ -418,10 +455,17 @@
           <div class="milestone-subtitle">${escapeHTML(m.subtitle)} · ${escapeHTML(m.period)}</div>
           ${m.impact ? `<div class="milestone-impact">✦ ${escapeHTML(m.impact)}</div>` : ""}
           <p class="milestone-desc">${escapeHTML(m.description)}</p>
+          ${linkedHtml}
         </article>
-      `
-      )
+      `;
+      })
       .join("");
+
+    container.querySelectorAll(".milestone-project-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openModalById(btn.dataset.openProject);
+      });
+    });
   }
 
   function renderCredentials() {
@@ -435,6 +479,11 @@
             <div class="credential-org">${escapeHTML(ed.institution)}</div>
             <div class="credential-meta">${escapeHTML(ed.period)}</div>
             <p class="credential-desc">${escapeHTML(ed.details)}</p>
+            ${
+              ed.thesisNotice
+                ? `<div class="thesis-badge">🔬 ${escapeHTML(ed.thesisNotice)}</div>`
+                : ""
+            }
             ${
               ed.publication
                 ? `<a class="pub-link" href="${escapeHTML(ed.publication.url)}" target="_blank" rel="noopener noreferrer">

@@ -11,9 +11,11 @@ window.PORTFOLIO_DATA.education = [
   {
     degree: "Maestría en Computación con Mención en Seguridad Informática (Ciberseguridad)",
     institution: "Universidad Técnica del Norte (UTN)",
-    period: "Oct 2025 — Sep 2026 (En curso)",
+    period: "Oct 2025 — Sep 2026 (En curso · Titulación en publicación)",
     details:
-      "Áreas clave: Seguridad en Redes, Gestión y Evaluación de Riesgos, Legislación Informática y Seguridad de la Información."
+      "Áreas clave: Seguridad en Redes, Gestión y Evaluación de Riesgos, Legislación Informática y Seguridad de la Información.",
+    thesisNotice:
+      "Trabajo de Titulación de Posgrado: Proyecto de investigación aplicada en ciberseguridad actualmente en desarrollo y proceso de publicación (detalles técnicos bajo reserva editorial hasta su publicación oficial)."
   },
   {
     degree: "Ingeniero en Telecomunicaciones",

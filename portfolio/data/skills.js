@@ -25,17 +25,17 @@ window.PORTFOLIO_DATA.skills = [
     ]
   },
   {
-    category: "Scripting, Desarrollo Web & Herramientas",
+    category: "Scripting, Desarrollo Web & Vibe-Coding",
     icon: "code",
     level: "Avanzado",
     items: [
+      "Desarrollo Asistido por IA (Vibe-Coding)",
       "PowerShell (WMI/CIM, AD, EDID)",
       "VBScript (WSH) & Batch (CMD)",
       "JavaScript (ES6+) / Vue.js",
       "Extensiones Edge (PDF.js / pdf-lib)",
       "C# / .NET (Herramientas Portables)",
-      "HTML5 / CSS3",
-      "PostgreSQL / Redis / SQL"
+      "HTML5 / CSS3 · PostgreSQL / Redis"
     ]
   },
   {
