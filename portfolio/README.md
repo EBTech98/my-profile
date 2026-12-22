@@ -1,32 +1,28 @@
 # Portafolio Profesional TIC — GitHub Pages
 
-Portafolio web estático modular diseñado exclusivamente para publicación pública en **GitHub Pages** (`index.html`), completamente separado de tu Hoja de Vida imprimible (`../cv/cv.html`).
-
----
+Portafolio web estático modular desplegado automáticamente en **GitHub Pages** (`https://ebtech98.github.io/my-profile/`), completamente separado de la Hoja de Vida privada imprimible (`../cv/cv.html`, excluida del repositorio mediante `.gitignore`).
 
 ## Estructura Modular
 
 ```text
-portfolio/              ⬅️ Sube SOLO el contenido de esta carpeta a tu repo de GitHub Pages
-├── index.html          # Página web pública para reclutadores
+portfolio/
+├── index.html          # Página pública optimizada para RR.HH., reclutadores y móviles
+├── assets/
+│   └── avatar.jpg      # Fotografía profesional optimizada para web (512x512)
 ├── css/
-│   └── styles.css      # Sistema visual (Claro / Oscuro + Responsivo)
+│   └── styles.css      # Sistema visual (Claro / Oscuro + Responsivo + Componentes RR.HH.)
 ├── js/
-│   └── app.js          # Renderizado, filtros, búsqueda, línea de hitos y modal
-└── data/               # Módulos editables
-    ├── profile.js      # Perfil público, KPIs reales, pilares y enlaces
-    ├── experience.js   # Trayectoria laboral y línea de tiempo de hitos
-    ├── education.js    # Educación, publicación DOI, certificaciones y liderazgo IEEE
-    ├── projects.js     # Proyectos verificables (Entorno Bancario, Infraestructura, Telecom)
-    └── skills.js       # Competencias técnicas agrupadas por dominio
+│   └── app.js          # Renderizado bilingüe, Role Fit Lens, búsqueda, diagramas SVG y deep-links
+└── data/
+    ├── config.js       # Prioridades, pestañas y secciones visibles
+    ├── profile.js      # Perfil público, KPIs, pilares, pitch RR.HH. y perfiles objetivo
+    ├── experience.js   # Trayectoria laboral y línea de tiempo interactiva de hitos
+    ├── education.js    # Educación, publicación DOI, certificaciones e IEEE
+    ├── projects.js     # Catálogo de 25 proyectos verificables sin datos sensibles
+    ├── skills.js       # 4 categorías técnicas alineadas al CV
+    └── i18n_en.js      # Traducción completa al inglés (detección automática + selector ES/EN)
 ```
 
-> Tu Hoja de Vida imprimible a PDF se encuentra separada en `../cv/cv.html` (con tu foto, teléfono y referencias en `../cv/cv_extras.js`) para no exponer información personal en repositorios públicos.
+## Despliegue Automático
 
----
-
-## Cómo Publicar en GitHub Pages (3 Pasos)
-
-1. Actualiza tu usuario real de GitHub en `data/profile.js`.
-2. Sube el contenido de esta carpeta `portfolio/` a la rama `main` de tu repositorio en GitHub.
-3. En GitHub, ve a **Settings → Pages → Deploy from a branch (`main` / `root`)**.
+El workflow `.github/workflows/pages.yml` publica automáticamente el contenido de `portfolio/` cada vez que se realiza `git push` a la rama `main`.

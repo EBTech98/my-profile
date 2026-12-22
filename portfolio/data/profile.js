@@ -12,16 +12,45 @@ window.PORTFOLIO_DATA.profile = {
   fullName: "Elvis Alexander Bonilla Cadena",
   displayName: "Elvis Bonilla",
   initials: "EB",
+  avatarUrl: "./assets/avatar.jpg",
   roleTitle:
-    "Ingeniero en Telecomunicaciones | Maestrando en Seguridad Informática | Administrador de Infraestructura TI & Automatización (ITIL v4)",
+    "Ingeniero en Telecomunicaciones | Maestrante en Seguridad Informática | Administrador de Infraestructura TI & Automatización (ITIL v4)",
   availabilityBadge:
-    "ITIL v4 Certified | Maestrando en Seguridad Informática | Infraestructura TI, Ciberseguridad & Automatización",
+    "ITIL v4 Certified | Maestrante en Seguridad Informática | Infraestructura TI, Ciberseguridad & Automatización",
   location: "Quito, Ecuador · Presencial, Híbrido y Remoto",
 
   heroHeadline:
     "Analizo problemas complejos, administro infraestructuras críticas y construyo soluciones reales en producción.",
   heroSummary:
-    "Ingeniero en Telecomunicaciones (EPN) y maestrando en Computación mención en Seguridad Informática (UTN), certificado ITIL v4 con formación corporativa en AWS y Azure (+80 h) en Percipio. Actualmente administro infraestructura crítica, seguridad de redes, observabilidad RMM y sistemas internos en producción en el sector público; previamente lideré soporte VIP bancario (SLA < 1 h) y automatización de procesos. Combino criterio de ingeniería con desarrollo asistido por IA para entregar soluciones auditables, seguras y sostenibles.",
+    "Ingeniero en Telecomunicaciones (EPN) y maestrante en Computación mención en Seguridad Informática (UTN), certificado ITIL v4 con formación corporativa en AWS y Azure (+80 h) en Percipio. Actualmente administro infraestructura crítica, seguridad de redes, observabilidad RMM y sistemas internos en producción en el sector público; previamente lideré soporte VIP bancario (SLA < 1 h) y automatización de procesos. Combino criterio de ingeniería con desarrollo asistido por IA para entregar soluciones auditables, seguras y sostenibles.",
+  recruiterPitch:
+    "Elvis Alexander Bonilla Cadena — Ingeniero en Telecomunicaciones (EPN) | Maestrante en Seguridad Informática (UTN) | ITIL v4 (PeopleCert). 4+ años en infraestructura TI crítica, ciberseguridad, observabilidad RMM/SNMP, Docker+LDAPS, soporte VIP bancario (SLA < 1 h) y automatización (Python, PowerShell, C#/.NET, Power Platform). Formación Cloud AWS & Azure (+80 h, Percipio). Quito, Ecuador (Presencial/Híbrido/Remoto).",
+  targetRoles: [
+    {
+      id: "infra",
+      label: "Infraestructura & Redes",
+      summary: "Proxmox, Docker, Linux, Cisco WLC, VLANs, SNMP, RMM y continuidad operativa.",
+      keywords: "proxmox|docker|linux|cisco|vlan|snmp|rmm|uptime kuma|openwrt|netdisco|poly studio"
+    },
+    {
+      id: "sec",
+      label: "Ciberseguridad & IAM",
+      summary: "Hardening SHA-256, FortiGate QoS/IPS, VPN IPsec/SSL, AD/LDAPS, Keycloak SSO y PKI.",
+      keywords: "hardening|sha-256|forti|qos|ips|vpn|ipsec|ldaps|keycloak|sso|pki|x.509|gpo|kriptos|aislamiento"
+    },
+    {
+      id: "dev",
+      label: "Automatización & Dev",
+      summary: "Python, C#/.NET, PowerShell, VBScript, JavaScript/Edge Extensions y Power Platform.",
+      keywords: "python|c#|powershell|vbscript|javascript|vue|edge|pdf.js|power apps|apps script|foxpro|api"
+    },
+    {
+      id: "gov",
+      label: "ITSM & Liderazgo TI",
+      summary: "ITIL v4, soporte ejecutivo VIP (<1 h), TDRs, contratos TIC, estrategia FOSS y SLA ISP.",
+      keywords: "itil|vip|sla|tdr|contrato|foss|onlyoffice|isp|fiscalizaci|cero papel|matriz"
+    }
+  ],
 
   roleTags: [
     "Analista TIC & Procesos",

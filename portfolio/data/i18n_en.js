@@ -65,7 +65,30 @@ window.PORTFOLIO_DATA_EN = {
       "Open to opportunities in IT Infrastructure, Cybersecurity, Process Automation, IT Service Management (ITIL v4), or NOC/SOC Technical Leadership.",
     copyEmailBtn: "✉️ Copy Email",
     toastCopied: (email) => `Email copied: ${email}`,
-    footerNote: "Modular GitHub Pages portfolio · Editable via portfolio/data/*.js.",
+    footerNote: "Executive Portfolio · Verifiable production systems with strict data privacy.",
+    recruiterCardTitle: "Quick Profile for Recruiters",
+    recruiterCopyPitch: "Copy HR Summary",
+    pitchCopied: "Executive summary copied for email/LinkedIn/ATS.",
+    requestCvBtn: "Request Full CV",
+    scheduleBtn: "Schedule Interview",
+    recruiterStats: [
+      { label: "Location", value: "Quito, Ecuador (On-site / Hybrid / Remote)" },
+      { label: "Certification", value: "ITIL 4 Foundation · PeopleCert" },
+      { label: "Graduate Degree", value: "M.Sc. in InfoSec (UTN · Thesis Phase)" },
+      { label: "Languages", value: "Spanish (Native) · English (B2)" }
+    ],
+    roleLensTitle: "Filter by Role Fit:",
+    roleLensAll: "All Profiles",
+    statusFilterAll: "All",
+    statusFilterActive: "In Production",
+    statusFilterCompleted: "Past Roles",
+    ndaBadgeTitle: "Privacy & Verifiability (OpSec / NDA):",
+    ndaBadgeText:
+      "All cases present architecture, methodology, and measurable outcomes with sanitized diagrams. No IPs, credentials, source code, or confidential data from Banco Pichincha or public institutions are exposed.",
+    copyProjectLink: "🔗 Copy Case Link",
+    linkCopied: "Direct link to this case study copied.",
+    backToTop: "Back to top",
+    credentialJumpToast: "This competency is backed by Education, Certifications & Leadership.",
     modalStep1: "The Challenge (How It Was Approached)",
     modalStep2: "Architecture & Implementation (How It Was Built)",
     modalStep3: "Benefits & Proven Outcomes",
@@ -84,6 +107,7 @@ window.PORTFOLIO_DATA_EN = {
     cvModeAts: "ATS Mode (100% Parser-Safe)",
     cvModeExec: "Executive Layout",
     cvPrintBtn: "🖨️ Print / Save PDF",
+    cvDownloadDocx: "📄 Download Word (.docx)",
     cvSideSkills: "Core Competencies",
     cvSideCerts: "Certifications & Training",
     cvSideLangs: "Languages",
@@ -116,6 +140,34 @@ window.PORTFOLIO_DATA_EN = {
       "I analyze complex problems, administer critical infrastructure, and build production systems.",
     heroSummary:
       "Telecommunications Engineer (EPN) and Master's candidate in Computing, Major in Information Security (UTN), ITIL v4 certified with +80 hours of AWS and Azure corporate training on Skillsoft Percipio. I currently administer critical IT infrastructure, network security, RMM observability, and internal production systems in the public sector; previously I led VIP banking support (SLA < 1h) and process automation. I pair engineering rigor with AI-assisted development to deliver auditable, secure, sustainable solutions.",
+    recruiterPitch:
+      "Elvis Alexander Bonilla Cadena — Telecommunications Engineer (EPN) | M.Sc. Candidate in Information Security (UTN) | ITIL v4 (PeopleCert). 4+ years in critical IT infrastructure, cybersecurity, RMM/SNMP observability, Docker+LDAPS, C-level VIP banking support (SLA < 1h), and automation (Python, PowerShell, C#/.NET, Power Platform). AWS & Azure training (+80h, Percipio). Quito, Ecuador (On-site/Hybrid/Remote).",
+    targetRoles: [
+      {
+        id: "infra",
+        label: "Infrastructure & Networks",
+        summary: "Proxmox, Docker, Linux, Cisco WLC, VLANs, SNMP, RMM, and operational continuity.",
+        keywords: "proxmox|docker|linux|cisco|vlan|snmp|rmm|uptime kuma|openwrt|netdisco|poly studio"
+      },
+      {
+        id: "sec",
+        label: "Cybersecurity & IAM",
+        summary: "SHA-256 hardening, FortiGate QoS/IPS, IPsec/SSL VPNs, AD/LDAPS, Keycloak SSO & PKI.",
+        keywords: "hardening|sha-256|forti|qos|ips|vpn|ipsec|ldaps|keycloak|sso|pki|x.509|gpo|kriptos|isolation"
+      },
+      {
+        id: "dev",
+        label: "Automation & Dev",
+        summary: "Python, C#/.NET, PowerShell, VBScript, JavaScript/Edge Extensions & Power Platform.",
+        keywords: "python|c#|powershell|vbscript|javascript|vue|edge|pdf.js|power apps|apps script|foxpro|api"
+      },
+      {
+        id: "gov",
+        label: "ITSM & IT Leadership",
+        summary: "ITIL v4, executive VIP support (<1h), technical RFPs, ICT contracts, FOSS & ISP SLAs.",
+        keywords: "itil|vip|sla|rfp|contract|foss|onlyoffice|isp|audit|paperless|matrix"
+      }
+    ],
     roleTags: [
       "ICT & Process Analyst",
       "Infrastructure & Network Admin",

@@ -2,8 +2,13 @@
  * ============================================================================
  * MOTOR DE RENDERIZADO MODULAR E INTERACTIVIDAD — PORTAFOLIO TIC (ES / EN)
  * ============================================================================
- * Soporta detección automática según el idioma del navegador y cambio manual
- * en tiempo real (ES / EN) sin requerir servidor ni compilación.
+ * Incluye:
+ * - Bilingüe automático ES/EN con cambio en vivo
+ * - Tarjeta de Resumen Rápido para RR.HH. + copiar pitch + kit de contacto
+ * - Role Fit Lens (filtrar proyectos por perfil de vacante) + filtro de estado
+ * - Búsqueda inteligente OR (|) y conteo real en cada etiqueta del stack
+ * - Deep-linking compartible (#proyecto=<id>) y 10 diagramas SVG sanitizados
+ * - Barra de progreso de lectura y botón volver arriba
  */
 
 (function () {
@@ -12,7 +17,6 @@
   const BASE_DATA = window.PORTFOLIO_DATA || {};
   const EN_DATA = window.PORTFOLIO_DATA_EN || {};
 
-  // Textos estáticos base en español
   const UI_ES = {
     pageTitleSuffix: "Portafolio TIC, Ciberseguridad & Automatización",
     navSubtitle: "Telecom · Ciberseguridad · ITIL v4",
@@ -30,6 +34,17 @@
     heroBtnMilestones: "Ver Línea de Hitos",
     heroBtnExperience: "Ver Experiencia",
     privacyNote: "ITIL v4 · Ingeniería · Sistemas en Producción",
+    recruiterCardTitle: "Resumen Rápido RR.HH.",
+    recruiterCopyPitch: "📋 Copiar Resumen RR.HH.",
+    pitchCopied: "Resumen ejecutivo copiado (listo para correo, LinkedIn o ATS).",
+    requestCvBtn: "Solicitar CV Completo",
+    scheduleBtn: "Coordinar Entrevista",
+    recruiterStats: [
+      { label: "Ubicación", value: "Quito, Ecuador (Presencial / Híbrido / Remoto)" },
+      { label: "Certificación", value: "ITIL 4 Foundation · PeopleCert" },
+      { label: "Posgrado", value: "Maestrante Seg. Informática (UTN · Tesis)" },
+      { label: "Idiomas", value: "Español (Nativo) · Inglés (B2)" }
+    ],
     pillarsEyebrow: "Propuesta de Valor",
     pillarsTitle: "Qué aporto a tu organización",
     pillarsSubtitle:
@@ -37,11 +52,20 @@
     projectsEyebrow: "Casos de Éxito Verificables",
     projectsTitle: "Proyectos e Implementaciones Realizadas",
     projectsSubtitle:
-      "Selecciona una categoría o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.",
+      "Filtra por perfil de vacante, estado, categoría o herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para inspeccionar el desafío, la arquitectura y los resultados.",
+    roleLensTitle: "Filtrar por Perfil de Vacante:",
+    roleLensAll: "Todos los Perfiles",
+    statusFilterAll: "Todos",
+    statusFilterActive: "En Producción",
+    statusFilterCompleted: "Históricos",
+    ndaBadgeTitle: "Privacidad y Verificabilidad (OpSec / NDA):",
+    ndaBadgeText:
+      "Todos los casos presentan arquitectura, metodología y resultados medibles con diagramas sanitizados. No se exponen IPs, credenciales, código fuente ni datos confidenciales de Banco Pichincha ni de entidades públicas.",
     searchPlaceholder: "Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)...",
     resetFilters: "Restablecer filtros",
     emptyProjects: "No se encontraron proyectos que coincidan con tu búsqueda.",
-    countSearch: (n, q) => `Mostrando ${n} proyecto(s) coincidente(s) con "${q}"`,
+    countSearch: (n, q) => `Mostrando ${n} proyecto(s) coincidente(s) con "${q.replace(/\|/g, " o ")}"`,
+    countRoleLens: (n, lbl) => `Mostrando ${n} proyecto(s) alineado(s) al perfil "${lbl}"`,
     countFeatured: (n, total) => `Mostrando los ${n} hitos principales de mayor impacto (de ${total} proyectos totales)`,
     countAll: (n) => `Mostrando el catálogo completo (${n} proyectos)`,
     countCategory: (n, cat) => `Mostrando ${n} proyecto(s) en ${cat}`,
@@ -64,24 +88,27 @@
     credVolHeading: "🤝 Liderazgo & Voluntariado IEEE",
     skillsEyebrow: "Capacidades Técnicas",
     skillsTitle: "Ecosistema Tecnológico y Competencias",
-    skillsSubtitle: "Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada.",
+    skillsSubtitle: "Haz clic en cualquier etiqueta técnica para filtrar los proyectos donde fue aplicada o consultar su respaldo académico.",
+    credentialJumpToast: "Competencia respaldada en Formación, Certificaciones y Liderazgo.",
     contactEyebrow: "Contacto Directo",
     contactTitle: "¿Conversamos sobre cómo aportar valor a tu equipo?",
     contactText:
       "Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.",
     copyEmailBtn: "✉️ Copiar Correo",
     toastCopied: (email) => `Correo copiado: ${email}`,
-    footerNote: "Portafolio modular GitHub Pages · Editable desde portfolio/data/*.js.",
+    footerNote: "Portafolio Ejecutivo · Sistemas verificables en producción con resguardo estricto de datos.",
     modalStep1: "El Desafío (Cómo se abordó)",
     modalStep2: "Arquitectura e Implementación (Cómo se realizó)",
     modalStep3: "Pros y Resultados Obtenidos",
     modalDiagramHeading: "Arquitectura de Referencia (Sin datos sensibles)",
     modalStackHeading: "Tecnologías y Estándares Aplicados",
-    modalPrivacy: "Caso de Estudio · Arquitectura y Resultados",
+    copyProjectLink: "🔗 Copiar enlace",
+    linkCopied: "Enlace directo a este caso de estudio copiado.",
     modalPrev: "← Anterior",
     modalNext: "Siguiente →",
     pubLabel: "📄 Paper:",
-    thesisPrefix: "🔬 "
+    thesisPrefix: "🔬 ",
+    backToTop: "Volver arriba"
   };
 
   function detectInitialLang() {
@@ -100,6 +127,8 @@
   const state = {
     lang: detectInitialLang(),
     activeFilter: baseConfig.defaultFilter || "featured",
+    activeRoleLens: null,
+    statusFilter: "all",
     searchQuery: "",
     filteredProjects: [],
     currentModalIndex: -1
@@ -115,7 +144,7 @@
 
   function buildDiagramSvg(nodes, flowLabel) {
     const stepW = 148;
-    const gap = 36;
+    const gap = 34;
     const totalW = nodes.length * stepW + (nodes.length - 1) * gap + 24;
     const boxes = nodes
       .map((n, i) => {
@@ -141,7 +170,7 @@
         [
           { title: en ? "MFP Printers" : "Impresoras MFP", sub: "SNMP UDP/161" },
           { title: "Rocky Linux", sub: en ? "SNMP + API Collector" : "Colector SNMP + API", accent: true },
-          { title: "PaperCut MF", sub: en ? "Find-Me / IPP" : "Find-Me / IPP" },
+          { title: "PaperCut MF", sub: "Find-Me / IPP" },
           { title: en ? "Audit Portal" : "Portal Auditoría", sub: en ? "Monthly 1:1 Lock" : "Cierre Mensual 1:1", accent: true }
         ],
         en ? "Autonomous read-only telemetry without vendor dependency" : "Telemetría autónoma de solo lectura sin dependencia de terceros"
@@ -179,12 +208,62 @@
     "optimizacion-qos-forense-firewall": (en) =>
       buildDiagramSvg(
         [
-          { title: en ? "LAN / VLANs" : "LAN / VLANs", sub: en ? "Endpoints & VoIP" : "Equipos y Voz" },
+          { title: "LAN / VLANs", sub: en ? "Endpoints & VoIP" : "Equipos y Voz" },
           { title: "NGFW FortiGate", sub: "IPS + App Control", accent: true },
           { title: "Traffic Shaping", sub: en ? "Per-IP / Session QoS" : "QoS por IP/Sesión" },
           { title: en ? "WAN Links" : "Enlaces WAN", sub: en ? "VIPs Hardened" : "VIPs Depuradas", accent: true }
         ],
         en ? "CLI packet sniffing, VIP hardening and balanced WAN throughput" : "Análisis CLI, depuración de VIPs y balance de ancho de banda WAN"
+      ),
+    "portal-autogestion-ad": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "Employee Browser" : "Usuario Intranet", sub: "HTTPS" },
+          { title: en ? "Self-Service App" : "Portal Web", sub: en ? "Validation Rules" : "Reglas de Complejidad", accent: true },
+          { title: "LDAPS (636)", sub: en ? "Encrypted Bind" : "Canal Cifrado" },
+          { title: "Active Directory", sub: en ? "Pwd / Ext / Photo" : "Clave / Ext / Foto", accent: true }
+        ],
+        en ? "Secure corporate directory self-service without exposing admin tools" : "Autoservicio seguro contra el directorio sin exponer herramientas admin"
+      ),
+    "herramienta-nativa-netdisco-csharp": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "Portable CLI" : "Binario Portable", sub: "C# / .NET", accent: true },
+          { title: "Netdisco API", sub: "IP → MAC → Switch" },
+          { title: en ? "Physical Port" : "Puerto Físico", sub: "L2 / L3" },
+          { title: en ? "Active User" : "Usuario Activo", sub: en ? "Remote AD Query" : "Consulta AD Remota", accent: true }
+        ],
+        en ? "Zero-dependency executable consolidating legacy .bat/.ps1/.py scripts" : "Ejecutable único sin dependencias que consolida scripts previos"
+      ),
+    "banco-mapeador-firmas-edge": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "Local PDF File" : "PDF Confidencial", sub: en ? "Browser Memory" : "Memoria Local" },
+          { title: "Edge MV3", sub: "JavaScript ES6+", accent: true },
+          { title: "PDF.js / pdf-lib", sub: en ? "Canvas X,Y Map" : "Mapeo Exacto X,Y" },
+          { title: en ? "Zero Upload" : "Cero Fuga", sub: en ? "No External Calls" : "Sin Tráfico Externo", accent: true }
+        ],
+        en ? "100% client-side execution protecting confidential banking documents" : "Ejecución 100% local protegiendo documentación bancaria sensible"
+      ),
+    "sso-keycloak-vuejs": (en) =>
+      buildDiagramSvg(
+        [
+          { title: "Vue.js App", sub: en ? "SPA Client" : "Frontend SPA" },
+          { title: "OIDC + PKCE", sub: "Auth Code Flow", accent: true },
+          { title: "Keycloak IdP", sub: "Realms & RBAC" },
+          { title: "JWT Tokens", sub: en ? "Centralized SSO" : "Sesión Única SSO", accent: true }
+        ],
+        en ? "Decoupled identity and role-based access via modern OAuth 2.0 standards" : "Identidad desacoplada y control por roles bajo estándares OAuth 2.0"
+      ),
+    "gestion-logistica-conductores-cocina": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "Requester" : "Solicitante", sub: en ? "Web Form" : "Portal Responsivo" },
+          { title: en ? "State Machine" : "Motor de Estados", sub: "Apps Script", accent: true },
+          { title: en ? "Coordinator" : "Coordinador", sub: en ? "Approval & Dispatch" : "Aprobación / Turno" },
+          { title: en ? "Auto Alerts" : "Alertas Correo", sub: en ? "Full Audit Log" : "Trazabilidad Total", accent: true }
+        ],
+        en ? "Paperless workflow with role views and timestamped status transitions" : "Flujo sin papel con vistas por rol y trazabilidad histórica completa"
       )
   };
 
@@ -197,7 +276,32 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Resuelve los datos activos según idioma (ES base o mezcla con EN_DATA)
+  function copyText(text, toastMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(toastMsg),
+        () => fallbackCopy(text, toastMsg)
+      );
+    } else {
+      fallbackCopy(text, toastMsg);
+    }
+  }
+
+  function fallbackCopy(text, toastMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+    showToast(toastMsg);
+  }
+
   function getActiveBundle() {
     const isEn = state.lang === "en" && Boolean(EN_DATA.ui);
     const ui = isEn ? Object.assign({}, UI_ES, EN_DATA.ui) : UI_ES;
@@ -255,6 +359,72 @@
     return { ui, config, profile, projects, experience, milestones, education, certifications, volunteering, skills };
   }
 
+  function buildProjectHaystack(proj) {
+    return [
+      proj.title,
+      proj.context,
+      proj.period,
+      proj.highlightBadge,
+      proj.businessValue,
+      proj.category,
+      proj.shortSummary,
+      proj.challenge,
+      proj.impactMetric,
+      ...(proj.approach || []),
+      ...(proj.outcomes || []),
+      ...(proj.stack || [])
+    ]
+      .join(" ")
+      .toLowerCase();
+  }
+
+  function matchesQuery(haystack, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return true;
+    const terms = q
+      .split("|")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    return terms.some((t) => haystack.includes(t));
+  }
+
+  function resolveSkillAction(item) {
+    const low = String(item || "").toLowerCase();
+    if (low.includes("aws") || low.includes("azure") || low.includes("percipio")) {
+      return { type: "credential", target: "certifications-list" };
+    }
+    if (low.includes("iso 27005") || low.includes("nist") || low.includes("cobit")) {
+      return { type: "credential", target: "certifications-list" };
+    }
+    if (low.includes("liderazgo") || low.includes("team leadership") || low.includes("ieee")) {
+      return { type: "credential", target: "volunteering-list" };
+    }
+    if (low.includes("itil")) return { type: "search", query: "itil" };
+    if (low.includes("docker")) return { type: "search", query: "docker" };
+    if (low.includes("tactical rmm")) return { type: "search", query: "rmm|uptime kuma" };
+    if (low.includes("hardening")) return { type: "search", query: "hardening|sha-256" };
+    if (low.includes("active directory")) return { type: "search", query: "active directory|ldaps|gpo" };
+    if (low.includes("keycloak")) return { type: "search", query: "keycloak|oidc|sso" };
+    if (low.includes("fortinet") || low.includes("fortigate")) return { type: "search", query: "forti|ngfw" };
+    if (low.includes("pki") || low.includes("x.509")) return { type: "search", query: "pki|x.509|tls" };
+    if (low.includes("vpn") || low.includes("ipsec")) return { type: "search", query: "vpn|ipsec|wireguard" };
+    if (low.includes("poly studio")) return { type: "search", query: "poly studio" };
+    if (low.includes("asistido por ia") || low.includes("ai-assisted")) return { type: "search", query: "automatiz|automation" };
+    if (low.includes("apps script") || low.includes("office scripts")) return { type: "search", query: "apps script|office scripts" };
+    if (low.includes("vip") || low.includes("sla")) return { type: "search", query: "vip|sla" };
+    if (low.includes("tdr") || low.includes("rfp")) return { type: "search", query: "tdr|rfp|contrato|contract" };
+    if (low.includes("foss") || low.includes("software libre")) return { type: "search", query: "foss|onlyoffice" };
+    if (low.includes("power platform")) return { type: "search", query: "power apps|power bi" };
+    if (low.includes("html5")) return { type: "search", query: "html5" };
+    if (low.includes("postgresql")) return { type: "search", query: "postgresql|redis|mongodb" };
+    if (low.includes("cisco")) return { type: "search", query: "cisco|vlan" };
+    if (low.includes("openwrt")) return { type: "search", query: "openwrt|netdisco" };
+    if (low.includes("vbscript")) return { type: "search", query: "vbscript|batch" };
+    if (low.includes("c#")) return { type: "search", query: "c#" };
+    if (low.includes("javascript")) return { type: "search", query: "javascript|vue|pdf.js" };
+    return { type: "search", query: item.split("(")[0].split("/")[0].trim().toLowerCase() };
+  }
+
   function applyStaticUI(bundle) {
     const { ui, profile } = bundle;
     document.documentElement.setAttribute("lang", state.lang);
@@ -278,6 +448,11 @@
     setText("hero-btn-exp", ui.heroBtnExperience);
     setText("hero-privacy-note", ui.privacyNote);
 
+    setText("recruiter-card-title", ui.recruiterCardTitle);
+    setText("recruiter-name", profile.displayName || profile.fullName);
+    setText("recruiter-role-short", ui.navSubtitle);
+    setText("copy-pitch-btn", ui.recruiterCopyPitch);
+
     setText("sec-pillars-eyebrow", ui.pillarsEyebrow);
     setText("sec-pillars-title", ui.pillarsTitle);
     setText("sec-pillars-sub", ui.pillarsSubtitle);
@@ -285,6 +460,8 @@
     setText("sec-proj-eyebrow", ui.projectsEyebrow);
     setText("sec-proj-title", ui.projectsTitle);
     setText("sec-proj-sub", ui.projectsSubtitle);
+    setText("nda-badge-title", ui.ndaBadgeTitle);
+    setText("nda-badge-text", ui.ndaBadgeText);
 
     const searchInput = document.getElementById("project-search");
     if (searchInput) searchInput.placeholder = ui.searchPlaceholder;
@@ -320,9 +497,15 @@
     setText("modal-step3", ui.modalStep3);
     setText("modal-diagram-heading", ui.modalDiagramHeading);
     setText("modal-stack-heading", ui.modalStackHeading);
-    setText("modal-privacy", ui.modalPrivacy);
+    setText("modal-copy-link", ui.copyProjectLink);
     setText("modal-prev", ui.modalPrev);
     setText("modal-next", ui.modalNext);
+
+    const topBtn = document.getElementById("back-to-top");
+    if (topBtn) {
+      topBtn.setAttribute("aria-label", ui.backToTop);
+      topBtn.setAttribute("title", ui.backToTop);
+    }
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === state.lang);
@@ -333,8 +516,7 @@
     const { profile, ui } = bundle;
     if (profile.fullName) {
       document.getElementById("nav-name").textContent = profile.displayName || profile.fullName;
-      document.getElementById("footer-copy").textContent =
-        `© ${new Date().getFullYear()} ${profile.fullName}`;
+      document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${profile.fullName}`;
     }
     if (profile.initials) document.getElementById("nav-initials").textContent = profile.initials;
     if (profile.availabilityBadge) document.getElementById("hero-availability").textContent = profile.availabilityBadge;
@@ -351,6 +533,41 @@
     const langEl = document.getElementById("hero-languages");
     if (langEl && Array.isArray(profile.languages)) {
       langEl.textContent = `🌐 ${profile.languages.map((l) => `${l.name}: ${l.level}`).join(" · ")}`;
+    }
+
+    // Tarjeta de Reclutador
+    const factsEl = document.getElementById("recruiter-facts");
+    if (factsEl && Array.isArray(ui.recruiterStats)) {
+      factsEl.innerHTML = ui.recruiterStats
+        .map((st) => `<div class="recruiter-fact"><dt>${escapeHTML(st.label)}</dt><dd>${escapeHTML(st.value)}</dd></div>`)
+        .join("");
+    }
+
+    const c = profile.contact || {};
+    const cvSubject = encodeURIComponent(
+      state.lang === "en"
+        ? "Request for Full CV — Elvis Bonilla"
+        : "Solicitud de CV Completo — Elvis Bonilla"
+    );
+    const interviewSubject = encodeURIComponent(
+      state.lang === "en"
+        ? "Interview Opportunity — Elvis Bonilla"
+        : "Propuesta de Entrevista — Elvis Bonilla"
+    );
+
+    const recLinks = document.getElementById("recruiter-links-row");
+    if (recLinks) {
+      const links = [];
+      if (c.email) {
+        links.push(`<a href="mailto:${escapeHTML(c.email)}?subject=${cvSubject}" class="btn btn-secondary btn-sm">${escapeHTML(ui.requestCvBtn)}</a>`);
+      }
+      if (c.linkedin) {
+        links.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn ↗</a>`);
+      }
+      if (c.github) {
+        links.push(`<a href="${escapeHTML(c.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub ↗</a>`);
+      }
+      recLinks.innerHTML = links.join("");
     }
 
     const kpiGrid = document.getElementById("kpi-grid");
@@ -385,11 +602,12 @@
 
     const contactActions = document.getElementById("contact-actions");
     if (contactActions && profile.contact) {
-      const c = profile.contact;
       const buttons = [];
       if (c.email) {
         buttons.push(`<button type="button" class="btn btn-contact-light" id="copy-email-btn">${escapeHTML(ui.copyEmailBtn)}</button>`);
+        buttons.push(`<a href="mailto:${escapeHTML(c.email)}?subject=${interviewSubject}" class="btn btn-contact-outline">${escapeHTML(ui.scheduleBtn)} ↗</a>`);
       }
+      buttons.push(`<button type="button" class="btn btn-contact-outline" id="contact-copy-pitch-btn">${escapeHTML(ui.recruiterCopyPitch)}</button>`);
       if (c.linkedin) {
         buttons.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">LinkedIn ↗</a>`);
       }
@@ -399,16 +617,88 @@
       contactActions.innerHTML = buttons.join("");
 
       const copyBtn = document.getElementById("copy-email-btn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(c.email).then(() => showToast(ui.toastCopied(c.email)));
-          } else {
-            showToast(ui.toastCopied(c.email));
-          }
+      if (copyBtn) copyBtn.addEventListener("click", () => copyText(c.email, ui.toastCopied(c.email)));
+
+      const pitch2 = document.getElementById("contact-copy-pitch-btn");
+      if (pitch2) {
+        pitch2.addEventListener("click", () => {
+          const url = window.location.origin + window.location.pathname;
+          copyText(`${profile.recruiterPitch || profile.heroSummary}\nPortafolio: ${url}`, ui.pitchCopied);
         });
       }
     }
+  }
+
+  function renderRoleLens(bundle) {
+    const { profile, ui } = bundle;
+    const bar = document.getElementById("role-lens-bar");
+    if (!bar) return;
+    const roles = profile.targetRoles || [];
+    if (roles.length === 0) {
+      bar.classList.add("hidden");
+      return;
+    }
+
+    const pills = [
+      `<button type="button" class="lens-pill ${!state.activeRoleLens ? "active" : ""}" data-lens="">${escapeHTML(ui.roleLensAll)}</button>`,
+      ...roles.map(
+        (r) =>
+          `<button type="button" class="lens-pill ${state.activeRoleLens === r.id ? "active" : ""}" data-lens="${escapeHTML(r.id)}" title="${escapeHTML(r.summary)}">${escapeHTML(r.label)}</button>`
+      )
+    ].join("");
+
+    const activeRole = roles.find((r) => r.id === state.activeRoleLens);
+    bar.innerHTML = `
+      <div class="lens-header">
+        <span class="lens-label">${escapeHTML(ui.roleLensTitle)}</span>
+        <div class="lens-pills">${pills}</div>
+      </div>
+      ${activeRole ? `<p class="lens-summary">${escapeHTML(activeRole.summary)}</p>` : ""}
+    `;
+
+    bar.querySelectorAll(".lens-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeRoleLens = btn.dataset.lens || null;
+        if (state.activeRoleLens) {
+          state.activeFilter = "all";
+        } else {
+          state.activeFilter = baseConfig.defaultFilter || "featured";
+        }
+        const b = getActiveBundle();
+        renderRoleLens(b);
+        renderFilters(b);
+        renderProjects(b);
+      });
+    });
+  }
+
+  function renderStatusFilters(bundle) {
+    const { ui } = bundle;
+    const grp = document.getElementById("status-filter-group");
+    if (!grp) return;
+    const opts = [
+      { key: "all", label: ui.statusFilterAll },
+      { key: "active", label: ui.statusFilterActive },
+      { key: "completed", label: ui.statusFilterCompleted }
+    ];
+    grp.innerHTML = opts
+      .map(
+        (o) =>
+          `<button type="button" class="status-btn ${state.statusFilter === o.key ? "active" : ""}" data-status-filter="${o.key}">${escapeHTML(o.label)}</button>`
+      )
+      .join("");
+    grp.querySelectorAll(".status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.statusFilter = btn.dataset.statusFilter;
+        if (state.statusFilter !== "all" && state.activeFilter === "featured") {
+          state.activeFilter = "all";
+        }
+        const b = getActiveBundle();
+        renderStatusFilters(b);
+        renderFilters(b);
+        renderProjects(b);
+      });
+    });
   }
 
   function renderFilters(bundle) {
@@ -418,12 +708,9 @@
 
     const featuredCount = projects.filter((p) => p.featured).length;
     const categoryCounts = {};
-    projects.forEach((p) => {
-      categoryCounts[p.rawCategory] = (categoryCounts[p.rawCategory] || 0) + 1;
-    });
-
     const catLabels = {};
     projects.forEach((p) => {
+      categoryCounts[p.rawCategory] = (categoryCounts[p.rawCategory] || 0) + 1;
       catLabels[p.rawCategory] = p.category;
     });
 
@@ -456,7 +743,9 @@
     container.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeFilter = btn.dataset.filter;
+        state.activeRoleLens = null;
         const b = getActiveBundle();
+        renderRoleLens(b);
         renderFilters(b);
         renderProjects(b);
       });
@@ -464,44 +753,34 @@
   }
 
   function computeFilteredProjects(bundle) {
-    const { projects } = bundle;
-    const query = state.searchQuery.trim().toLowerCase();
+    const { projects, profile } = bundle;
+    const query = state.searchQuery.trim();
+    const activeRole = state.activeRoleLens
+      ? (profile.targetRoles || []).find((r) => r.id === state.activeRoleLens)
+      : null;
 
     return projects.filter((proj) => {
-      if (!query) {
-        if (state.activeFilter === "featured" && !proj.featured) return false;
-        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.rawCategory !== state.activeFilter) {
-          return false;
-        }
-      } else {
-        const haystack = [
-          proj.title,
-          proj.context,
-          proj.period,
-          proj.highlightBadge,
-          proj.businessValue,
-          proj.category,
-          proj.shortSummary,
-          proj.challenge,
-          proj.impactMetric,
-          ...(proj.approach || []),
-          ...(proj.outcomes || []),
-          ...(proj.stack || [])
-        ]
-          .join(" ")
-          .toLowerCase();
+      if (state.statusFilter !== "all" && proj.status !== state.statusFilter) return false;
 
-        if (!haystack.includes(query)) return false;
-        if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.rawCategory !== state.activeFilter) {
-          return false;
-        }
+      const haystack = buildProjectHaystack(proj);
+
+      if (activeRole && !matchesQuery(haystack, activeRole.keywords)) return false;
+
+      if (query) {
+        if (!matchesQuery(haystack, query)) return false;
+      } else if (!activeRole) {
+        if (state.activeFilter === "featured" && !proj.featured) return false;
+      }
+
+      if (state.activeFilter !== "featured" && state.activeFilter !== "all" && proj.rawCategory !== state.activeFilter) {
+        return false;
       }
       return true;
     });
   }
 
   function renderProjects(bundle) {
-    const { projects, config, ui } = bundle;
+    const { projects, config, ui, profile } = bundle;
     const grid = document.getElementById("projects-grid");
     const emptyState = document.getElementById("projects-empty");
     const countLabel = document.getElementById("projects-count");
@@ -509,9 +788,14 @@
 
     state.filteredProjects = computeFilteredProjects(bundle);
     const list = state.filteredProjects;
+    const activeRole = state.activeRoleLens
+      ? (profile.targetRoles || []).find((r) => r.id === state.activeRoleLens)
+      : null;
 
     if (state.searchQuery.trim()) {
       countLabel.textContent = ui.countSearch(list.length, state.searchQuery.trim());
+    } else if (activeRole) {
+      countLabel.textContent = ui.countRoleLens(list.length, activeRole.label);
     } else if (state.activeFilter === "featured") {
       countLabel.textContent = ui.countFeatured(list.length, projects.length);
     } else if (state.activeFilter === "all") {
@@ -538,6 +822,7 @@
         const statusText = (config.statusLabels && config.statusLabels[statusKey]) || statusKey;
         const statusClass = statusKey === "active" ? "badge-status-active" : "badge-status-completed";
         const highlightText = proj.highlightBadge || config.defaultHighlightBadge;
+        const hasDiagram = Boolean(ARCHITECTURE_DIAGRAMS[proj.id]);
 
         return `
           <article class="project-card" data-project-index="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(proj.title)}">
@@ -549,6 +834,7 @@
                 ${proj.period ? `<span class="badge badge-period">${escapeHTML(proj.period)}</span>` : ""}
                 <span class="badge badge-category">${escapeHTML(proj.category)}</span>
                 ${proj.impactMetric ? `<span class="badge badge-metric">${escapeHTML(proj.impactMetric)}</span>` : ""}
+                ${hasDiagram ? `<span class="badge badge-diagram">${state.lang === "en" ? "Diagram" : "Diagrama"}</span>` : ""}
               </div>
 
               <h3 class="project-title">${escapeHTML(proj.title)}</h3>
@@ -620,6 +906,7 @@
     document.getElementById("modal-challenge").textContent = proj.challenge;
     document.getElementById("modal-approach").innerHTML = (proj.approach || []).map((s) => `<li>${escapeHTML(s)}</li>`).join("");
     document.getElementById("modal-outcomes").innerHTML = (proj.outcomes || []).map((o) => `<li>${escapeHTML(o)}</li>`).join("");
+
     const diagBlock = document.getElementById("modal-diagram-block");
     const diagContainer = document.getElementById("modal-diagram");
     if (diagBlock && diagContainer) {
@@ -632,6 +919,7 @@
         diagBlock.classList.add("hidden");
       }
     }
+
     document.getElementById("modal-stack").innerHTML = (proj.stack || []).map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("");
 
     document.getElementById("modal-prev").disabled = index === 0;
@@ -645,12 +933,16 @@
     let idx = state.filteredProjects.findIndex((p) => p.id === projectId);
     if (idx === -1) {
       state.activeFilter = "all";
+      state.activeRoleLens = null;
+      state.statusFilter = "all";
       state.searchQuery = "";
       const searchInput = document.getElementById("project-search");
       if (searchInput) searchInput.value = "";
       const clearBtn = document.getElementById("clear-search");
       if (clearBtn) clearBtn.classList.add("hidden");
       const b = getActiveBundle();
+      renderRoleLens(b);
+      renderStatusFilters(b);
       renderFilters(b);
       renderProjects(b);
       idx = state.filteredProjects.findIndex((p) => p.id === projectId);
@@ -675,6 +967,13 @@
     });
     document.getElementById("modal-next").addEventListener("click", () => {
       if (state.currentModalIndex < state.filteredProjects.length - 1) openModal(state.currentModalIndex + 1);
+    });
+    document.getElementById("modal-copy-link").addEventListener("click", () => {
+      const proj = state.filteredProjects[state.currentModalIndex];
+      if (!proj) return;
+      const url = `${window.location.origin}${window.location.pathname}#proyecto=${encodeURIComponent(proj.id)}`;
+      const bundle = getActiveBundle();
+      copyText(url, bundle.ui.linkCopied);
     });
     document.addEventListener("keydown", (e) => {
       if (modal.classList.contains("hidden")) return;
@@ -819,32 +1118,31 @@
     }
   }
 
-  function mapSkillSearchTerm(item) {
-    const low = String(item || "").toLowerCase();
-    if (low.includes("poly studio")) return "Poly Studio";
-    if (low.includes("asistido por ia") || low.includes("ai-assisted")) return state.lang === "en" ? "Automation" : "Automatización";
-    if (low.includes("tdr") || low.includes("rfp")) return state.lang === "en" ? "RFP" : "TDR";
-    if (low.includes("aws")) return "AWS";
-    if (low.includes("itil")) return "ITIL";
-    if (low.includes("html5")) return "HTML5";
-    if (low.includes("postgresql")) return "PostgreSQL";
-    if (low.includes("power platform")) return "Power Apps";
-    return item.split("(")[0].split("/")[0].trim();
-  }
-
   function renderSkills(bundle) {
-    const { skills } = bundle;
+    const { skills, projects, ui } = bundle;
     const container = document.getElementById("skills-grid");
     if (!container) return;
+
+    const haystacks = projects.map((p) => buildProjectHaystack(p));
 
     container.innerHTML = skills
       .map((group) => {
         const pills = (group.items || [])
           .map((item) => {
-            const searchTerm = mapSkillSearchTerm(item);
+            const action = resolveSkillAction(item);
+            if (action.type === "credential") {
+              return `
+                <button type="button" class="skill-pill skill-pill-cred" data-cred-target="${escapeHTML(action.target)}" title="${escapeHTML(item)}">
+                  <span>${escapeHTML(item)}</span>
+                  <span class="skill-pill-badge">🏅</span>
+                </button>
+              `;
+            }
+            const count = haystacks.filter((h) => matchesQuery(h, action.query)).length;
             return `
-              <button type="button" class="skill-pill" data-skill-search="${escapeHTML(searchTerm)}" title="${escapeHTML(item)}">
-                ${escapeHTML(item)}
+              <button type="button" class="skill-pill" data-skill-query="${escapeHTML(action.query)}" title="${escapeHTML(item)}">
+                <span>${escapeHTML(item)}</span>
+                <span class="skill-pill-count">${count}</span>
               </button>
             `;
           })
@@ -862,18 +1160,38 @@
       })
       .join("");
 
-    container.querySelectorAll(".skill-pill").forEach((pill) => {
+    container.querySelectorAll(".skill-pill[data-skill-query]").forEach((pill) => {
       pill.addEventListener("click", () => {
-        const term = pill.dataset.skillSearch;
+        const query = pill.dataset.skillQuery;
         const searchInput = document.getElementById("project-search");
         state.activeFilter = "all";
-        state.searchQuery = term;
-        searchInput.value = term;
+        state.activeRoleLens = null;
+        state.statusFilter = "all";
+        state.searchQuery = query;
+        searchInput.value = query.includes("|") ? query.split("|")[0] : query;
         document.getElementById("clear-search").classList.remove("hidden");
         const b = getActiveBundle();
+        renderRoleLens(b);
+        renderStatusFilters(b);
         renderFilters(b);
         renderProjects(b);
         document.getElementById("proyectos").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    container.querySelectorAll(".skill-pill[data-cred-target]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const targetId = pill.dataset.credTarget;
+        const targetEl = document.getElementById(targetId) || document.getElementById("formacion");
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetEl.querySelectorAll(".credential-card").forEach((c) => {
+            c.classList.remove("is-highlighted");
+            void c.offsetWidth;
+            c.classList.add("is-highlighted");
+          });
+        }
+        showToast(ui.credentialJumpToast);
       });
     });
   }
@@ -882,12 +1200,25 @@
     const bundle = getActiveBundle();
     applyStaticUI(bundle);
     renderProfile(bundle);
+    renderRoleLens(bundle);
+    renderStatusFilters(bundle);
     renderFilters(bundle);
     renderProjects(bundle);
     renderMilestones(bundle);
     renderExperience(bundle);
     renderCredentials(bundle);
     renderSkills(bundle);
+  }
+
+  function setupRecruiterActions() {
+    const pitchBtn = document.getElementById("copy-pitch-btn");
+    if (pitchBtn) {
+      pitchBtn.addEventListener("click", () => {
+        const bundle = getActiveBundle();
+        const url = window.location.origin + window.location.pathname;
+        copyText(`${bundle.profile.recruiterPitch || bundle.profile.heroSummary}\nPortafolio: ${url}`, bundle.ui.pitchCopied);
+      });
+    }
   }
 
   function setupLanguageSwitch() {
@@ -924,9 +1255,13 @@
       resetBtn.addEventListener("click", () => {
         state.searchQuery = "";
         state.activeFilter = baseConfig.defaultFilter || "featured";
+        state.activeRoleLens = null;
+        state.statusFilter = "all";
         searchInput.value = "";
         clearBtn.classList.add("hidden");
         const b = getActiveBundle();
+        renderRoleLens(b);
+        renderStatusFilters(b);
         renderFilters(b);
         renderProjects(b);
       });
@@ -948,6 +1283,8 @@
   function setupNavigation() {
     const menuBtn = document.getElementById("mobile-menu-btn");
     const navLinks = document.getElementById("nav-links");
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTop = document.getElementById("back-to-top");
 
     menuBtn.addEventListener("click", () => {
       const open = navLinks.classList.toggle("is-open");
@@ -961,17 +1298,30 @@
       });
     });
 
+    if (backToTop) {
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+
     const sections = document.querySelectorAll("main section[id]");
     const links = document.querySelectorAll(".nav-link");
 
     window.addEventListener(
       "scroll",
       () => {
+        const y = window.scrollY;
         let current = "";
         sections.forEach((sec) => {
-          if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute("id");
+          if (y >= sec.offsetTop - 120) current = sec.getAttribute("id");
         });
         links.forEach((lnk) => lnk.classList.toggle("active", lnk.getAttribute("href") === `#${current}`));
+
+        if (progressBar) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100))}%`;
+        }
+        if (backToTop) {
+          backToTop.classList.toggle("hidden", y < 480);
+        }
       },
       { passive: true }
     );
@@ -1009,6 +1359,15 @@
     window.addEventListener("hashchange", () => setTimeout(revealVisible, 60));
   }
 
+  function handleDeepLink() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#proyecto=([^&]+)/);
+    if (match && match[1]) {
+      const id = decodeURIComponent(match[1]);
+      setTimeout(() => openModalById(id), 120);
+    }
+  }
+
   function applySectionVisibility() {
     const secMap = {
       kpis: "kpi-grid",
@@ -1041,10 +1400,12 @@
     applySectionVisibility();
     setupTheme();
     renderAll();
+    setupRecruiterActions();
     setupLanguageSwitch();
     setupSearch();
     setupModalEvents();
     setupNavigation();
     setupRevealAnimations();
+    handleDeepLink();
   });
 })();

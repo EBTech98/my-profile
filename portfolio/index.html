@@ -6,10 +6,12 @@
   <title>Elvis Bonilla | Portafolio TIC, Ciberseguridad &amp; Automatización</title>
   <meta
     name="description"
-    content="Portafolio profesional de Elvis Alexander Bonilla Cadena: Ingeniero en Telecomunicaciones, Maestrando en Seguridad Informática, Administrador de Infraestructura TI y Automatización (ITIL v4)."
+    content="Portafolio profesional de Elvis Alexander Bonilla Cadena: Ingeniero en Telecomunicaciones, Maestrante en Seguridad Informática, Administrador de Infraestructura TI y Automatización (ITIL v4)."
   />
+  <link rel="icon" type="image/jpeg" href="./assets/avatar.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ebtech98.github.io/my-profile/" />
+  <meta property="og:image" content="https://ebtech98.github.io/my-profile/assets/avatar.jpg" />
   <meta property="og:title" content="Elvis Bonilla | Infraestructura TI, Ciberseguridad &amp; Automatización (ITIL v4)" />
   <meta
     property="og:description"
@@ -27,11 +29,16 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Barra de Navegación Fija -->
   <header class="navbar" id="navbar">
     <div class="container navbar-inner">
       <a href="#inicio" class="brand" aria-label="Inicio">
-        <span class="brand-badge" id="nav-initials">EB</span>
+        <span class="brand-avatar-wrap">
+          <img src="./assets/avatar.jpg" alt="Elvis Bonilla" class="brand-avatar" id="nav-avatar" onerror="this.style.display='none';document.getElementById('nav-initials').style.display='grid';" />
+          <span class="brand-badge brand-badge-fallback" id="nav-initials">EB</span>
+        </span>
         <span class="brand-text">
           <strong id="nav-name">Elvis Bonilla</strong>
           <small id="nav-subtitle">Telecom · Ciberseguridad · ITIL v4</small>
@@ -84,40 +91,63 @@
     <section class="hero" id="inicio">
       <div class="hero-bg-grid" aria-hidden="true"></div>
       <div class="container hero-container">
-        <div class="hero-content reveal">
-          <div class="availability-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hero-availability"></span>
+        <div class="hero-layout reveal">
+          <div class="hero-content">
+            <div class="availability-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="hero-availability"></span>
+            </div>
+
+            <p class="hero-role" id="hero-role"></p>
+            <h1 class="hero-title" id="hero-headline"></h1>
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="role-tags" id="hero-role-tags" aria-label="Perfiles y roles profesionales"></div>
+
+            <div class="hero-actions">
+              <a href="#proyectos" class="btn btn-primary" id="hero-btn-projects">
+                Explorar Top 5 Proyectos
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#hitos" class="btn btn-secondary" id="hero-btn-milestones">
+                Ver Línea de Hitos
+              </a>
+              <a href="#experiencia" class="btn btn-ghost" id="hero-btn-exp">
+                Ver Experiencia
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span class="meta-item" id="hero-location"></span>
+              <span class="meta-divider">•</span>
+              <span class="meta-item" id="hero-languages"></span>
+              <span class="meta-divider">•</span>
+              <span class="meta-item privacy-note" id="hero-privacy-note">
+                ITIL v4 · Ingeniería · Sistemas en Producción
+              </span>
+            </div>
           </div>
 
-          <p class="hero-role" id="hero-role"></p>
-          <h1 class="hero-title" id="hero-headline"></h1>
-          <p class="hero-summary" id="hero-summary"></p>
+          <!-- Tarjeta de Resumen Rápido para RR.HH. / Hiring Managers -->
+          <aside class="recruiter-card" id="recruiter-card" aria-label="Resumen rápido para reclutadores">
+            <div class="recruiter-card-head">
+              <img src="./assets/avatar.jpg" alt="Fotografía profesional de Elvis Alexander Bonilla Cadena" class="recruiter-photo" />
+              <div class="recruiter-id">
+                <span class="recruiter-eyebrow" id="recruiter-card-title">Resumen Rápido RR.HH.</span>
+                <strong id="recruiter-name">Elvis Bonilla</strong>
+                <small id="recruiter-role-short">Infraestructura TI · Ciberseguridad · ITIL v4</small>
+              </div>
+            </div>
 
-          <div class="role-tags" id="hero-role-tags" aria-label="Perfiles y roles profesionales"></div>
+            <dl class="recruiter-facts" id="recruiter-facts"></dl>
 
-          <div class="hero-actions">
-            <a href="#proyectos" class="btn btn-primary" id="hero-btn-projects">
-              Explorar Proyectos Destacados
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#hitos" class="btn btn-secondary" id="hero-btn-milestones">
-              Ver Línea de Hitos
-            </a>
-            <a href="#experiencia" class="btn btn-ghost" id="hero-btn-exp">
-              Ver Experiencia
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <span class="meta-item" id="hero-location"></span>
-            <span class="meta-divider">•</span>
-            <span class="meta-item" id="hero-languages"></span>
-            <span class="meta-divider">•</span>
-            <span class="meta-item privacy-note" id="hero-privacy-note">
-              ITIL v4 · Ingeniería · Sistemas en Producción
-            </span>
-          </div>
+            <div class="recruiter-actions">
+              <button type="button" class="btn btn-primary btn-sm recruiter-btn-full" id="copy-pitch-btn">
+                📋 Copiar Resumen RR.HH.
+              </button>
+              <div class="recruiter-links-row" id="recruiter-links-row"></div>
+            </div>
+          </aside>
         </div>
 
         <!-- KPIs Cuantificables y Verificables -->
@@ -147,27 +177,39 @@
           <span class="section-eyebrow" id="sec-proj-eyebrow">Casos de Éxito Verificables</span>
           <h2 class="section-title" id="sec-proj-title">Proyectos e Implementaciones Realizadas</h2>
           <p class="section-subtitle" id="sec-proj-sub">
-            Selecciona una categoría o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
+            Selecciona una categoría, perfil de vacante o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
           </p>
         </div>
+
+        <!-- Nota de Confidencialidad y Verificabilidad (OpSec / NDA) -->
+        <div class="nda-banner reveal" id="nda-banner">
+          <span class="nda-icon" aria-hidden="true">🔒</span>
+          <p><strong id="nda-badge-title">Privacidad y Verificabilidad (OpSec / NDA):</strong> <span id="nda-badge-text">Todos los casos presentan arquitectura, metodología y resultados medibles con diagramas sanitizados. No se exponen IPs, credenciales, código fuente ni datos confidenciales de Banco Pichincha ni de entidades públicas.</span></p>
+        </div>
+
+        <!-- Selector por Perfil de Vacante (Role Fit Lens) -->
+        <div class="role-lens-bar reveal" id="role-lens-bar" aria-label="Filtrar proyectos según perfil buscado"></div>
 
         <div class="projects-toolbar reveal">
           <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
 
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="search"
-              id="project-search"
-              placeholder="Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)..."
-              aria-label="Buscar proyectos por tecnología o palabra clave"
-            />
-            <button type="button" id="clear-search" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
-              ✕
-            </button>
+          <div class="toolbar-right-group">
+            <div class="status-filter-group" id="status-filter-group" role="group" aria-label="Filtrar por estado"></div>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)..."
+                aria-label="Buscar proyectos por tecnología o palabra clave"
+              />
+              <button type="button" id="clear-search" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
+                ✕
+              </button>
+            </div>
           </div>
         </div>
 
@@ -253,7 +295,7 @@
           <span class="section-eyebrow" id="sec-skills-eyebrow">Capacidades Técnicas</span>
           <h2 class="section-title" id="sec-skills-title">Ecosistema Tecnológico y Competencias</h2>
           <p class="section-subtitle" id="sec-skills-sub">
-            Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada.
+            Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada o consultar su respaldo académico.
           </p>
         </div>
 
@@ -283,10 +325,15 @@
     <div class="container footer-inner">
       <p id="footer-copy"></p>
       <p class="footer-note" id="footer-note">
-        Portafolio modular GitHub Pages · Editable desde portfolio/data/*.js.
+        Portafolio Ejecutivo · Sistemas verificables en producción con resguardo estricto de datos.
       </p>
     </div>
   </footer>
+
+  <!-- Botón Volver Arriba -->
+  <button type="button" class="back-to-top hidden" id="back-to-top" aria-label="Volver arriba" title="Volver arriba">
+    ↑
+  </button>
 
   <!-- MODAL DE CASO DE ESTUDIO -->
   <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -340,7 +387,7 @@
       </div>
 
       <div class="modal-footer">
-        <span class="modal-privacy" id="modal-privacy">Caso de Estudio · Arquitectura y Resultados</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-copy-link">🔗 Copiar enlace</button>
         <div class="modal-nav-btns">
           <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">← Anterior</button>
           <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Siguiente →</button>
@@ -351,7 +398,7 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- MÓDULOS DE DATOS (Edita config.js, data/*.js y i18n_en.js para personalizar ambos idiomas) -->
+  <!-- MÓDULOS DE DATOS -->
   <script src="./data/config.js"></script>
   <script src="./data/profile.js"></script>
   <script src="./data/experience.js"></script>
