@@ -75,6 +75,7 @@
     modalStep1: "El Desafío (Cómo se abordó)",
     modalStep2: "Arquitectura e Implementación (Cómo se realizó)",
     modalStep3: "Pros y Resultados Obtenidos",
+    modalDiagramHeading: "Arquitectura de Referencia (Sin datos sensibles)",
     modalStackHeading: "Tecnologías y Estándares Aplicados",
     modalPrivacy: "Caso de Estudio · Arquitectura y Resultados",
     modalPrev: "← Anterior",
@@ -110,6 +111,81 @@
     code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
     briefcase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
     network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-4h14v4"/><path d="M12 8v4"/></svg>`
+  };
+
+  function buildDiagramSvg(nodes, flowLabel) {
+    const stepW = 148;
+    const gap = 36;
+    const totalW = nodes.length * stepW + (nodes.length - 1) * gap + 24;
+    const boxes = nodes
+      .map((n, i) => {
+        const x = 12 + i * (stepW + gap);
+        const arrow =
+          i < nodes.length - 1
+            ? `<line x1="${x + stepW}" y1="49" x2="${x + stepW + gap - 6}" y2="49" stroke="var(--brand-primary)" stroke-width="2"/>
+               <polygon points="${x + stepW + gap - 6},44 ${x + stepW + gap},49 ${x + stepW + gap - 6},54" fill="var(--brand-primary)"/>`
+            : "";
+        return `
+          <rect x="${x}" y="16" width="${stepW}" height="66" rx="10" fill="var(--bg-surface)" stroke="${n.accent ? "var(--accent-teal)" : "var(--brand-border)"}" stroke-width="1.6"/>
+          <text x="${x + stepW / 2}" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-primary)">${escapeHTML(n.title)}</text>
+          <text x="${x + stepW / 2}" y="61" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${escapeHTML(n.sub)}</text>
+          ${arrow}`;
+      })
+      .join("");
+    return `<svg viewBox="0 0 ${totalW} 102" class="arch-svg" role="img" aria-label="${escapeHTML(flowLabel)}">${boxes}<text x="${totalW / 2}" y="96" text-anchor="middle" font-size="9" fill="var(--text-muted)">${escapeHTML(flowLabel)}</text></svg>`;
+  }
+
+  const ARCHITECTURE_DIAGRAMS = {
+    "telemetry-impresion-snmp-linux": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "MFP Printers" : "Impresoras MFP", sub: "SNMP UDP/161" },
+          { title: "Rocky Linux", sub: en ? "SNMP + API Collector" : "Colector SNMP + API", accent: true },
+          { title: "PaperCut MF", sub: en ? "Find-Me / IPP" : "Find-Me / IPP" },
+          { title: en ? "Audit Portal" : "Portal Auditoría", sub: en ? "Monthly 1:1 Lock" : "Cierre Mensual 1:1", accent: true }
+        ],
+        en ? "Autonomous read-only telemetry without vendor dependency" : "Telemetría autónoma de solo lectura sin dependencia de terceros"
+      ),
+    "ecosistema-rmm-edid-remediacion": (en) =>
+      buildDiagramSvg(
+        [
+          { title: "Active Directory", sub: en ? "GPO Rollout" : "Despliegue GPO" },
+          { title: "Tactical RMM", sub: "2FA/TOTP + RBAC", accent: true },
+          { title: "PowerShell", sub: "WMI/CIM + EDID" },
+          { title: en ? "CSV Reports" : "Reportes CSV", sub: en ? "RAM & Asset Audit" : "Auditoría RAM/Activos", accent: true }
+        ],
+        en ? "Centralized endpoint observability and binary EDID parsing" : "Observabilidad centralizada de flota y lectura binaria EDID"
+      ),
+    "suite-colaborativa-onpremise": (en) =>
+      buildDiagramSvg(
+        [
+          { title: "Nginx Proxy", sub: "HTTPS / TLS", accent: true },
+          { title: "Nextcloud Hub", sub: "Docker Compose" },
+          { title: "PostgreSQL + Redis", sub: en ? "Data & Cache" : "Datos y Caché" },
+          { title: "AD / LDAPS", sub: en ? "Port 636 Auth" : "Autenticación 636", accent: true }
+        ],
+        en ? "Proxmox VE segmented stack with 100% on-premise data sovereignty" : "Stack segmentado en Proxmox VE con 100% soberanía de datos"
+      ),
+    "banco-hardening-staging-vbscript": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "Fresh Endpoint" : "Equipo Nuevo", sub: en ? "Restricted GPO" : "GPO Restrictiva" },
+          { title: "VBScript / Batch", sub: en ? "Native WSH" : "Nativo WSH", accent: true },
+          { title: "certutil", sub: "SHA-256 Check" },
+          { title: en ? "HTML Report" : "Reporte HTML", sub: "CUMPLE / FAIL", accent: true }
+        ],
+        en ? "Zero-dependency hardening reducing staging from 4.5h to 1h 50m" : "Hardening sin dependencias: de 4.5 h a 1 h 50 m por equipo"
+      ),
+    "optimizacion-qos-forense-firewall": (en) =>
+      buildDiagramSvg(
+        [
+          { title: en ? "LAN / VLANs" : "LAN / VLANs", sub: en ? "Endpoints & VoIP" : "Equipos y Voz" },
+          { title: "NGFW FortiGate", sub: "IPS + App Control", accent: true },
+          { title: "Traffic Shaping", sub: en ? "Per-IP / Session QoS" : "QoS por IP/Sesión" },
+          { title: en ? "WAN Links" : "Enlaces WAN", sub: en ? "VIPs Hardened" : "VIPs Depuradas", accent: true }
+        ],
+        en ? "CLI packet sniffing, VIP hardening and balanced WAN throughput" : "Análisis CLI, depuración de VIPs y balance de ancho de banda WAN"
+      )
   };
 
   function escapeHTML(str) {
@@ -242,6 +318,7 @@
     setText("modal-step1", ui.modalStep1);
     setText("modal-step2", ui.modalStep2);
     setText("modal-step3", ui.modalStep3);
+    setText("modal-diagram-heading", ui.modalDiagramHeading);
     setText("modal-stack-heading", ui.modalStackHeading);
     setText("modal-privacy", ui.modalPrivacy);
     setText("modal-prev", ui.modalPrev);
@@ -543,6 +620,18 @@
     document.getElementById("modal-challenge").textContent = proj.challenge;
     document.getElementById("modal-approach").innerHTML = (proj.approach || []).map((s) => `<li>${escapeHTML(s)}</li>`).join("");
     document.getElementById("modal-outcomes").innerHTML = (proj.outcomes || []).map((o) => `<li>${escapeHTML(o)}</li>`).join("");
+    const diagBlock = document.getElementById("modal-diagram-block");
+    const diagContainer = document.getElementById("modal-diagram");
+    if (diagBlock && diagContainer) {
+      const builder = ARCHITECTURE_DIAGRAMS[proj.id];
+      if (builder) {
+        diagContainer.innerHTML = builder(state.lang === "en");
+        diagBlock.classList.remove("hidden");
+      } else {
+        diagContainer.innerHTML = "";
+        diagBlock.classList.add("hidden");
+      }
+    }
     document.getElementById("modal-stack").innerHTML = (proj.stack || []).map((t) => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("");
 
     document.getElementById("modal-prev").disabled = index === 0;
@@ -718,12 +807,29 @@
             <h4>${escapeHTML(v.role)}</h4>
             <div class="credential-org">${escapeHTML(v.organization)}</div>
             <div class="credential-meta">${escapeHTML(v.period)}</div>
-            <p class="credential-desc">${escapeHTML(v.description)}</p>
+            ${
+              Array.isArray(v.bullets) && v.bullets.length > 0
+                ? `<ul class="credential-bullets">${v.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul>`
+                : `<p class="credential-desc">${escapeHTML(v.description)}</p>`
+            }
           </article>
         `
         )
         .join("");
     }
+  }
+
+  function mapSkillSearchTerm(item) {
+    const low = String(item || "").toLowerCase();
+    if (low.includes("poly studio")) return "Poly Studio";
+    if (low.includes("asistido por ia") || low.includes("ai-assisted")) return state.lang === "en" ? "Automation" : "Automatización";
+    if (low.includes("tdr") || low.includes("rfp")) return state.lang === "en" ? "RFP" : "TDR";
+    if (low.includes("aws")) return "AWS";
+    if (low.includes("itil")) return "ITIL";
+    if (low.includes("html5")) return "HTML5";
+    if (low.includes("postgresql")) return "PostgreSQL";
+    if (low.includes("power platform")) return "Power Apps";
+    return item.split("(")[0].split("/")[0].trim();
   }
 
   function renderSkills(bundle) {
@@ -735,7 +841,7 @@
       .map((group) => {
         const pills = (group.items || [])
           .map((item) => {
-            const searchTerm = item.split("(")[0].split("/")[0].trim();
+            const searchTerm = mapSkillSearchTerm(item);
             return `
               <button type="button" class="skill-pill" data-skill-search="${escapeHTML(searchTerm)}" title="${escapeHTML(item)}">
                 ${escapeHTML(item)}

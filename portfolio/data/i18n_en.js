@@ -69,6 +69,7 @@ window.PORTFOLIO_DATA_EN = {
     modalStep1: "The Challenge (How It Was Approached)",
     modalStep2: "Architecture & Implementation (How It Was Built)",
     modalStep3: "Benefits & Proven Outcomes",
+    modalDiagramHeading: "Reference Architecture (Sanitized)",
     modalStackHeading: "Technologies & Standards Applied",
     modalPrivacy: "Case Study · Architecture & Measurable Outcomes",
     modalPrev: "← Previous",
@@ -107,19 +108,19 @@ window.PORTFOLIO_DATA_EN = {
 
   profile: {
     roleTitle:
-      "Telecommunications Engineering · Master's in Computing, Major in Information Security · IT Analyst, SysAdmin & Builder / Vibe-Coder (ITIL v4)",
+      "Telecommunications Engineer | M.Sc. Candidate in Information Security | IT Infrastructure & Automation Administrator (ITIL v4)",
     availabilityBadge:
-      "ITIL v4 Certified · Master's in Computing, Major in Information Security · Infrastructure, Security & Automation",
-    location: "Quito / Ibarra, Ecuador · On-Site, Hybrid & Remote",
+      "ITIL v4 Certified | M.Sc. Candidate in Information Security | IT Infrastructure, Cybersecurity & Automation",
+    location: "Quito, Ecuador · On-Site, Hybrid & Remote",
     heroHeadline:
       "I analyze complex problems, administer critical infrastructure, and build production systems.",
     heroSummary:
-      "Telecommunications Engineering graduate (EPN) and Master's candidate in Computing, Major in Information Security (UTN), holding ITIL v4 certification and +80 hours of AWS/Azure training. Currently managing critical IT infrastructure, network security, RMM observability, and internal software systems in the public sector; previously led VIP banking support (SLA < 1h) and process automation. I pair engineering rigor with AI-assisted development (Vibe-Coding) to deliver auditable, secure, cost-effective solutions.",
+      "Telecommunications Engineer (EPN) and Master's candidate in Computing, Major in Information Security (UTN), ITIL v4 certified with +80 hours of AWS and Azure corporate training on Skillsoft Percipio. I currently administer critical IT infrastructure, network security, RMM observability, and internal production systems in the public sector; previously I led VIP banking support (SLA < 1h) and process automation. I pair engineering rigor with AI-assisted development to deliver auditable, secure, sustainable solutions.",
     roleTags: [
       "ICT & Process Analyst",
       "Infrastructure & Network Admin",
       "Cybersecurity & Hardening Executor",
-      "Programmer & Vibe-Coder (AI-Assisted Dev)",
+      "Automation & AI-Assisted Development",
       "Technical Lead & ITSM (ITIL v4)"
     ],
     languages: [
@@ -169,9 +170,9 @@ window.PORTFOLIO_DATA_EN = {
       },
       {
         icon: "code",
-        title: "Developer & Vibe-Coder (AI Agility)",
+        title: "Automation & IT Solutions Development",
         description:
-          "Rapid, architecture-sound AI-assisted delivery: Python, C#/.NET, PowerShell, JavaScript (Vue.js, PDF.js/pdf-lib), LDAPS portals, and Microsoft 365 solutions."
+          "Rapid, architecture-sound AI-assisted delivery with engineering rigor: Python, C#/.NET, PowerShell, JavaScript (Vue.js, PDF.js/pdf-lib), LDAPS portals, and Microsoft 365 automation."
       }
     ]
   },
@@ -731,13 +732,13 @@ window.PORTFOLIO_DATA_EN = {
       organization: "Vice Presidency of the Republic of Ecuador",
       location: "Quito, Ecuador · On-Site",
       summary:
-        "End-to-end responsibility for critical IT infrastructure operations, network security, virtualization, endpoint observability, internal production systems, and ICT contract administration.",
+        "I manage end-to-end operations, modernization, and security for critical IT infrastructure, corporate networks, virtualization, endpoint observability, internal production systems, and ICT contracts.",
       highlights: [
-        "Built an autonomous Print Auditing System in production on Rocky Linux, combining PaperCut MF APIs with direct physical odometer polling via SNMP (UDP/161) and locked monthly billing snapshots.",
-        "Deployed enterprise Tactical RMM via GPO alongside automated binary EDID hardware/monitor inventory in PowerShell and remote forensic memory/pagefile remediation.",
-        "Implemented an on-premise private collaboration suite (Nextcloud Hub, PostgreSQL 16, Redis, Nginx on Docker) integrated via LDAPS, plus an internal Active Directory self-service portal.",
-        "Developed a zero-dependency portable C#/.NET network tracer connected to Netdisco (switch port & active user lookup) and tuned NGFW Traffic Shaping/QoS policies.",
-        "Managed technical procurement (RFPs, market research, FOSS feasibility) and contract administration for Internet connectivity, Endpoint Security, Power BI, and Google Workspace."
+        "Implemented and administer an Autonomous Print Auditing System in production on Rocky Linux, integrating PaperCut MF APIs with direct physical odometer polling via SNMP (UDP/161) and locked monthly billing snapshots.",
+        "Deployed enterprise Tactical RMM via GPO, automated binary EDID hardware/monitor inventory in PowerShell, and execute remote forensic memory and performance remediation.",
+        "Implemented an on-premise private collaboration suite (Nextcloud Hub, PostgreSQL 16, Redis, Nginx on Docker) integrated via LDAPS, and built an internal Active Directory self-service portal.",
+        "Developed a zero-dependency portable C#/.NET network tracer connected to Netdisco (switch port & active user lookup), and tuned NGFW Traffic Shaping/QoS policies with forensic traffic analysis.",
+        "Administer critical ICT contracts (Internet connectivity, Endpoint Security/Antivirus, Power BI, and Google Workspace), author technical RFPs, market studies, and open-source (FOSS) feasibility analyses."
       ]
     },
     "exp-softwareone": {
@@ -794,14 +795,14 @@ window.PORTFOLIO_DATA_EN = {
 
   milestones: [
     {
-      year: "Jun 2026 — Now",
+      year: "Jun 2026 — Present",
       period: "Current",
       type: "Current Role · Production",
       title: "ICT Analyst — Infrastructure, Cybersecurity & Custom Production Systems",
       subtitle: "Vice Presidency of the Republic of Ecuador",
       impact: "Technical autonomy: SNMP auditing, RMM/EDID, Docker+LDAPS cloud, C#/.NET & QoS",
       description:
-        "Leading production infrastructure and internal tooling: Rocky Linux SNMP/API print auditing, GPO RMM with binary EDID inventory, forensic endpoint remediation, Docker+LDAPS private cloud, AD self-service portal, C#/.NET tracer, and ICT contract governance.",
+        "I lead production infrastructure and internal tooling: Rocky Linux SNMP/API print auditing, GPO RMM with binary EDID inventory, forensic endpoint remediation, Docker+LDAPS private cloud, AD self-service portal, C#/.NET tracer, and ICT contract governance.",
       linkedProjectLabels: {
         "telemetry-impresion-snmp-linux": "SNMP Auditing + Linux",
         "ecosistema-rmm-edid-remediacion": "RMM + EDID + Forensics",
@@ -821,19 +822,19 @@ window.PORTFOLIO_DATA_EN = {
         "Graduate specialization in risk evaluation & management, network security, and IT legislation. Currently finalizing the applied cybersecurity thesis project under editorial embargo prior to publication."
     },
     {
-      year: "2023 — May 2026",
+      year: "Nov 2023 — May 2026",
       period: "Completed Stage",
       type: "Past Experience · Banking",
       title: "VIP Critical Support (C-Level) & Banking Automation",
       subtitle: "SoftwareOne — Banco Pichincha Account · ITIL v4 Certified (Dec 2023)",
       impact: "SLA < 1h · Hardening 4.5h → 1h50m (SHA-256) · Client-Side Edge Extension",
       description:
-        "Delivered C-level VIP support (Mar 2025 – May 2026). Automated banking staging/hardening under restrictive GPOs, built a local Edge extension for PDF signature mapping (PDF.js/pdf-lib), and deployed Power Platform + BI solutions at zero extra cost.",
+        "I delivered C-level VIP support (Mar 2025 – May 2026). I automated banking staging/hardening under restrictive GPOs, built a local Edge extension for PDF signature mapping (PDF.js/pdf-lib), and deployed Power Platform + BI solutions at zero extra cost.",
       linkedProjectLabels: {
         "banco-hardening-staging-vbscript": "SHA-256 Hardening",
         "banco-mapeador-firmas-edge": "Edge PDF Extension",
         "banco-cero-papel-bi": "Paperless & Power BI",
-        "banco-diagnostico-salas-vip-poly": "Poly VIP Rooms"
+        "banco-diagnostico-salas-vip-poly": "Poly Executive Rooms"
       }
     },
     {
@@ -880,7 +881,7 @@ window.PORTFOLIO_DATA_EN = {
       details:
         "Core areas: Network Security, Risk Management & Assessment, IT Legislation, and Information Assurance.",
       thesisNotice:
-        "Master's Thesis: Applied cybersecurity research project currently in finalization and publication review (technical details under editorial embargo until official publication)."
+        "Applied cybersecurity graduate thesis in finalization and publication review (under editorial embargo)."
     },
     {
       degree: "Telecommunications Engineering",
@@ -900,86 +901,56 @@ window.PORTFOLIO_DATA_EN = {
     {
       name: "ITIL 4 Foundation Certificate in IT Service Management",
       issuer: "PeopleCert",
-      period: "Dec 2023 — Dec 2026 (Active)",
-      credentialId: "Credential ID: GR671598369EB"
+      period: "Earned Dec 2023",
+      credentialId: "ID: GR671598369EB",
+      cvInline: "ITIL 4 Foundation Certificate in IT Service Management — PeopleCert (Earned Dec 2023 | ID: GR671598369EB)"
     },
     {
-      name: "AWS & Azure Training (Corporate Courses)",
-      issuer: "Corporate Cloud Training",
-      period: "Completed · +80 combined hours",
-      credentialId: "Cloud Architecture & Infrastructure (Intermediate)"
+      name: "Cloud Training in AWS & Microsoft Azure (+80 combined hours)",
+      issuer: "Skillsoft Percipio — SoftwareOne Corporate Platform",
+      period: "Completed",
+      credentialId: "Completed learning paths in Cloud architecture, administration, and infrastructure (Intermediate Level)."
     },
     {
-      name: "Governance, Risk & Compliance Frameworks",
-      issuer: "Academic & Applied Practice",
-      period: "Applied in operations",
-      credentialId: "ISO 27005 · NIST · COBIT · IT Risk Management"
+      name: "Governance, Risk & Compliance (GRC)",
+      issuer: "Academic Foundations & Practical Application",
+      period: "ISO 27005 · NIST · COBIT",
+      credentialId: "Academic foundations and practical application in IT risk management (ISO 27005, NIST, COBIT).",
+      cvInline: "Governance, Risk & Compliance (GRC): Academic foundations and practical application in IT risk management (ISO 27005, NIST, COBIT)."
     }
   ],
 
   volunteering: [
     {
-      role: "Regional Co-WebMaster & IEEE Leadership Roles",
-      organization: "IEEE Andean Council · IEEE Student Branch EPN",
-      period: "2023 (Completed)",
+      role: "Leadership & Volunteering — IEEE",
+      organization: "IEEE Andean Council · IEEE EPN Student Branch · EPN Robotics Club",
+      period: "2019 — 2023",
+      bullets: [
+        "Regional Co-WebMaster (IEEE Andean Council, 2023) and Chair, IEEE EPN Student Branch (2022): Led multidisciplinary teams and STEM outreach projects (Cotacachi, Urcuquí).",
+        "Technical Chapter Chair (IEEE ComSoc, RAS, EPN Robotics Club, 2019–2021): Technical mentoring and organization of technology events."
+      ],
       description:
-        "Served as Co-WebMaster of IEEE Andean Council, WebMaster of IEEE EPN Student Branch, and Coordinator of IEEE SIGHT EPN."
-    },
-    {
-      role: "Chair, IEEE EPN Student Branch",
-      organization: "IEEE Student Branch EPN",
-      period: "2022 (Completed)",
-      description:
-        "Led the student branch and served as creator, instructor, and lead designer for outreach programs: Cotacachi STEM Camps (2022) and Urcuquí Fundamental Robotics (2021)."
-    },
-    {
-      role: "Technical Chapter Chair (ComSoc / RAS) & WiE WebMaster",
-      organization: "IEEE Student Branch EPN",
-      period: "2020 — 2021 (Completed)",
-      description:
-        "Served as IEEE ComSoc Chair (2021), IEEE WiE WebMaster (2021), IEEE RAS Chair (2020), and speaker at technical and social events."
-    },
-    {
-      role: "President & Mentor",
-      organization: "EPN Robotics Club",
-      period: "2019 (Completed)",
-      description:
-        "Led student initiatives, technical mentoring, and coordination of robotics and automation projects."
+        "Regional Co-WebMaster (IEEE Andean Council, 2023), Chair of IEEE EPN Student Branch (2022), and Technical Chapter Chair (IEEE ComSoc, RAS, EPN Robotics Club, 2019–2021)."
     }
   ],
 
   skills: [
     {
-      category: "Automation, Low-Code & Data (BI)",
-      icon: "code",
-      level: "Specialist",
-      items: [
-        "Power Apps (Canvas)",
-        "Power Automate (Cloud Flows)",
-        "SharePoint Online (Relational)",
-        "Power BI & DAX",
-        "Office Scripts (TypeScript)",
-        "Google Apps Script",
-        "Python (Automation / Colab)",
-        "MongoDB (NoSQL)"
-      ]
-    },
-    {
-      category: "Scripting, Web Dev & Vibe-Coding",
-      icon: "code",
+      category: "Infrastructure & Networks",
+      icon: "server",
       level: "Advanced",
       items: [
-        "AI-Assisted Dev (Vibe-Coding)",
-        "PowerShell (WMI/CIM, AD, EDID)",
-        "VBScript (WSH) & Batch (CMD)",
-        "JavaScript (ES6+) / Vue.js",
-        "Edge Extensions (PDF.js / pdf-lib)",
-        "C# / .NET (Portable Tools)",
-        "HTML5 / CSS3 · PostgreSQL / Redis"
+        "Proxmox VE (KVM / LXC)",
+        "Docker & Docker Compose",
+        "Tactical RMM & Uptime Kuma",
+        "Linux (Rocky, Debian, Mint)",
+        "Cisco WLC / 802.1Q VLANs / ACLs",
+        "OpenWRT / Netdisco",
+        "Poly Studio Video Conferencing Systems"
       ]
     },
     {
-      category: "Cybersecurity, Hardening & IAM",
+      category: "Cybersecurity & Identity",
       icon: "shield",
       level: "Advanced",
       items: [
@@ -989,33 +960,35 @@ window.PORTFOLIO_DATA_EN = {
         "Fortinet FortiGate (QoS / IPS)",
         "IPsec (IKEv2) & SSL VPNs",
         "Internal PKI / X.509 / PKCS#12",
-        "ISO 27005 / NIST / Risk Mgmt"
+        "ISO 27005 / NIST / COBIT"
       ]
     },
     {
-      category: "Infrastructure, Cloud, Networks & RMM",
-      icon: "server",
-      level: "Advanced",
+      category: "Automation & Development",
+      icon: "code",
+      level: "Specialist",
       items: [
-        "AWS & Microsoft Azure (+80h)",
-        "Proxmox VE (KVM / LXC)",
-        "Docker & Docker Compose",
-        "Tactical RMM & Uptime Kuma",
-        "Linux (Rocky, Debian, Mint)",
-        "Cisco WLC / 802.1Q VLANs / ACLs",
-        "OpenWRT / Netdisco / Poly VIP"
+        "AI-Assisted Development / IT Process Automation",
+        "PowerShell (WMI/CIM, AD, EDID)",
+        "Python (Automation / Colab)",
+        "C# / .NET (Portable Tools)",
+        "VBScript (WSH) & Batch (CMD)",
+        "JavaScript (ES6+) / Vue.js / Edge Extensions (PDF.js / pdf-lib)",
+        "Power Platform (Power Apps, Automate, SharePoint, Power BI / DAX)",
+        "Google Apps Script & Office Scripts (TypeScript)",
+        "HTML5 / CSS3",
+        "PostgreSQL / Redis / MongoDB"
       ]
     },
     {
-      category: "ITSM, IT Governance & Procurement",
+      category: "Cloud & ITSM Governance",
       icon: "briefcase",
       level: "Certified",
       items: [
+        "AWS & Microsoft Azure (+80h Percipio)",
         "ITIL v4 (PeopleCert Certified)",
         "VIP Critical Support (SLA < 1h)",
-        "COBIT (Foundations)",
-        "Technical RFPs & Market Studies",
-        "IT Contract & SLA Governance",
+        "Technical RFPs & ICT Contracts",
         "Open-Source (FOSS) Strategy",
         "Team Leadership (IEEE)"
       ]

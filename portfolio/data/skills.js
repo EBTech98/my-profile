@@ -10,36 +10,21 @@ window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 
 window.PORTFOLIO_DATA.skills = [
   {
-    category: "Automatización, Low-Code & Datos (BI)",
-    icon: "code",
-    level: "Especialista",
-    items: [
-      "Power Apps (Canvas)",
-      "Power Automate (Cloud Flows)",
-      "SharePoint Online (Relacional)",
-      "Power BI & DAX",
-      "Office Scripts (TypeScript)",
-      "Google Apps Script",
-      "Python (Automatización / Colab)",
-      "MongoDB (NoSQL)"
-    ]
-  },
-  {
-    category: "Scripting, Desarrollo Web & Vibe-Coding",
-    icon: "code",
+    category: "Infraestructura y Redes",
+    icon: "server",
     level: "Avanzado",
     items: [
-      "Desarrollo Asistido por IA (Vibe-Coding)",
-      "PowerShell (WMI/CIM, AD, EDID)",
-      "VBScript (WSH) & Batch (CMD)",
-      "JavaScript (ES6+) / Vue.js",
-      "Extensiones Edge (PDF.js / pdf-lib)",
-      "C# / .NET (Herramientas Portables)",
-      "HTML5 / CSS3 · PostgreSQL / Redis"
+      "Proxmox VE (KVM / LXC)",
+      "Docker & Docker Compose",
+      "Tactical RMM & Uptime Kuma",
+      "Linux (Rocky, Debian, Mint)",
+      "Cisco WLC / VLANs 802.1Q / ACLs",
+      "OpenWRT / Netdisco",
+      "Sistemas de Videoconferencia Poly Studio"
     ]
   },
   {
-    category: "Ciberseguridad, Hardening & Identidad",
+    category: "Ciberseguridad e Identidad",
     icon: "shield",
     level: "Avanzado",
     items: [
@@ -49,33 +34,35 @@ window.PORTFOLIO_DATA.skills = [
       "Fortinet FortiGate (QoS / IPS)",
       "VPN IPsec (IKEv2) & VPN SSL",
       "Certificados PKI / X.509 / PKCS#12",
-      "ISO 27005 / NIST / Gestión Riesgos"
+      "ISO 27005 / NIST / COBIT"
     ]
   },
   {
-    category: "Infraestructura, Cloud, Redes & RMM",
-    icon: "server",
-    level: "Avanzado",
+    category: "Automatización y Desarrollo",
+    icon: "code",
+    level: "Especialista",
     items: [
-      "AWS & Microsoft Azure (+80h)",
-      "Proxmox VE (KVM / LXC)",
-      "Docker & Docker Compose",
-      "Tactical RMM & Uptime Kuma",
-      "Linux (Rocky, Debian, Mint)",
-      "Cisco WLC / VLANs 802.1Q / ACLs",
-      "OpenWRT / Netdisco / Poly VIP"
+      "Desarrollo Asistido por IA / Automatización de Procesos TI",
+      "PowerShell (WMI/CIM, AD, EDID)",
+      "Python (Automatización / Colab)",
+      "C# / .NET (Herramientas Portables)",
+      "VBScript (WSH) & Batch (CMD)",
+      "JavaScript (ES6+) / Vue.js / Edge Extensions (PDF.js / pdf-lib)",
+      "Power Platform (Power Apps, Automate, SharePoint, Power BI / DAX)",
+      "Google Apps Script & Office Scripts (TypeScript)",
+      "HTML5 / CSS3",
+      "PostgreSQL / Redis / MongoDB"
     ]
   },
   {
-    category: "ITSM, Gobierno TI & Contratación",
+    category: "Cloud y Gestión ITSM",
     icon: "briefcase",
     level: "Certificado",
     items: [
+      "AWS & Microsoft Azure (+80h Percipio)",
       "ITIL v4 (Certificado PeopleCert)",
       "Atención Crítica VIP (SLA < 1h)",
-      "COBIT (Fundamentos)",
-      "Términos de Referencia (TDR)",
-      "Estudios de Mercado & Contratos",
+      "Términos de Referencia (TDR) & Contratos TIC",
       "Evaluación Software Libre (FOSS)",
       "Liderazgo de Equipos (IEEE)"
     ]

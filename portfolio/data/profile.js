@@ -13,21 +13,21 @@ window.PORTFOLIO_DATA.profile = {
   displayName: "Elvis Bonilla",
   initials: "EB",
   roleTitle:
-    "Ingeniería en Telecomunicaciones · Maestría en Computación mención en Seguridad Informática · Analista, Administrador TI & Builder / Vibe-Coder (ITIL v4)",
+    "Ingeniero en Telecomunicaciones | Maestrando en Seguridad Informática | Administrador de Infraestructura TI & Automatización (ITIL v4)",
   availabilityBadge:
-    "ITIL v4 Certified · Maestría en Computación mención en Seguridad Informática · Infraestructura, Seguridad & Automatización",
-  location: "Quito / Ibarra, Ecuador · Presencial, Híbrido y Remoto",
+    "ITIL v4 Certified | Maestrando en Seguridad Informática | Infraestructura TI, Ciberseguridad & Automatización",
+  location: "Quito, Ecuador · Presencial, Híbrido y Remoto",
 
   heroHeadline:
     "Analizo problemas complejos, administro infraestructuras críticas y construyo soluciones reales en producción.",
   heroSummary:
-    "Profesional en Ingeniería en Telecomunicaciones (EPN) y Maestría en Computación mención en Seguridad Informática (UTN), con certificación ITIL v4 y formación en AWS y Azure (+80 h). Actualmente administro infraestructura crítica, seguridad de redes, observabilidad RMM y desarrollo de sistemas internos en el sector público; previamente lideré soporte VIP bancario (SLA < 1 h) y automatización de procesos. Combino criterio de ingeniería con programación asistida por IA (Vibe-Coding) para entregar soluciones auditables, seguras y sostenibles.",
+    "Ingeniero en Telecomunicaciones (EPN) y maestrando en Computación mención en Seguridad Informática (UTN), certificado ITIL v4 con formación corporativa en AWS y Azure (+80 h) en Percipio. Actualmente administro infraestructura crítica, seguridad de redes, observabilidad RMM y sistemas internos en producción en el sector público; previamente lideré soporte VIP bancario (SLA < 1 h) y automatización de procesos. Combino criterio de ingeniería con desarrollo asistido por IA para entregar soluciones auditables, seguras y sostenibles.",
 
   roleTags: [
     "Analista TIC & Procesos",
     "Administrador de Infraestructura & Redes",
     "Ejecutor de Ciberseguridad & Hardening",
-    "Programador & Vibe-Coder (IA-Assisted Dev)",
+    "Automatización & Desarrollo Asistido por IA",
     "Líder Técnico & ITSM (ITIL v4)"
   ],
 
@@ -88,9 +88,9 @@ window.PORTFOLIO_DATA.profile = {
     },
     {
       icon: "code",
-      title: "Programador & Vibe-Coder (Agilidad con IA)",
+      title: "Automatización & Desarrollo de Soluciones TI",
       description:
-        "Diseño y despliegue ágil asistido por IA con rigor técnico: Python, C#/.NET, PowerShell, JavaScript (Vue.js, PDF.js/pdf-lib), portales LDAPS y soluciones Microsoft 365."
+        "Diseño y despliegue ágil asistido por IA con rigor de ingeniería: Python, C#/.NET, PowerShell, JavaScript (Vue.js, PDF.js/pdf-lib), portales LDAPS y automatización Microsoft 365."
     }
   ]
 };
