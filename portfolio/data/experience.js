@@ -30,7 +30,7 @@ window.PORTFOLIO_DATA.experience = [
   },
   {
     id: "exp-softwareone",
-    period: "Nov 2023 — May 2026 (Finalizado)",
+    period: "Nov 2023 — May 2026",
     role: "Analista de Soporte TI (Gestión VIP & Altas Gerencias) / Analista de Soporte en Sitio (SES)",
     organization: "SoftwareOne (Cuenta Banco Pichincha)",
     location: "Quito, Ecuador · Presencial",
@@ -48,7 +48,7 @@ window.PORTFOLIO_DATA.experience = [
   },
   {
     id: "exp-wayru",
-    period: "Feb 2023 — Jul 2023 (Finalizado)",
+    period: "Feb 2023 — Jul 2023",
     role: "Dev / Telecom Jr. Engineer & Pasante de Telecomunicaciones",
     organization: "Wayru",
     location: "Quito, Ecuador · Presencial / Híbrido",
@@ -63,7 +63,7 @@ window.PORTFOLIO_DATA.experience = [
   },
   {
     id: "exp-kriptos",
-    period: "Ago 2022 — Ene 2023 (Finalizado)",
+    period: "Ago 2022 — Ene 2023",
     role: "Pasante en el Departamento de Customer Operations",
     organization: "Kriptos",
     location: "Remoto",
@@ -78,7 +78,7 @@ window.PORTFOLIO_DATA.experience = [
   },
   {
     id: "exp-emelnorte",
-    period: "Mar 2022 — Abr 2022 (Finalizado)",
+    period: "Mar 2022 — Abr 2022",
     role: "Pasante Departamento SCADA",
     organization: "EMELNORTE",
     location: "Ibarra, Ecuador · Presencial",
@@ -126,8 +126,8 @@ window.PORTFOLIO_DATA.milestones = [
   },
   {
     year: "Nov 2023 — May 2026",
-    period: "Etapa Finalizada",
-    type: "Experiencia Previa · Banca",
+    period: "Sector Financiero",
+    type: "Banca · ITIL v4",
     title: "Soporte Crítico VIP (Altas Gerencias) & Automatización Bancaria",
     subtitle: "SoftwareOne — Cuenta Banco Pichincha · ITIL v4 (Dic 2023)",
     impact: "SLA < 1h · Hardening 4.5h → 1h50m (SHA-256) · Extensión Edge Client-Side",
@@ -142,7 +142,7 @@ window.PORTFOLIO_DATA.milestones = [
   },
   {
     year: "2022 — Jul 2023",
-    period: "Etapa Finalizada",
+    period: "Telecom & Datos",
     type: "Telecom, Datos & Liderazgo",
     title: "Wayru (OpenWRT/Fibra) · Kriptos (Python/MongoDB) · IEEE Consejo Andino",
     subtitle: "Roles Jr. en Ingeniería, Pasante SCADA (EMELNORTE) y Dirección IEEE",
@@ -156,7 +156,7 @@ window.PORTFOLIO_DATA.milestones = [
   },
   {
     year: "2016 — 2023",
-    period: "Completado",
+    period: "EPN · AWCA 2022",
     type: "Grado & Ciencia",
     title: "Ingeniería en Telecomunicaciones + Publicación Científica LoRa",
     subtitle: "Escuela Politécnica Nacional (EPN) · AWCA 2022",
@@ -167,8 +167,8 @@ window.PORTFOLIO_DATA.milestones = [
   },
   {
     year: "2019 — 2021",
-    period: "Completado",
-    type: "Liderazgo Técnico Inicial",
+    period: "EPN · Vinculación",
+    type: "Liderazgo Técnico",
     title: "Presidente Club de Robótica EPN · Presidente IEEE RAS & ComSoc",
     subtitle: "Escuela Politécnica Nacional (EPN) · Vinculación Social",
     impact: "Liderazgo de equipos, ponencias técnicas y proyecto Urcuquí 2021",

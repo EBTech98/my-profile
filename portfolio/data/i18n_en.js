@@ -20,80 +20,75 @@ window.PORTFOLIO_DATA_EN = {
       contacto: "Contact"
     },
     navCta: "Contact",
-    heroBtnProjects: "Explore Top 5 Projects",
-    heroBtnMilestones: "View Milestone Timeline",
-    heroBtnExperience: "View Experience",
-    privacyNote: "ITIL v4 · Engineering · Production Systems",
+    heroBtnProjects: "Explore Featured Projects",
+    heroBtnMilestones: "Career Timeline",
+    heroBtnExperience: "Experience",
+    privacyNote: "",
     pillarsEyebrow: "Value Proposition",
-    pillarsTitle: "What I Bring to Your Organization",
+    pillarsTitle: "What I Bring to Your Team",
     pillarsSubtitle:
-      "A hybrid profile connecting mission-critical operations and VIP support with process automation, security hardening, and network engineering.",
-    projectsEyebrow: "Verifiable Case Studies",
+      "A hybrid profile connecting mission-critical operations and executive support with process automation, security hardening, and network engineering.",
+    projectsEyebrow: "Selected Work",
     projectsTitle: "Projects & Implementations",
     projectsSubtitle:
-      "Filter by domain or search by technology (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Click any card to inspect the challenge, architecture, and proven outcomes.",
-    searchPlaceholder: "Search technology (e.g., Python, SNMP, PowerShell, Docker, C#)...",
+      "Production systems, security automation, and network engineering initiatives delivered across public, banking, and telecommunications environments.",
+    searchPlaceholder: "Search technology or keyword...",
     resetFilters: "Reset filters",
     emptyProjects: "No projects matched your search criteria.",
-    countSearch: (n, q) => `Showing ${n} project(s) matching "${q}"`,
-    countFeatured: (n, total) => `Showing top ${n} high-impact featured milestones (out of ${total} total projects)`,
-    countAll: (n) => `Showing full catalog (${n} projects)`,
-    countCategory: (n, cat) => `Showing ${n} project(s) in ${cat}`,
-    cardValueLabel: "Value & Impact:",
-    cardCta: "View architecture & results →",
-    milestonesEyebrow: "Career Progression & Projects",
+    countSearch: (n, q) => `${n} project(s) matching "${q.replace(/\|/g, " or ")}"`,
+    countFeatured: (n, total) => `${n} featured projects of ${total} documented implementations`,
+    countAll: (n) => `${n} documented projects`,
+    countCategory: (n, cat) => `${n} project(s) in ${cat}`,
+    cardValueLabel: "Impact:",
+    cardCta: "View case study →",
+    milestonesEyebrow: "Career Progression",
     milestonesTitle: "Career & Milestone Timeline",
     milestonesSubtitle:
-      "Verifiable chronological journey linking each career stage, IEEE leadership role, and graduate research with delivered production systems. Click any linked project chip to inspect its architecture.",
-    milestoneProjectsLabel: "Key projects:",
-    expEyebrow: "Proven Track Record",
+      "Key professional, academic, and leadership milestones linked directly to the systems delivered in each stage.",
+    milestoneProjectsLabel: "Related work:",
+    expEyebrow: "Track Record",
     expTitle: "Professional Experience",
-    expSubtitle: "Roles held, operational responsibilities, and measurable impact across organizations.",
+    expSubtitle: "Roles held, operational responsibilities, and measurable outcomes across organizations.",
     credEyebrow: "Credentials & Leadership",
     credTitle: "Education, Certifications & Volunteering",
     credSubtitle:
-      "Academic foundation in Telecommunications Engineering & Information Security, official ITIL v4 certification, and proven IEEE leadership.",
+      "Academic foundation in Telecommunications Engineering and Information Security, ITIL v4 certification, and IEEE leadership.",
     credEduHeading: "🎓 Education & Publication",
     credCertHeading: "🏅 Certifications & Cloud Training",
     credVolHeading: "🤝 Leadership & IEEE Volunteering",
-    skillsEyebrow: "Technical Capabilities",
-    skillsTitle: "Technology Stack & Competencies",
-    skillsSubtitle: "Click any skill tag to filter the projects where it was applied.",
-    contactEyebrow: "Direct Contact",
+    skillsEyebrow: "Technical Stack",
+    skillsTitle: "Technology Ecosystem & Competencies",
+    skillsSubtitle: "Core technologies, platforms, and frameworks applied across infrastructure, security, automation, and IT governance.",
+    contactEyebrow: "Contact",
     contactTitle: "Ready to discuss how I can add value to your team?",
     contactText:
-      "Open to opportunities in IT Infrastructure, Cybersecurity, Process Automation, IT Service Management (ITIL v4), or NOC/SOC Technical Leadership.",
-    copyEmailBtn: "✉️ Copy Email",
+      "Open to roles in IT Infrastructure, Cybersecurity, Process Automation, IT Service Management (ITIL v4), or NOC/SOC Technical Leadership.",
+    copyEmailBtn: "Copy Email",
+    sendEmailBtn: "Send Email",
     toastCopied: (email) => `Email copied: ${email}`,
-    footerNote: "Executive Portfolio · Verifiable production systems with strict data privacy.",
-    recruiterCardTitle: "Quick Profile for Recruiters",
-    recruiterCopyPitch: "Copy HR Summary",
-    pitchCopied: "Executive summary copied for email/LinkedIn/ATS.",
-    requestCvBtn: "Request Full CV",
-    scheduleBtn: "Schedule Interview",
-    recruiterStats: [
+    footerNote: "Technical case studies presented with reference architectures and measurable impact.",
+    profileCardTitle: "Executive Profile",
+    copyBioBtn: "Copy bio",
+    bioCopied: "Profile summary copied to clipboard.",
+    requestCvBtn: "Request CV",
+    profileStats: [
       { label: "Location", value: "Quito, Ecuador (On-site / Hybrid / Remote)" },
       { label: "Certification", value: "ITIL 4 Foundation · PeopleCert" },
-      { label: "Graduate Degree", value: "M.Sc. in InfoSec (UTN · Thesis Phase)" },
+      { label: "Graduate Degree", value: "M.Sc. InfoSec (UTN · Thesis Phase)" },
       { label: "Languages", value: "Spanish (Native) · English (B2)" }
     ],
-    roleLensTitle: "Filter by Role Fit:",
-    roleLensAll: "All Profiles",
     statusFilterAll: "All",
-    statusFilterActive: "In Production",
-    statusFilterCompleted: "Past Roles",
-    ndaBadgeTitle: "Privacy & Verifiability (OpSec / NDA):",
-    ndaBadgeText:
-      "All cases present architecture, methodology, and measurable outcomes with sanitized diagrams. No IPs, credentials, source code, or confidential data from Banco Pichincha or public institutions are exposed.",
-    copyProjectLink: "🔗 Copy Case Link",
-    linkCopied: "Direct link to this case study copied.",
+    statusFilterActive: "Current",
+    statusFilterCompleted: "Previous",
+    copyProjectLink: "Copy link",
+    linkCopied: "Direct link copied to clipboard.",
     backToTop: "Back to top",
-    credentialJumpToast: "This competency is backed by Education, Certifications & Leadership.",
-    modalStep1: "The Challenge (How It Was Approached)",
-    modalStep2: "Architecture & Implementation (How It Was Built)",
-    modalStep3: "Benefits & Proven Outcomes",
-    modalDiagramHeading: "Reference Architecture (Sanitized)",
-    modalStackHeading: "Technologies & Standards Applied",
+    credentialJumpToast: "Backed by Education, Certifications & Leadership.",
+    modalStep1: "Context & Challenge",
+    modalStep2: "Solution & Implementation",
+    modalStep3: "Impact & Outcomes",
+    modalDiagramHeading: "Reference Architecture",
+    modalStackHeading: "Technologies & Standards",
     modalPrivacy: "Case Study · Architecture & Measurable Outcomes",
     modalPrev: "← Previous",
     modalNext: "Next →",
@@ -121,20 +116,18 @@ window.PORTFOLIO_DATA_EN = {
   },
 
   config: {
-    featuredTabLabel: "★ Top 5 Impact",
-    defaultHighlightBadge: "Featured Achievement",
-    priorityBadgeSuffix: "Priority",
+    featuredTabLabel: "★ Featured",
+    defaultHighlightBadge: "",
     statusLabels: {
-      active: "Active · In Production",
-      completed: "Completed · Past Role"
+      active: "In Production",
+      completed: "Delivered"
     }
   },
 
   profile: {
     roleTitle:
       "Telecommunications Engineer | M.Sc. Candidate in Information Security | IT Infrastructure & Automation Administrator (ITIL v4)",
-    availabilityBadge:
-      "ITIL v4 Certified | M.Sc. Candidate in Information Security | IT Infrastructure, Cybersecurity & Automation",
+    availabilityBadge: "Open to new opportunities · Quito / Remote",
     location: "Quito, Ecuador · On-Site, Hybrid & Remote",
     heroHeadline:
       "I analyze complex problems, administer critical infrastructure, and build production systems.",
@@ -196,9 +189,9 @@ window.PORTFOLIO_DATA_EN = {
         detail: "Executive-level incident management under ITIL v4 standards"
       },
       {
-        value: "SNMP · RMM · SSO",
-        label: "Systems in Production",
-        detail: "SNMP auditing, Tactical RMM, Docker+LDAPS, C#/.NET & Keycloak"
+        value: "25 Projects",
+        label: "Documented Portfolio",
+        detail: "19 current implementations and 6 in banking & telecom"
       }
     ],
     pillars: [
@@ -241,7 +234,7 @@ window.PORTFOLIO_DATA_EN = {
   projects: {
     "telemetry-impresion-snmp-linux": {
       highlightBadge: "Top #1 · Production",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Linux Infrastructure & Networking",
       title: "Autonomous Print Auditing & Telemetry System (SNMP + API + Linux)",
       impactMetric: "Direct SNMP Polling · 1:1 Billing Match",
@@ -263,7 +256,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "ecosistema-rmm-edid-remediacion": {
       highlightBadge: "Top #2 · Governance",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Centralized Endpoint Management",
       title: "Enterprise RMM, Binary EDID Auditing & Forensic Fleet Remediation",
       impactMetric: "Centralized Control · EDID & RAM Audit",
@@ -285,7 +278,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "suite-colaborativa-onpremise": {
       highlightBadge: "Top #3 · Private Cloud",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Containers & Virtualization",
       title: "On-Premise Private Collaboration Suite on Docker + LDAPS",
       impactMetric: "100% Data Sovereignty · Multi-Tier Stack",
@@ -308,7 +301,7 @@ window.PORTFOLIO_DATA_EN = {
     "banco-hardening-staging-vbscript": {
       highlightBadge: "Top #4 · Cybersecurity",
       period: "Nov 2023 — May 2026",
-      context: "Past Role · Banking (SoftwareOne)",
+      context: "Banking · SoftwareOne",
       title: "Native Hardening Suite, SHA-256 Integrity & HTML Audit Reports",
       impactMetric: "4.5h → 1h 50m per Device · 5-min Hardening",
       businessValue:
@@ -329,7 +322,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "portal-autogestion-ad": {
       highlightBadge: "Secure Self-Service",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Corporate Identity",
       title: "Corporate Identity Self-Service Web Portal (AD / LDAPS)",
       impactMetric: "Direct Encrypted LDAPS (636)",
@@ -351,7 +344,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "optimizacion-qos-forense-firewall": {
       highlightBadge: "Top #5 · Perimeter",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Networking & NGFW Firewall",
       title: "NGFW Traffic Shaping (QoS) & Forensic Traffic Mitigation",
       impactMetric: "WAN Stability & VIP Hardening",
@@ -373,7 +366,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "herramienta-nativa-netdisco-csharp": {
       highlightBadge: "Native C# Tooling",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Network Diagnostics",
       title: "Portable Native Network Tracer Tool in C# / .NET + Netdisco",
       impactMetric: "Single Binary · Zero Dependencies",
@@ -396,7 +389,7 @@ window.PORTFOLIO_DATA_EN = {
     "banco-mapeador-firmas-edge": {
       highlightBadge: "Client-Side Security",
       period: "2024 — May 2026",
-      context: "Past Role · Banking (SoftwareOne)",
+      context: "Banking · SoftwareOne",
       title: "Native Microsoft Edge Extension: Client-Side PDF Signature Mapper",
       impactMetric: "100% Local Memory · Zero Data Exposure",
       businessValue:
@@ -417,7 +410,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "sso-keycloak-vuejs": {
       highlightBadge: "IAM / SSO Architecture",
-      period: "2026 · Implemented",
+      period: "2026",
       context: "Digital Identity",
       title: "Centralized Single Sign-On (SSO) Architecture with Keycloak & Vue.js",
       impactMetric: "OIDC / OAuth 2.0 + PKCE",
@@ -439,7 +432,7 @@ window.PORTFOLIO_DATA_EN = {
     "banco-cero-papel-bi": {
       highlightBadge: "Digital Transformation",
       period: "Nov 2023 — May 2026",
-      context: "Past Role · Banking (SoftwareOne)",
+      context: "Banking · SoftwareOne",
       title: "\"Paperless\" Digitization & Power BI / Office Scripts Analytics",
       impactMetric: "3,841 Digital Pages · Zero Extra Licensing",
       businessValue:
@@ -460,7 +453,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "gestion-logistica-conductores-cocina": {
       highlightBadge: "Operations Digitization",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Internal Process Automation",
       title: "Logistics, Vehicle Fleet & Internal Service Request Platform",
       impactMetric: "State Machine + Automated Email Alerts",
@@ -482,7 +475,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "accesos-wifi-temporales-aislamiento": {
       highlightBadge: "Wi-Fi & L2/L3 Security",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Corporate Wireless Networks",
       title: "Temporary Wi-Fi Access Portal & Guest Isolation (Cisco WLC)",
       impactMetric: "VLAN/ACL Isolation · Self-Service",
@@ -503,7 +496,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "sensores-wifi-auditoria-isp": {
       highlightBadge: "Telemetry & SLA",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Active Monitoring & ISP Audit",
       title: "Distributed Linux Wi-Fi Sensors & Forensic ISP SLA Auditing",
       impactMetric: "24/7 Chronological Evidence",
@@ -524,7 +517,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "virtualizacion-proxmox-uptime-gitea": {
       highlightBadge: "Infra & DevOps",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Virtualization & Observability",
       title: "Proxmox VE Virtualization, Uptime Kuma Monitoring & Internal Gitea",
       impactMetric: "Live Alerts · Code Custody",
@@ -546,7 +539,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "matriz-eventos-presentacion-pdf": {
       highlightBadge: "Automated Reporting",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Apps Script & Presentations",
       title: "Event Matrix System & Executive Paginated PDF Exporter",
       impactMetric: "One-Click Executive Slides",
@@ -567,7 +560,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "vpn-ipsec-teletrabajo-prelogon": {
       highlightBadge: "Encrypted Connectivity",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Network Security & Remote Access",
       title: "IPsec IKEv2 Site-to-Site VPNs & Pre-Logon Remote Access",
       impactMetric: "AES-256 Encryption · Remote AD",
@@ -588,7 +581,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "linux-ad-higiene-ldaps": {
       highlightBadge: "Cross-Platform & AD",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Endpoint Standardization",
       title: "Linux Domain Join to Active Directory & Automated LDAPS Hygiene",
       impactMetric: "Hardware Reuse + AD Auditing",
@@ -609,7 +602,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "gpo-hardening-comunicacion-cache": {
       highlightBadge: "Hardening & GPO",
-      period: "2026 · In Production",
+      period: "2026",
       context: "Group Policy & SYSVOL",
       title: "GPO Inactivity Hardening & Local-Cache Dynamic Visual Deployment",
       impactMetric: "Physical Control + Zero Network Load",
@@ -630,7 +623,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "pki-interna-certificados-digitales": {
       highlightBadge: "Cryptography & TLS",
-      period: "2026 · Implemented",
+      period: "2026",
       context: "Public Key Infrastructure",
       title: "Internal Certificate Authority (PKI) & Local SSL/TLS Encryption",
       impactMetric: "Warning-Free Internal HTTPS",
@@ -651,7 +644,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "reingenieria-sistemas-legados-foxpro": {
       highlightBadge: "Reverse Engineering",
-      period: "2026 · Documented",
+      period: "2026",
       context: "Software Modernization",
       title: "Legacy System Reverse Engineering & Modernization (Visual FoxPro)",
       impactMetric: "Business Logic & SQL Schema Recovery",
@@ -672,7 +665,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "estrategia-foss-contratacion-tic": {
       highlightBadge: "IT Governance & Contracts",
-      period: "2026 · Ongoing Management",
+      period: "2026",
       context: "Planning & Public Procurement",
       title: "Open-Source Strategy (FOSS), Technical RFPs & ICT Contract Governance",
       impactMetric: "SLA Control · 4 Critical Contracts",
@@ -693,7 +686,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     "homelab-hibrido-multisede": {
       highlightBadge: "R&D & Lab",
-      period: "2026 · Ongoing",
+      period: "2026",
       context: "Hybrid Architecture & InfoSec",
       title: "Multi-Site Hybrid Lab (Homelab) with WireGuard, Proxmox & Docker",
       impactMetric: "Zero-Risk Pre-Prod Validation",
@@ -715,7 +708,7 @@ window.PORTFOLIO_DATA_EN = {
     "wayru-inventario-openwrt": {
       highlightBadge: "Telecom & OpenWRT",
       period: "Feb 2023 — Jul 2023",
-      context: "Past Role · Wayru",
+      context: "Telecommunications · Wayru",
       title: "Fiber Deployment Asset Inventory & OpenWRT Firmware Research",
       impactMetric: "Field Traceability & Open Firmware",
       businessValue:
@@ -736,7 +729,7 @@ window.PORTFOLIO_DATA_EN = {
     "kriptos-assessments-python-mongodb": {
       highlightBadge: "Python & NoSQL",
       period: "Aug 2022 — Jan 2023",
-      context: "Past Role · Kriptos",
+      context: "Cybersecurity · Kriptos",
       title: "Cybersecurity Assessment Automation with Python & MongoDB",
       impactMetric: "Customer Operations · NoSQL",
       businessValue:
@@ -757,7 +750,7 @@ window.PORTFOLIO_DATA_EN = {
     "banco-diagnostico-salas-vip-poly": {
       highlightBadge: "VIP Continuity",
       period: "Mar 2025 — May 2026",
-      context: "Past Role · Banking (SoftwareOne)",
+      context: "Banking · SoftwareOne",
       title: "Automated Diagnostics for Executive VIP Rooms (Poly Studio)",
       impactMetric: "Executive Support · SLA < 1h",
       businessValue:
@@ -794,7 +787,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "exp-softwareone": {
-      period: "Nov 2023 — May 2026 (Completed)",
+      period: "Nov 2023 — May 2026",
       role: "IT Support Analyst (VIP & Executive Management) / On-Site Support Analyst (SES)",
       organization: "SoftwareOne (Banco Pichincha Account)",
       location: "Quito, Ecuador · On-Site",
@@ -809,7 +802,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "exp-wayru": {
-      period: "Feb 2023 — Jul 2023 (Completed)",
+      period: "Feb 2023 — Jul 2023",
       role: "Dev / Telecom Jr. Engineer & Telecommunications Intern",
       organization: "Wayru",
       location: "Quito, Ecuador · On-Site / Hybrid",
@@ -821,7 +814,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "exp-kriptos": {
-      period: "Aug 2022 — Jan 2023 (Completed)",
+      period: "Aug 2022 — Jan 2023",
       role: "Customer Operations Intern",
       organization: "Kriptos",
       location: "Remote",
@@ -833,7 +826,7 @@ window.PORTFOLIO_DATA_EN = {
       ]
     },
     "exp-emelnorte": {
-      period: "Mar 2022 — Apr 2022 (Completed)",
+      period: "Mar 2022 — Apr 2022",
       role: "SCADA Department Intern",
       organization: "EMELNORTE",
       location: "Ibarra, Ecuador · On-Site",
@@ -875,8 +868,8 @@ window.PORTFOLIO_DATA_EN = {
     },
     {
       year: "Nov 2023 — May 2026",
-      period: "Completed Stage",
-      type: "Past Experience · Banking",
+      period: "Financial Sector",
+      type: "Banking · ITIL v4",
       title: "VIP Critical Support (C-Level) & Banking Automation",
       subtitle: "SoftwareOne — Banco Pichincha Account · ITIL v4 Certified (Dec 2023)",
       impact: "SLA < 1h · Hardening 4.5h → 1h50m (SHA-256) · Client-Side Edge Extension",
@@ -891,7 +884,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     {
       year: "2022 — Jul 2023",
-      period: "Completed Stage",
+      period: "Telecom & Data",
       type: "Telecom, Data & Leadership",
       title: "Wayru (OpenWRT/Fiber) · Kriptos (Python/MongoDB) · IEEE Andean Council",
       subtitle: "Jr. Engineering Roles, SCADA Intern (EMELNORTE) & IEEE Executive Leadership",
@@ -905,7 +898,7 @@ window.PORTFOLIO_DATA_EN = {
     },
     {
       year: "2016 — 2023",
-      period: "Completed",
+      period: "EPN · AWCA 2022",
       type: "Degree & Research",
       title: "Telecommunications Engineering + Published LoRa Paper",
       subtitle: "Escuela Politécnica Nacional (EPN) · AWCA 2022",
@@ -915,8 +908,8 @@ window.PORTFOLIO_DATA_EN = {
     },
     {
       year: "2019 — 2021",
-      period: "Completed",
-      type: "Early Technical Leadership",
+      period: "EPN · Outreach",
+      type: "Technical Leadership",
       title: "EPN Robotics Club President · IEEE RAS & ComSoc Chair",
       subtitle: "Escuela Politécnica Nacional (EPN) · Social Outreach",
       impact: "Team leadership, technical talks & Urcuquí Robotics outreach (2021)",
@@ -938,7 +931,7 @@ window.PORTFOLIO_DATA_EN = {
     {
       degree: "Telecommunications Engineering",
       institution: "Escuela Politécnica Nacional (EPN)",
-      period: "2016 — 2023 (Completed)",
+      period: "2016 — 2023",
       details:
         "Training in data networks, communication systems, electronics, and technology management.",
       publication: {

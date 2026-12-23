@@ -106,14 +106,14 @@
 
             <div class="hero-actions">
               <a href="#proyectos" class="btn btn-primary" id="hero-btn-projects">
-                Explorar Top 5 Proyectos
+                Ver Proyectos Destacados
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#hitos" class="btn btn-secondary" id="hero-btn-milestones">
-                Ver Línea de Hitos
+                Trayectoria
               </a>
               <a href="#experiencia" class="btn btn-ghost" id="hero-btn-exp">
-                Ver Experiencia
+                Experiencia
               </a>
             </div>
 
@@ -121,31 +121,27 @@
               <span class="meta-item" id="hero-location"></span>
               <span class="meta-divider">•</span>
               <span class="meta-item" id="hero-languages"></span>
-              <span class="meta-divider">•</span>
-              <span class="meta-item privacy-note" id="hero-privacy-note">
-                ITIL v4 · Ingeniería · Sistemas en Producción
-              </span>
             </div>
           </div>
 
-          <!-- Tarjeta de Resumen Rápido para RR.HH. / Hiring Managers -->
-          <aside class="recruiter-card" id="recruiter-card" aria-label="Resumen rápido para reclutadores">
-            <div class="recruiter-card-head">
-              <img src="./assets/avatar.jpg" alt="Fotografía profesional de Elvis Alexander Bonilla Cadena" class="recruiter-photo" />
-              <div class="recruiter-id">
-                <span class="recruiter-eyebrow" id="recruiter-card-title">Resumen Rápido RR.HH.</span>
-                <strong id="recruiter-name">Elvis Bonilla</strong>
-                <small id="recruiter-role-short">Infraestructura TI · Ciberseguridad · ITIL v4</small>
+          <!-- Tarjeta de Perfil Ejecutivo -->
+          <aside class="profile-card" id="profile-card" aria-label="Perfil ejecutivo">
+            <div class="profile-card-head">
+              <img src="./assets/avatar.jpg" alt="Fotografía profesional de Elvis Alexander Bonilla Cadena" class="profile-photo" />
+              <div class="profile-id">
+                <span class="profile-eyebrow" id="profile-card-title">Perfil Ejecutivo</span>
+                <strong id="profile-name">Elvis Bonilla</strong>
+                <small id="profile-role-short">Infraestructura TI · Ciberseguridad · ITIL v4</small>
               </div>
             </div>
 
-            <dl class="recruiter-facts" id="recruiter-facts"></dl>
+            <dl class="profile-facts" id="profile-facts"></dl>
 
-            <div class="recruiter-actions">
-              <button type="button" class="btn btn-primary btn-sm recruiter-btn-full" id="copy-pitch-btn">
-                📋 Copiar Resumen RR.HH.
-              </button>
-              <div class="recruiter-links-row" id="recruiter-links-row"></div>
+            <div class="profile-actions">
+              <a href="mailto:elvisbony5@gmail.com" class="btn btn-primary btn-sm profile-btn-full" id="request-cv-btn">
+                Solicitar CV
+              </a>
+              <div class="profile-links-row" id="profile-links-row"></div>
             </div>
           </aside>
         </div>
@@ -174,27 +170,18 @@
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" id="sec-proj-eyebrow">Casos de Éxito Verificables</span>
-          <h2 class="section-title" id="sec-proj-title">Proyectos e Implementaciones Realizadas</h2>
+          <span class="section-eyebrow" id="sec-proj-eyebrow">Trabajo Seleccionado</span>
+          <h2 class="section-title" id="sec-proj-title">Proyectos e Implementaciones</h2>
           <p class="section-subtitle" id="sec-proj-sub">
-            Selecciona una categoría, perfil de vacante o busca por herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para ver el desafío, la arquitectura y los resultados comprobados.
+            Sistemas en producción, automatización de seguridad e ingeniería de redes implementados en el sector público, banca y telecomunicaciones.
           </p>
         </div>
 
-        <!-- Nota de Confidencialidad y Verificabilidad (OpSec / NDA) -->
-        <div class="nda-banner reveal" id="nda-banner">
-          <span class="nda-icon" aria-hidden="true">🔒</span>
-          <p><strong id="nda-badge-title">Privacidad y Verificabilidad (OpSec / NDA):</strong> <span id="nda-badge-text">Todos los casos presentan arquitectura, metodología y resultados medibles con diagramas sanitizados. No se exponen IPs, credenciales, código fuente ni datos confidenciales de Banco Pichincha ni de entidades públicas.</span></p>
-        </div>
-
-        <!-- Selector por Perfil de Vacante (Role Fit Lens) -->
-        <div class="role-lens-bar reveal" id="role-lens-bar" aria-label="Filtrar proyectos según perfil buscado"></div>
-
         <div class="projects-toolbar reveal">
-          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Categorías de proyectos"></div>
 
           <div class="toolbar-right-group">
-            <div class="status-filter-group" id="status-filter-group" role="group" aria-label="Filtrar por estado"></div>
+            <div class="status-filter-group" id="status-filter-group" role="group" aria-label="Estado de los proyectos"></div>
             <div class="search-box">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -203,7 +190,7 @@
               <input
                 type="search"
                 id="project-search"
-                placeholder="Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)..."
+                placeholder="Buscar tecnología o palabra clave..."
                 aria-label="Buscar proyectos por tecnología o palabra clave"
               />
               <button type="button" id="clear-search" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
@@ -232,10 +219,10 @@
     <section class="section section-alt" id="hitos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" id="sec-hitos-eyebrow">Evolución Profesional &amp; Proyectos</span>
-          <h2 class="section-title" id="sec-hitos-title">Línea de Tiempo de Carrera e Hitos Clave</h2>
+          <span class="section-eyebrow" id="sec-hitos-eyebrow">Evolución Profesional</span>
+          <h2 class="section-title" id="sec-hitos-title">Línea de Tiempo de Carrera e Hitos</h2>
           <p class="section-subtitle" id="sec-hitos-sub">
-            Recorrido cronológico verificable conectando cada etapa laboral, liderazgo IEEE y formación de posgrado con sus proyectos reales. Haz clic en cualquier proyecto enlazado para ver su arquitectura y resultados.
+            Recorrido profesional, académico y de liderazgo IEEE vinculado a los sistemas desarrollados en cada etapa.
           </p>
         </div>
 
@@ -292,10 +279,10 @@
     <section class="section" id="habilidades">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" id="sec-skills-eyebrow">Capacidades Técnicas</span>
+          <span class="section-eyebrow" id="sec-skills-eyebrow">Stack Técnico</span>
           <h2 class="section-title" id="sec-skills-title">Ecosistema Tecnológico y Competencias</h2>
           <p class="section-subtitle" id="sec-skills-sub">
-            Haz clic en cualquier etiqueta técnica para filtrar al instante los proyectos donde fue aplicada o consultar su respaldo académico.
+            Tecnologías, plataformas y estándares aplicados en infraestructura, ciberseguridad, automatización y gestión TI.
           </p>
         </div>
 
@@ -325,7 +312,7 @@
     <div class="container footer-inner">
       <p id="footer-copy"></p>
       <p class="footer-note" id="footer-note">
-        Portafolio Ejecutivo · Sistemas verificables en producción con resguardo estricto de datos.
+        Casos técnicos presentados con arquitectura de referencia e indicadores de impacto.
       </p>
     </div>
   </footer>
@@ -354,7 +341,7 @@
         <div class="case-block">
           <div class="case-block-label">
             <span class="step-num">01</span>
-            <h4 id="modal-step1">El Desafío (Cómo se abordó)</h4>
+            <h4 id="modal-step1">Contexto y Desafío</h4>
           </div>
           <p id="modal-challenge"></p>
         </div>
@@ -362,7 +349,7 @@
         <div class="case-block">
           <div class="case-block-label">
             <span class="step-num">02</span>
-            <h4 id="modal-step2">Arquitectura e Implementación (Cómo se realizó)</h4>
+            <h4 id="modal-step2">Solución e Implementación</h4>
           </div>
           <ul class="case-list" id="modal-approach"></ul>
         </div>
@@ -370,24 +357,24 @@
         <div class="case-block case-block-highlight">
           <div class="case-block-label">
             <span class="step-num">03</span>
-            <h4 id="modal-step3">Pros y Resultados Obtenidos</h4>
+            <h4 id="modal-step3">Impacto y Resultados</h4>
           </div>
           <ul class="case-list case-list-check" id="modal-outcomes"></ul>
         </div>
 
         <div class="case-block hidden" id="modal-diagram-block">
-          <h4 class="stack-heading" id="modal-diagram-heading">Arquitectura de Referencia (Sin datos sensibles)</h4>
+          <h4 class="stack-heading" id="modal-diagram-heading">Arquitectura de Referencia</h4>
           <div class="arch-diagram-wrap" id="modal-diagram"></div>
         </div>
 
         <div class="case-block">
-          <h4 class="stack-heading" id="modal-stack-heading">Tecnologías y Estándares Aplicados</h4>
+          <h4 class="stack-heading" id="modal-stack-heading">Tecnologías y Estándares</h4>
           <div class="tag-list" id="modal-stack"></div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost btn-sm" id="modal-copy-link">🔗 Copiar enlace</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-copy-link">Copiar enlace</button>
         <div class="modal-nav-btns">
           <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">← Anterior</button>
           <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Siguiente →</button>

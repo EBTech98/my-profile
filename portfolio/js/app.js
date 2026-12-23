@@ -4,10 +4,10 @@
  * ============================================================================
  * Incluye:
  * - Bilingüe automático ES/EN con cambio en vivo
- * - Tarjeta de Resumen Rápido para RR.HH. + copiar pitch + kit de contacto
- * - Role Fit Lens (filtrar proyectos por perfil de vacante) + filtro de estado
- * - Búsqueda inteligente OR (|) y conteo real en cada etiqueta del stack
- * - Deep-linking compartible (#proyecto=<id>) y 10 diagramas SVG sanitizados
+ * - Tarjeta de Perfil Ejecutivo con enlaces directos y copia de bio
+ * - Barra unificada de categorías, estado y búsqueda inteligente OR (|)
+ * - Conteo real en cada etiqueta del stack y salto a credenciales
+ * - Enlaces directos (#proyecto=<id>) y 10 diagramas de arquitectura SVG
  * - Barra de progreso de lectura y botón volver arriba
  */
 
@@ -30,16 +30,15 @@
       contacto: "Contacto"
     },
     navCta: "Contactar",
-    heroBtnProjects: "Explorar Top 5 Proyectos",
-    heroBtnMilestones: "Ver Línea de Hitos",
-    heroBtnExperience: "Ver Experiencia",
-    privacyNote: "ITIL v4 · Ingeniería · Sistemas en Producción",
-    recruiterCardTitle: "Resumen Rápido RR.HH.",
-    recruiterCopyPitch: "📋 Copiar Resumen RR.HH.",
-    pitchCopied: "Resumen ejecutivo copiado (listo para correo, LinkedIn o ATS).",
-    requestCvBtn: "Solicitar CV Completo",
-    scheduleBtn: "Coordinar Entrevista",
-    recruiterStats: [
+    heroBtnProjects: "Ver Proyectos Destacados",
+    heroBtnMilestones: "Trayectoria",
+    heroBtnExperience: "Experiencia",
+    privacyNote: "",
+    profileCardTitle: "Perfil Ejecutivo",
+    copyBioBtn: "Copiar bio",
+    bioCopied: "Perfil copiado al portapapeles.",
+    requestCvBtn: "Solicitar CV",
+    profileStats: [
       { label: "Ubicación", value: "Quito, Ecuador (Presencial / Híbrido / Remoto)" },
       { label: "Certificación", value: "ITIL 4 Foundation · PeopleCert" },
       { label: "Posgrado", value: "Maestrante Seg. Informática (UTN · Tesis)" },
@@ -49,61 +48,56 @@
     pillarsTitle: "Qué aporto a tu organización",
     pillarsSubtitle:
       "Perfil híbrido que conecta la operación crítica y atención VIP con automatización de procesos, endurecimiento de seguridad e ingeniería de redes.",
-    projectsEyebrow: "Casos de Éxito Verificables",
-    projectsTitle: "Proyectos e Implementaciones Realizadas",
+    projectsEyebrow: "Trabajo Seleccionado",
+    projectsTitle: "Proyectos e Implementaciones",
     projectsSubtitle:
-      "Filtra por perfil de vacante, estado, categoría o herramienta (SNMP, PowerShell, VBScript, Python, FortiGate, Docker, C#). Haz clic en cualquier tarjeta para inspeccionar el desafío, la arquitectura y los resultados.",
-    roleLensTitle: "Filtrar por Perfil de Vacante:",
-    roleLensAll: "Todos los Perfiles",
+      "Sistemas en producción, automatización de seguridad e ingeniería de redes implementados en el sector público, banca y telecomunicaciones.",
     statusFilterAll: "Todos",
-    statusFilterActive: "En Producción",
-    statusFilterCompleted: "Históricos",
-    ndaBadgeTitle: "Privacidad y Verificabilidad (OpSec / NDA):",
-    ndaBadgeText:
-      "Todos los casos presentan arquitectura, metodología y resultados medibles con diagramas sanitizados. No se exponen IPs, credenciales, código fuente ni datos confidenciales de Banco Pichincha ni de entidades públicas.",
-    searchPlaceholder: "Buscar tecnología (ej. Python, SNMP, PowerShell, Docker, C#)...",
+    statusFilterActive: "Vigentes",
+    statusFilterCompleted: "Previos",
+    searchPlaceholder: "Buscar tecnología o palabra clave...",
     resetFilters: "Restablecer filtros",
     emptyProjects: "No se encontraron proyectos que coincidan con tu búsqueda.",
-    countSearch: (n, q) => `Mostrando ${n} proyecto(s) coincidente(s) con "${q.replace(/\|/g, " o ")}"`,
-    countRoleLens: (n, lbl) => `Mostrando ${n} proyecto(s) alineado(s) al perfil "${lbl}"`,
-    countFeatured: (n, total) => `Mostrando los ${n} hitos principales de mayor impacto (de ${total} proyectos totales)`,
-    countAll: (n) => `Mostrando el catálogo completo (${n} proyectos)`,
-    countCategory: (n, cat) => `Mostrando ${n} proyecto(s) en ${cat}`,
-    cardValueLabel: "Valor e Impacto:",
-    cardCta: "Ver arquitectura y resultados →",
-    milestonesEyebrow: "Evolución Profesional & Proyectos",
-    milestonesTitle: "Línea de Tiempo de Carrera e Hitos Clave",
+    countSearch: (n, q) => `${n} proyecto(s) coincidente(s) con "${q.replace(/\|/g, " o ")}"`,
+    countFeatured: (n, total) => `${n} proyectos destacados de ${total} implementaciones documentadas`,
+    countAll: (n) => `${n} proyectos documentados`,
+    countCategory: (n, cat) => `${n} proyecto(s) en ${cat}`,
+    cardValueLabel: "Impacto:",
+    cardCta: "Ver caso →",
+    milestonesEyebrow: "Evolución Profesional",
+    milestonesTitle: "Línea de Tiempo de Carrera e Hitos",
     milestonesSubtitle:
-      "Recorrido cronológico verificable conectando cada etapa laboral, liderazgo IEEE y formación de posgrado con sus proyectos reales. Haz clic en cualquier proyecto enlazado para ver su arquitectura y resultados.",
-    milestoneProjectsLabel: "Proyectos clave:",
-    expEyebrow: "Historial Comprobado",
+      "Recorrido profesional, académico y de liderazgo IEEE vinculado a los sistemas desarrollados en cada etapa.",
+    milestoneProjectsLabel: "Proyectos relacionados:",
+    expEyebrow: "Trayectoria",
     expTitle: "Experiencia Profesional",
-    expSubtitle: "Roles desempeñados, responsabilidades operativas y logros cuantificables en cada organización.",
+    expSubtitle: "Roles desempeñados, responsabilidades operativas y logros medibles en cada organización.",
     credEyebrow: "Credenciales & Liderazgo",
     credTitle: "Formación Académica, Certificaciones y Voluntariado",
     credSubtitle:
-      "Respaldo académico en Ingeniería en Telecomunicaciones y Seguridad Informática, certificación oficial ITIL v4 y liderazgo comprobado en IEEE.",
+      "Respaldo académico en Ingeniería en Telecomunicaciones y Seguridad Informática, certificación ITIL v4 y liderazgo en IEEE.",
     credEduHeading: "🎓 Educación & Publicación",
     credCertHeading: "🏅 Certificaciones & Formación Cloud",
     credVolHeading: "🤝 Liderazgo & Voluntariado IEEE",
-    skillsEyebrow: "Capacidades Técnicas",
+    skillsEyebrow: "Stack Técnico",
     skillsTitle: "Ecosistema Tecnológico y Competencias",
-    skillsSubtitle: "Haz clic en cualquier etiqueta técnica para filtrar los proyectos donde fue aplicada o consultar su respaldo académico.",
-    credentialJumpToast: "Competencia respaldada en Formación, Certificaciones y Liderazgo.",
-    contactEyebrow: "Contacto Directo",
+    skillsSubtitle: "Tecnologías, plataformas y estándares aplicados en infraestructura, ciberseguridad, automatización y gestión TI.",
+    credentialJumpToast: "Respaldado en Formación, Certificaciones y Liderazgo.",
+    contactEyebrow: "Contacto",
     contactTitle: "¿Conversamos sobre cómo aportar valor a tu equipo?",
     contactText:
       "Disponible para posiciones en Infraestructura TI, Ciberseguridad, Automatización de Procesos, Gestión de Servicios (ITIL v4) o Liderazgo Técnico NOC/SOC.",
-    copyEmailBtn: "✉️ Copiar Correo",
+    copyEmailBtn: "Copiar Correo",
+    sendEmailBtn: "Enviar Correo",
     toastCopied: (email) => `Correo copiado: ${email}`,
-    footerNote: "Portafolio Ejecutivo · Sistemas verificables en producción con resguardo estricto de datos.",
-    modalStep1: "El Desafío (Cómo se abordó)",
-    modalStep2: "Arquitectura e Implementación (Cómo se realizó)",
-    modalStep3: "Pros y Resultados Obtenidos",
-    modalDiagramHeading: "Arquitectura de Referencia (Sin datos sensibles)",
-    modalStackHeading: "Tecnologías y Estándares Aplicados",
-    copyProjectLink: "🔗 Copiar enlace",
-    linkCopied: "Enlace directo a este caso de estudio copiado.",
+    footerNote: "Casos técnicos presentados con arquitectura de referencia e indicadores de impacto.",
+    modalStep1: "Contexto y Desafío",
+    modalStep2: "Solución e Implementación",
+    modalStep3: "Impacto y Resultados",
+    modalDiagramHeading: "Arquitectura de Referencia",
+    modalStackHeading: "Tecnologías y Estándares",
+    copyProjectLink: "Copiar enlace",
+    linkCopied: "Enlace directo copiado al portapapeles.",
     modalPrev: "← Anterior",
     modalNext: "Siguiente →",
     pubLabel: "📄 Paper:",
@@ -307,14 +301,12 @@
     const ui = isEn ? Object.assign({}, UI_ES, EN_DATA.ui) : UI_ES;
     const cfgBase = Object.assign(
       {
-        featuredTabLabel: "★ Top 5 Impacto",
-        defaultHighlightBadge: "Logro Destacado",
+        featuredTabLabel: "★ Destacados",
+        defaultHighlightBadge: "",
         sortByPriority: true,
-        showPriorityBadge: true,
-        priorityBadgePrefix: "#",
-        priorityBadgeSuffix: "Prioridad",
+        showPriorityBadge: false,
         defaultFilter: "featured",
-        statusLabels: { active: "Vigente · En Producción", completed: "Completado · Histórico" },
+        statusLabels: { active: "En producción", completed: "Implementado" },
         sections: {}
       },
       BASE_DATA.config || {}
@@ -446,12 +438,10 @@
     if (btnProj) btnProj.innerHTML = `${escapeHTML(ui.heroBtnProjects)} <span aria-hidden="true">→</span>`;
     setText("hero-btn-milestones", ui.heroBtnMilestones);
     setText("hero-btn-exp", ui.heroBtnExperience);
-    setText("hero-privacy-note", ui.privacyNote);
 
-    setText("recruiter-card-title", ui.recruiterCardTitle);
-    setText("recruiter-name", profile.displayName || profile.fullName);
-    setText("recruiter-role-short", ui.navSubtitle);
-    setText("copy-pitch-btn", ui.recruiterCopyPitch);
+    setText("profile-card-title", ui.profileCardTitle);
+    setText("profile-name", profile.displayName || profile.fullName);
+    setText("profile-role-short", ui.navSubtitle);
 
     setText("sec-pillars-eyebrow", ui.pillarsEyebrow);
     setText("sec-pillars-title", ui.pillarsTitle);
@@ -460,8 +450,6 @@
     setText("sec-proj-eyebrow", ui.projectsEyebrow);
     setText("sec-proj-title", ui.projectsTitle);
     setText("sec-proj-sub", ui.projectsSubtitle);
-    setText("nda-badge-title", ui.ndaBadgeTitle);
-    setText("nda-badge-text", ui.ndaBadgeText);
 
     const searchInput = document.getElementById("project-search");
     if (searchInput) searchInput.placeholder = ui.searchPlaceholder;
@@ -535,39 +523,51 @@
       langEl.textContent = `🌐 ${profile.languages.map((l) => `${l.name}: ${l.level}`).join(" · ")}`;
     }
 
-    // Tarjeta de Reclutador
-    const factsEl = document.getElementById("recruiter-facts");
-    if (factsEl && Array.isArray(ui.recruiterStats)) {
-      factsEl.innerHTML = ui.recruiterStats
-        .map((st) => `<div class="recruiter-fact"><dt>${escapeHTML(st.label)}</dt><dd>${escapeHTML(st.value)}</dd></div>`)
+    // Tarjeta de Perfil Ejecutivo
+    const factsEl = document.getElementById("profile-facts");
+    if (factsEl && Array.isArray(ui.profileStats)) {
+      factsEl.innerHTML = ui.profileStats
+        .map((st) => `<div class="profile-fact"><dt>${escapeHTML(st.label)}</dt><dd>${escapeHTML(st.value)}</dd></div>`)
         .join("");
     }
 
     const c = profile.contact || {};
     const cvSubject = encodeURIComponent(
       state.lang === "en"
-        ? "Request for Full CV — Elvis Bonilla"
-        : "Solicitud de CV Completo — Elvis Bonilla"
+        ? "CV Request — Elvis Bonilla"
+        : "Solicitud de CV — Elvis Bonilla"
     );
-    const interviewSubject = encodeURIComponent(
+    const contactSubject = encodeURIComponent(
       state.lang === "en"
-        ? "Interview Opportunity — Elvis Bonilla"
-        : "Propuesta de Entrevista — Elvis Bonilla"
+        ? "Professional Inquiry — Elvis Bonilla"
+        : "Contacto Profesional — Elvis Bonilla"
     );
 
-    const recLinks = document.getElementById("recruiter-links-row");
-    if (recLinks) {
+    const reqBtn = document.getElementById("request-cv-btn");
+    if (reqBtn && c.email) {
+      reqBtn.href = `mailto:${c.email}?subject=${cvSubject}`;
+      reqBtn.textContent = ui.requestCvBtn;
+    }
+
+    const profLinks = document.getElementById("profile-links-row");
+    if (profLinks) {
       const links = [];
-      if (c.email) {
-        links.push(`<a href="mailto:${escapeHTML(c.email)}?subject=${cvSubject}" class="btn btn-secondary btn-sm">${escapeHTML(ui.requestCvBtn)}</a>`);
-      }
       if (c.linkedin) {
-        links.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn ↗</a>`);
+        links.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn ↗</a>`);
       }
       if (c.github) {
-        links.push(`<a href="${escapeHTML(c.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub ↗</a>`);
+        links.push(`<a href="${escapeHTML(c.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>`);
       }
-      recLinks.innerHTML = links.join("");
+      links.push(`<button type="button" class="btn btn-ghost btn-sm" id="copy-bio-btn">${escapeHTML(ui.copyBioBtn)}</button>`);
+      profLinks.innerHTML = links.join("");
+
+      const bioBtn = document.getElementById("copy-bio-btn");
+      if (bioBtn) {
+        bioBtn.addEventListener("click", () => {
+          const url = window.location.origin + window.location.pathname;
+          copyText(`${profile.recruiterPitch || profile.heroSummary}\n${url}`, ui.bioCopied);
+        });
+      }
     }
 
     const kpiGrid = document.getElementById("kpi-grid");
@@ -605,9 +605,8 @@
       const buttons = [];
       if (c.email) {
         buttons.push(`<button type="button" class="btn btn-contact-light" id="copy-email-btn">${escapeHTML(ui.copyEmailBtn)}</button>`);
-        buttons.push(`<a href="mailto:${escapeHTML(c.email)}?subject=${interviewSubject}" class="btn btn-contact-outline">${escapeHTML(ui.scheduleBtn)} ↗</a>`);
+        buttons.push(`<a href="mailto:${escapeHTML(c.email)}?subject=${contactSubject}" class="btn btn-contact-outline">${escapeHTML(ui.sendEmailBtn)} ↗</a>`);
       }
-      buttons.push(`<button type="button" class="btn btn-contact-outline" id="contact-copy-pitch-btn">${escapeHTML(ui.recruiterCopyPitch)}</button>`);
       if (c.linkedin) {
         buttons.push(`<a href="${escapeHTML(c.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-contact-outline">LinkedIn ↗</a>`);
       }
@@ -618,58 +617,11 @@
 
       const copyBtn = document.getElementById("copy-email-btn");
       if (copyBtn) copyBtn.addEventListener("click", () => copyText(c.email, ui.toastCopied(c.email)));
-
-      const pitch2 = document.getElementById("contact-copy-pitch-btn");
-      if (pitch2) {
-        pitch2.addEventListener("click", () => {
-          const url = window.location.origin + window.location.pathname;
-          copyText(`${profile.recruiterPitch || profile.heroSummary}\nPortafolio: ${url}`, ui.pitchCopied);
-        });
-      }
     }
   }
 
-  function renderRoleLens(bundle) {
-    const { profile, ui } = bundle;
-    const bar = document.getElementById("role-lens-bar");
-    if (!bar) return;
-    const roles = profile.targetRoles || [];
-    if (roles.length === 0) {
-      bar.classList.add("hidden");
-      return;
-    }
-
-    const pills = [
-      `<button type="button" class="lens-pill ${!state.activeRoleLens ? "active" : ""}" data-lens="">${escapeHTML(ui.roleLensAll)}</button>`,
-      ...roles.map(
-        (r) =>
-          `<button type="button" class="lens-pill ${state.activeRoleLens === r.id ? "active" : ""}" data-lens="${escapeHTML(r.id)}" title="${escapeHTML(r.summary)}">${escapeHTML(r.label)}</button>`
-      )
-    ].join("");
-
-    const activeRole = roles.find((r) => r.id === state.activeRoleLens);
-    bar.innerHTML = `
-      <div class="lens-header">
-        <span class="lens-label">${escapeHTML(ui.roleLensTitle)}</span>
-        <div class="lens-pills">${pills}</div>
-      </div>
-      ${activeRole ? `<p class="lens-summary">${escapeHTML(activeRole.summary)}</p>` : ""}
-    `;
-
-    bar.querySelectorAll(".lens-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeRoleLens = btn.dataset.lens || null;
-        if (state.activeRoleLens) {
-          state.activeFilter = "all";
-        } else {
-          state.activeFilter = baseConfig.defaultFilter || "featured";
-        }
-        const b = getActiveBundle();
-        renderRoleLens(b);
-        renderFilters(b);
-        renderProjects(b);
-      });
-    });
+  function renderRoleLens() {
+    // Eliminado en favor de una barra unificada de categorías + estado + búsqueda
   }
 
   function renderStatusFilters(bundle) {
@@ -821,20 +773,14 @@
         const statusKey = proj.status === "completed" ? "completed" : "active";
         const statusText = (config.statusLabels && config.statusLabels[statusKey]) || statusKey;
         const statusClass = statusKey === "active" ? "badge-status-active" : "badge-status-completed";
-        const highlightText = proj.highlightBadge || config.defaultHighlightBadge;
-        const hasDiagram = Boolean(ARCHITECTURE_DIAGRAMS[proj.id]);
 
         return `
           <article class="project-card" data-project-index="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(proj.title)}">
             <div class="project-card-top">
               <div class="project-badges">
-                ${config.showPriorityBadge && proj.priority ? `<span class="badge badge-rank">${escapeHTML(config.priorityBadgePrefix)}${escapeHTML(proj.priority)} ${escapeHTML(config.priorityBadgeSuffix)}</span>` : ""}
-                ${proj.featured && highlightText ? `<span class="badge badge-star">★ ${escapeHTML(highlightText)}</span>` : ""}
-                <span class="badge ${statusClass}">${escapeHTML(statusText)}</span>
-                ${proj.period ? `<span class="badge badge-period">${escapeHTML(proj.period)}</span>` : ""}
                 <span class="badge badge-category">${escapeHTML(proj.category)}</span>
-                ${proj.impactMetric ? `<span class="badge badge-metric">${escapeHTML(proj.impactMetric)}</span>` : ""}
-                ${hasDiagram ? `<span class="badge badge-diagram">${state.lang === "en" ? "Diagram" : "Diagrama"}</span>` : ""}
+                ${proj.period ? `<span class="badge badge-period">${escapeHTML(proj.period)}</span>` : ""}
+                <span class="badge ${statusClass}">${escapeHTML(statusText)}</span>
               </div>
 
               <h3 class="project-title">${escapeHTML(proj.title)}</h3>
@@ -1200,7 +1146,6 @@
     const bundle = getActiveBundle();
     applyStaticUI(bundle);
     renderProfile(bundle);
-    renderRoleLens(bundle);
     renderStatusFilters(bundle);
     renderFilters(bundle);
     renderProjects(bundle);
@@ -1208,17 +1153,6 @@
     renderExperience(bundle);
     renderCredentials(bundle);
     renderSkills(bundle);
-  }
-
-  function setupRecruiterActions() {
-    const pitchBtn = document.getElementById("copy-pitch-btn");
-    if (pitchBtn) {
-      pitchBtn.addEventListener("click", () => {
-        const bundle = getActiveBundle();
-        const url = window.location.origin + window.location.pathname;
-        copyText(`${bundle.profile.recruiterPitch || bundle.profile.heroSummary}\nPortafolio: ${url}`, bundle.ui.pitchCopied);
-      });
-    }
   }
 
   function setupLanguageSwitch() {
@@ -1400,7 +1334,6 @@
     applySectionVisibility();
     setupTheme();
     renderAll();
-    setupRecruiterActions();
     setupLanguageSwitch();
     setupSearch();
     setupModalEvents();

@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA.education = [
   {
     degree: "Ingeniería en Telecomunicaciones",
     institution: "Escuela Politécnica Nacional (EPN)",
-    period: "2016 — 2023 (Completado)",
+    period: "2016 — 2023",
     details:
       "Formación en redes de datos, sistemas de comunicaciones, electrónica y gestión tecnológica.",
     publication: {

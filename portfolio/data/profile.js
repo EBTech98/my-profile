@@ -15,8 +15,7 @@ window.PORTFOLIO_DATA.profile = {
   avatarUrl: "./assets/avatar.jpg",
   roleTitle:
     "Ingeniero en Telecomunicaciones | Maestrante en Seguridad Informática | Administrador de Infraestructura TI & Automatización (ITIL v4)",
-  availabilityBadge:
-    "ITIL v4 Certified | Maestrante en Seguridad Informática | Infraestructura TI, Ciberseguridad & Automatización",
+  availabilityBadge: "Disponible para nuevos retos · Quito / Remoto",
   location: "Quito, Ecuador · Presencial, Híbrido y Remoto",
 
   heroHeadline:
@@ -89,9 +88,9 @@ window.PORTFOLIO_DATA.profile = {
       detail: "Gestión de incidentes de nivel ejecutivo bajo estándares ITIL v4"
     },
     {
-      value: "SNMP · RMM · SSO",
-      label: "Sistemas en Producción",
-      detail: "Fiscalización SNMP, Tactical RMM, Docker+LDAPS, C#/.NET y Keycloak"
+      value: "25 Proyectos",
+      label: "Portafolio Documentado",
+      detail: "19 implementaciones vigentes y 6 en banca y telecomunicaciones"
     }
   ],
 
